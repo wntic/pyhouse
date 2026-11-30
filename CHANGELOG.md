@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.43.0 — 2026-11-30
+
+Plugin versions in this release: `pyhouse-delivery` 0.10.0 (from 0.9.0); `pyhouse-universal` 0.29.1,
+`pyhouse-hex` 0.16.1, `pyhouse-flat` 0.13.1, `pyhouse-git` 0.13.0, `pyhouse-secrets` 0.2.0 and
+`pyhouse` 0.4.0 are unchanged.
+
+### Added
+
+- **A spec's claims about systems you do not own are checked.** Where the change relies on how another
+  system behaves, such as a gateway, a vendor's API or another team's service, `delivery-spec` has the
+  claim checked against that system's source, the documentation of the version in use, or a
+  measurement. Where no check is possible, or you did not agree to the one that is, the spec marks the
+  claim unchecked in the sentence that makes it. Such a spec can still be ready, so look for the mark
+  when you accept it.
+
+### Changed
+
+- **You are asked fewer questions while a spec is written.** An agent asks only where neither the code
+  nor the records answer, another answer would change what your users get, a contract, money or data,
+  or be costly to undo, and more than one answer is reasonable. It decides the rest and lists those
+  decisions, each with its reason, as assumptions in the message that shows you the draft: that list is
+  where you overturn one. Questions that do not depend on each other now come in one message, each with
+  its options and a recommendation, where `/pyhouse-delivery:spec` used to ask one per turn. These are
+  rules of `delivery-spec`, so they also hold where an agent writes a spec without the command. A
+  consent another rule requires is still asked for.
+- **`/pyhouse-delivery:spec` shows a fix's draft by its symptom, cause and regression test.** It named
+  only a feature's sections before.
+
 ## 0.42.0 — 2026-11-24
 
 Plugin versions in this release: `pyhouse-secrets` 0.2.0 (from 0.1.0); `pyhouse-universal` 0.29.1,
