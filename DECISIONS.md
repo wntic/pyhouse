@@ -4502,3 +4502,28 @@ skills of its own.
 
 **Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a second
 language has skills of its own.
+
+### D231 — `CLAUDE.md` keeps what every session needs; the rest loads when it applies
+Taken on the maintainer's remark (2026-12-01) that the file stood at 360 lines where Claude Code's
+documentation asks for under 200, since a longer one is followed less well. An `@import` would not have
+helped: an imported file loads with the one importing it.
+
+The invariants, the source-material section and the two indexes moved word for word to
+`.claude/rules/catalogue.md`, scoped by `paths` to `plugins/**` and `.claude-plugin/**`, and
+`## Releasing` to `RELEASING.md`, a name `/release` and `/release-notes` already look for. One sentence
+was corrected on the way: it still said `meta-skill-author` asks for an index generator. `CLAUDE.md`
+keeps the branching section, the layout and the commands whole, and a pointer to each file. The review
+bullets that `QUESTIONS.md` states as questions are gone from it, and *What it is for* is shortened. A
+skill for the invariants was not taken: it loads on a description match, and these must not depend on
+one. Deleting what `meta-skill-author` also states was not taken either; it is a change to content.
+
+Seen to load: the rule came into a session, unasked, when it read a `SKILL.md` under `plugins/`. Loading
+in a subagent was not tried.
+
+What it costs: the rule is absent until a matching file is opened, and again after a compaction, so
+`CLAUDE.md` says to read it before planning a change to a skill, `/kickoff` and `catalogue-reviewer`
+read it by name, and the one line on supplied material stays in `CLAUDE.md`, since that material can
+arrive before any file is opened.
+**Reverse by:** from the parent of the commit that added this entry, restoring `CLAUDE.md`, and deleting
+`.claude/rules/catalogue.md`, `RELEASING.md` and their lines in `kickoff.md`, `catalogue-reviewer.md` and
+`commit.md`.

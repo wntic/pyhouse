@@ -89,7 +89,7 @@ there before" needs saying in terms of a catalogue of Markdown:
 |---|---|---|
 | `feat` | a new skill, command or agent; an existing skill's scope widened | minor |
 | `fix` | a correction that changes no obligation — a dead cross-reference, a template whose imports do not resolve, a broken frontmatter parse | patch |
-| `docs` | `README.md`, `CLAUDE.md`, `DECISIONS.md` or an index entry changed on its own | none |
+| `docs` | `README.md`, `CLAUDE.md`, `.claude/rules/`, `RELEASING.md`, `DECISIONS.md` or an index entry changed on its own | none |
 | `refactor` | a skill restructured without changing what it obliges — a split into sibling files | none |
 | `chore` | manifests, versions, repository housekeeping | none |
 | `test` | `tools/` and anything that checks the catalogue | none |

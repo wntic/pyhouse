@@ -4,7 +4,8 @@ description: Start a session on this repository with its purpose, the lessons th
 
 Get oriented before doing anything else. Read, in this order:
 
-1. `CLAUDE.md` — what the repository is, its invariants, branching, releasing and review.
+1. `CLAUDE.md` — what the repository is, branching and review — and `.claude/rules/catalogue.md`, the
+   invariants of its skills and plugins. `RELEASING.md` is read when a release is in question.
 2. `.claude/review/QUESTIONS.md` — the criteria every change to a skill is reviewed by.
 3. `.claude/backlog.md` — edits already agreed or proposed and not yet made.
 4. `git log --oneline -15` and `git status` — what landed last and whether anything is in flight.
