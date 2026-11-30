@@ -29,6 +29,27 @@ the rule must not become a way to route to others what the person would settle.
 traced without the rule, or if none meets one. **It worked if** a question reaches its reader unedited,
 is not asked twice, and a changed answer finds its statements by the spec's marks alone.
 
+### 135. A review asks what shows that an added rule is needed
+**Proposed** (2026-12-01). A rule an agent already follows is a line every reader pays for with no output
+changed: D216 closed one on that ground, and D207's filter 5 asks it of a fragment taken from a book.
+Neither `QUESTIONS.md` nor `meta-skill-author` asks it, so `/review-skills` does not, and a rule written
+ahead of any failure passes: `python-process-stop` (D155) was withdrawn before release by D156 because it
+answered no defect seen in a generated service.
+
+The change: lens 3 of `QUESTIONS.md` gains *"For a rule the change adds: which seen defect, or which run
+of an agent without it, shows it is needed? With neither, adding it is a finding."* It is asked of a rule
+the change adds, or widens, and never of one already there: a rule an agent follows unprompted may still
+be what a review holds code to, and asked of every rule it would propose undoing recorded decisions. The
+verifier checks the defect or the run named, not whether a model would follow the rule: that is settled
+by running it, and a run is the maintainer's call (D211).
+
+Against: a rule may be worth stating as a review criterion alone, with no defect seen, and the maintainer
+can already refuse it; and a reviewer who cannot run anything may take a named defect on trust.
+
+**Close unbuilt if** the next changes that add a rule each name what shows it is needed without being
+asked. **It worked if** a review drops or returns an added rule for want of a defect or a run, and the
+maintainer agrees.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
