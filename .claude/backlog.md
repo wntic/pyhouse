@@ -5,22 +5,12 @@ Remove an entry in the change that does it; record the decision in `DECISIONS.md
 
 ## Proposed
 
-Every item proposed up to 121 was decided on 2026-11-18 (D204): 116 closed, 120 folded into 117, the
-rest agreed below.
-
-### 126. The catalogue is split by subject: Python, delivery, and optionally git and releases
-**Proposed** (maintainer, 2026-11-27), and narrowed on 2026-11-30: its first step landed as D226, so a
-repository in any language installs delivery with the review, git and secrets without Python. What is
-left is separate repositories or marketplaces, each part with its own version line and tags (a tag names
-one released thing, `python-versioning` rule 13), its own `DECISIONS.md` and `CHANGELOG.md`, and a name
-that does not say Python. It also has to settle the four rules `CLAUDE.md` states for git and Python
-both, `/pyhouse:setup`'s dependency list, the three commands it runs, and which part `tools/` goes with.
-Waits for a second language to have skills of its own. Open: whether git stays separate from delivery.
+Nothing is proposed.
 
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D229).
+D216, D217, D219, D220, D222–D230).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a
