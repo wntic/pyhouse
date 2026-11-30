@@ -4257,3 +4257,39 @@ entry was decided from.
 `plugins/pyhouse-secrets/.claude-plugin/plugin.json`, the mode line and the docstring of
 `secret_files.py`, `test_modes` in `tools/test_secret_files_hook.py`, and the `pyhouse-secrets`
 sentences of `README.md` and `CLAUDE.md`, as of the parent of this entry's commit.
+
+### D222 — A spec's author asks only what the person alone can decide, and asks it together
+Taken by the maintainer (2026-11-30). `/pyhouse-delivery:spec` step 2 asked for "one question per turn".
+In a week in which 122 specs were implemented, the person took the recommended option in 63 of the 78
+questions asked while the system was designed, one group of 18 specs spent 320 minutes waiting for
+answers, and about seven answers changed the design, nearly all on what the product does. Two groups
+written with the decisions delegated asked nothing, and their specs were not corrected afterwards.
+`delivery-spec` rules 12 to 14 now say what is asked, that what is not asked is listed as assumptions in
+the message that shows the draft, and that independent questions go in one message. The assumptions stay
+out of the spec, which already states what was decided, and answer the case against asking less:
+free-text corrections to a shown draft changed the design too.
+
+The rules are the skill's and not the command's, because in the first group 23 of 23 authors loaded the
+skill and did not run the command. They stand at the end so that no rule cited elsewhere is renumbered.
+A question with one reasonable answer is not asked even where the matter is the person's: the
+maintainer accepted that this can hide a decision they would have made otherwise, since the assumptions
+show it. Too little was asked where a ready spec's goal, scope or contracts had to be corrected, which
+rule 10 already records in the spec.
+
+**Reverse by:** removing rules 12 to 14 and their clause in the description and the two index lines, and
+restoring `/pyhouse-delivery:spec` steps 2 and 3, as of the parent of this entry's commit, when
+corrections of ready specs show decisions the person was never asked.
+
+### D223 — A spec's statement about another system is checked against it, or marked unchecked
+Taken by the maintainer (2026-11-30). `delivery-spec` rule 8 set statements against "the code, the data
+and the records themselves", and a system the project uses but does not own is none of the three. Two
+defects reached a release that way: a spec stated when a gateway refuses a request, untrue of the
+version installed, and a batch was built on what another service's contract accepts per item. Such a
+statement, where the change relies on it, is now set against that system's source, the documentation of
+the version in use, or a measurement. Where none is possible, or the person did not agree to the one
+that is, the statement is marked unchecked and may stand in a ready spec: holding the spec back would
+stop work on every system that cannot be reached, and the mark lets the person accept the risk
+knowingly. Consent for a check that costs money or calls the system was already rule 8's.
+
+**Reverse by:** removing the sentence from rule 8, the one from rule 9, the clause in the description and
+the two index lines, and the words in `/pyhouse-delivery:spec` step 5.

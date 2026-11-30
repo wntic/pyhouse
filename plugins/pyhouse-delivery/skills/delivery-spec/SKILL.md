@@ -1,6 +1,6 @@
 ---
 name: delivery-spec
-description: Use when writing, splitting or checking the spec for one change before it is implemented — a feature or a fix, what it names as contracts, and the behaviour its tests are written from. Owns the spec's sections and which of them exist only where the project has them, the shorter form a fix takes, contracts limited to what other code depends on, the sign that one spec is several, behaviour stated as what each path leaves behind, an optional note in words on how to see a change that shows only in a running process, a step the person must take written as the command they run, the spec's claims about today's system checked before any code is written, and which sections are frozen once the spec is ready — the goal, the scope and the contracts, a fix's symptom — and which may be refined during the work, and the status it carries from draft to implemented, set by the change itself so the mainline reads implemented only once it has landed. Not why a design was chosen — that is the project's own decision record, which a spec points at. - Also when asked for a definition of done, what a spec should say about tests, how large a spec may be, whether a spec should name internal functions and types, how to write up a bug before fixing it, or whether an implementer may change what a spec says.
+description: Use when writing, splitting or checking the spec for one change before it is implemented — a feature or a fix, what it names as contracts, and the behaviour its tests are written from. Owns the spec's sections and which of them exist only where the project has them, the shorter form a fix takes, contracts limited to what other code depends on, the sign that one spec is several, behaviour stated as what each path leaves behind, an optional note in words on how to see a change that shows only in a running process, a step the person must take written as the command they run, the spec's claims about today's system, and about another system it relies on, checked before any code is written, what is asked of the person and what the author decides and lists as an assumption, and which sections are frozen once the spec is ready — the goal, the scope and the contracts, a fix's symptom — and which may be refined during the work, and the status it carries from draft to implemented, set by the change itself so the mainline reads implemented only once it has landed. Not why a design was chosen — that is the project's own decision record, which a spec points at. - Also when asked for a definition of done, what a spec should say about tests, how large a spec may be, whether a spec should name internal functions and types, how to write up a bug before fixing it, or whether an implementer may change what a spec says.
 user-invocable: false
 ---
 
@@ -158,15 +158,20 @@ runs, and whether it comes before the fix lands or after it.>
 
 8. **What the spec says about today's system is checked while it is written, before any code
    exists.** A fix's cause is reproduced, or read in the code that produces it; where neither is
-   possible, the spec says why. A feature's statements about what already exists — the code it extends
-   or calls, the schema and the data it assumes, the decision records it implements — are set against
-   the code, the data and the records themselves. A statement that fails its check is corrected with
-   the person, then checked again. A check reads, a file of secrets only by one that prints no value;
-   one that writes to an environment, costs money or calls a real external system runs only once the
-   person agrees, told what it touches, and without that agreement it is not run, and is reported as
-   not run. Whether an environment is anyone else's is theirs to say.
+   possible, the spec says why. A feature's statements about what already exists — the code it
+   extends or calls, the schema and the data it assumes, the decision records it implements — are
+   set against the code, the data and the records themselves. A statement the change relies on about
+   how a system the project uses but does not own behaves is set against that system's source, the
+   documentation of the version in use, or a measurement; where none of these is possible, or the
+   person did not agree to the one that is, the spec marks the statement unchecked, in the sentence
+   that makes it. A statement that fails its check is corrected with the person, then checked again.
+   A check reads, a file of secrets only by one that prints no value; one that writes to an
+   environment, costs money or calls a real external system runs only once the person agrees, told
+   what it touches, and without that agreement it is not run, and is reported as not run. Whether an
+   environment is anyone else's is theirs to say.
 9. **A spec is ready only once the person has accepted it and its statements have passed their
-   check.** Its status says so, and until then it is a draft that no implementation starts from.
+   check.** A statement marked unchecked under rule 8 does not hold it back: the person accepts it as
+   marked. Its status says so, and until then it is a draft that no implementation starts from.
 10. **A ready spec's goal, scope and contracts change only with the person's consent.** **Goal**,
     **In scope / out of scope** and **Contracts** are frozen, and so is a fix's **Symptom**: whoever
     implements the spec stops and asks before changing what the change does, what it leaves alone or
@@ -184,6 +189,21 @@ runs, and whether it comes before the fix lands or after it.>
     change to what it delivered is a spec of its own. Where the project keeps an index of its specs, a
     new spec gets its row when it is written, and the row changes with the status, in the same change;
     where it keeps none, none is made — the status lines are the index.
+
+### Asked of the person, or decided by the author
+
+12. **The person is asked only what they alone can decide.** A question is asked where neither the
+    code nor the records answer it, and another answer would change what the system does for its
+    users, a contract, money or data, or could not be undone cheaply. Even then it is not asked
+    where only one answer is reasonable. Anything else the author decides. This governs what the
+    spec says; a consent another rule requires is still asked.
+13. **What the author decided without asking is listed as assumptions when the draft is shown**,
+    each with its reason, for the person to overturn. The list goes in the message that shows the
+    draft, or that hands it over, and never into the spec or another file: the spec already states
+    what was decided.
+14. **Questions that do not depend on each other's answers are asked in one message.** Each gives its
+    situation, its options and the one recommended, in terms a person who has not read the contracts
+    can answer.
 
 ## Hard stops
 
