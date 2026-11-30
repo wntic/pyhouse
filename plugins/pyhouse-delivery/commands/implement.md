@@ -4,7 +4,7 @@ argument-hint: "<the path or key of a spec whose status is ready>"
 ---
 
 Implement the spec `$ARGUMENTS` names, by the `delivery-spec` and `delivery-change-contract` skills,
-through the `delivery-implementer` agent and the `/pyhouse-universal:change-review` command.
+through the `delivery-implementer` agent and the `/pyhouse-delivery:change-review` command.
 
 **The skills hold the rules** — what the spec promises, what is frozen while it is implemented, how an
 edit to it is caught. The agent holds how each step is done, and checks its own work — the gate and
@@ -37,7 +37,7 @@ Where the type is not available in this session, start a general-purpose subagen
   one; the paths of what `delivery-change-contract` freezes; and what the project says about its
   environments and shared services.
 - What is not written down, ask once, in one message, with a candidate read from the repository for
-  each — the tests directory, and the architecture test, the linter's configuration and the CI
+  each — where the tests live, and the architecture test, the linter's configuration and the CI
   directory where they exist, the gate command — and, in the same message, the branch's name where the
   instructions name no pattern, or whether the current branch is this change's where it is not the
   mainline. Use the answers for this change; this command does not write them into the instructions
@@ -86,7 +86,7 @@ person did not agree to → stop and ask, showing the diff.
 
 ## 5. Review
 
-Run `/pyhouse-universal:change-review` through the Skill tool, on the branch against the commit where it
+Run `/pyhouse-delivery:change-review` through the Skill tool, on the branch against the commit where it
 left its mainline, with `--tests-at <the tests' base>` where there is one, so the tests written before
 the code are judged as tests that existed. Keep what it prints — the findings, its `Tests:` line and the
 outcome line. A meaning edit to a test after its base that the person has not agreed to is a stop, as
@@ -100,7 +100,7 @@ as **open**.
 - Nothing collected → step 7.
 - Otherwise start `delivery-implementer` in **fix** step once, with exactly that list, and read its
   report for the gate and the live check as step 3 does. Take step 4's diffs over the fix commits, as
-  step 4 does, and run `/pyhouse-universal:change-review recheck` on the fix diff.
+  step 4 does, and run `/pyhouse-delivery:change-review recheck` on the fix diff.
 
 There is no second round. Whatever is still open goes to the person as it stands: a step asked again
 always finds more.

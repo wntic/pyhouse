@@ -23,22 +23,23 @@ The catalogue is the fix: skills an agent loads so that the code it writes is cl
 the right layout, small modules, one owner per concern. It serves the data scientists and the
 maintainer alike: someone who can write the code still wants to prompt in two sentences and get the
 structure right. The same skills are the criteria code is reviewed against, by hand;
-`/pyhouse-universal:change-review` reviews each change for what it breaks before it lands, citing a
+`/pyhouse-delivery:change-review` reviews each change for what it breaks before it lands, citing a
 skill where a failure breaks an obligation one states (D187), and answering a project's own checks
 from `.claude/review-checks.md` where it keeps them (D214). No conformance audit ships (D200).
 
 Two architecture families exist because two kinds of service exist: hexagonal for a service with
 business rules of its own, flat for workers, ingest, ETL and glue with no rules to protect. The
 universal plugin holds what binds any Python project, including a library or a CLI tool.
-`pyhouse-delivery` holds how one change is delivered rather than how its code is written: the spec it
-is implemented from, its claims about today's system checked before any code exists, and its
-implementation — tests from the spec before the code, the gate, one review, one round of fixes — whose
-every edit to what is frozen is caught by a diff. `pyhouse-secrets` holds no skill: its hook keeps an
-agent from reading or destroying a file of secrets, in a repository of any language, while it may still
-name, check, load and copy one (D208). One more plugin, `pyhouse`, holds
-no skill: it installs the others and sets a repository up for them with `/pyhouse:setup`, so adopting
-the catalogue is one install and one command; the command's one step of its own raises the
-skill-listing budget the whole catalogue overruns.
+`pyhouse-delivery` holds how one change is delivered rather than how its code is written: the spec it is
+implemented from, its claims about today's system checked before any code exists, and its implementation
+— tests from the spec before the code, the gate, one review, one round of fixes — whose every edit to
+what is frozen is caught by a diff. The review ships there too, for a change with or without a spec; the
+plugin holds in a repository of any language and depends on nothing (D226). `pyhouse-secrets` holds no
+skill: its hook keeps an agent from reading or destroying a file of secrets, in a repository of any
+language, while it may still name, check, load and copy one (D208). One more plugin, `pyhouse`, holds no
+skill: it installs the others and sets a repository up for them with `/pyhouse:setup`, so adopting the
+catalogue is one install and one command; the command's one step of its own raises the skill-listing
+budget the whole catalogue overruns.
 
 The catalogue is written for Claude Code alone: its plugins, commands and skill frontmatter are Claude
 Code's, and nothing is added to serve another agent.

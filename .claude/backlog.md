@@ -11,7 +11,7 @@ rest agreed below.
 ### 123. A fix of a defect already on the mainline asks for a review check
 **Proposed.** Tried first in the producer, whose `CLAUDE.md` asks it since 2026-11-22: when a change
 fixes a defect that was already on the mainline, the agent asks the person whether
-`/pyhouse-universal:change-review` should have caught it from the diff that brought it in, and on a yes
+`/pyhouse-delivery:change-review` should have caught it from the diff that brought it in, and on a yes
 proposes an entry for `.claude/review-checks.md` (D214) — trigger, check, incident — written only once
 they agree; a defect that diff could not show earns none. Nothing else reminds anyone: D214 gives the
 file a reader and no writer, and a retrospective was closed unbuilt (D219). Proposal once it has worked on a few fixes there:
@@ -24,47 +24,13 @@ made through a spec; and whether the producer's line was followed — counted on
 defects that reached `main`.
 
 ### 126. The catalogue is split by subject: Python, delivery, and optionally git and releases
-**Proposed** (maintainer, 2026-11-27). Changes are now implemented from specs in projects other than
-Python ones (a frontend has been generated from them too), but what delivers a change ships inside a
-marketplace named and framed for Python, and `pyhouse-delivery` depends on `pyhouse-universal`. So a
-frontend repository that wants the spec and the implementation flow installs eighteen Python skills
-with it. The proposal is two or three parts:
-
-- **Python**: `pyhouse-universal` without what does not depend on the stack, the two families (`hex`,
-  and `flat`, or `layered` after 125), and the `pyhouse` aggregate with `/pyhouse:setup`.
-- **Delivery**: `pyhouse-delivery`, plus `/pyhouse-universal:change-review` and its `change-reviewer`
-  agent, which already work in any project on any stack but ship in `pyhouse-universal`. They are most
-  of what delivery depends on it for. `pyhouse-secrets` probably goes here too: it already depends on
-  nothing and works in any language.
-- **Git and releases** (optional): `pyhouse-git`, which already depends on nothing and no plugin
-  depends on it.
-
-What has to be untangled first:
-- Delivery names `test-principles` (five times in `delivery-spec`, once in `delivery-change-contract`,
-  twice in the implementer). Every rule delivery needs from it is either stated without a language in
-  delivery or named only as an example, in the way `pyhouse-git` names catalogue skills today.
-- The four rules `CLAUDE.md` states in two places (git ↔ `python-versioning` and `/release`) end up in
-  two products.
-- `/pyhouse:setup`'s dependency list, the three `adopt` commands, and `tools/`: the import checker
-  stays with Python, the secrets hook's test goes with the hook, and the skill-loading measurement is
-  undecided.
-- `DECISIONS.md`, `CHANGELOG.md` and tags: each part gets its own version line and tag, since a tag
-  names one released thing (`python-versioning` rule 13).
-- `CLAUDE.md`, `kickoff.md`, `README.md` and the indexes.
-- Names: "pyhouse" names Python, so the parts that are not Python need names of their own.
-
-Open:
-- Separate repositories and marketplaces, or a smaller first step: keep the one marketplace, move the
-  review into delivery or into a plugin of its own, and drop delivery's dependency on
-  `pyhouse-universal`. That alone lets a frontend repository install delivery, git and secrets without
-  any Python. It may be all the need asks for, and the full split can wait until a second language has
-  skills of its own.
-- Whether git stays separate from delivery, or the two become one language-free part.
-- Order: this comes after 125, which lands alone.
-
-Either way it is a break. A plugin that is renamed, moved or loses a dependency changes what an
-installed project resolves, so it takes a minor bump below 1.0.0, and the release note says how to
-reinstall.
+**Proposed** (maintainer, 2026-11-27), and narrowed on 2026-11-30: its first step landed as D226, so a
+repository in any language installs delivery with the review, git and secrets without Python. What is
+left is separate repositories or marketplaces, each part with its own version line and tags (a tag names
+one released thing, `python-versioning` rule 13), its own `DECISIONS.md` and `CHANGELOG.md`, and a name
+that does not say Python. It also has to settle the four rules `CLAUDE.md` states for git and Python
+both, `/pyhouse:setup`'s dependency list, the three commands it runs, and which part `tools/` goes with.
+Waits for a second language to have skills of its own. Open: whether git stays separate from delivery.
 
 ### 128. `/pyhouse-delivery:spec` has the claims checked by an agent that did not write them
 **Proposed.** Step 4 is the author checking their own statements. In the week D222 describes, all four
@@ -76,22 +42,22 @@ a batch of specs written together, **in place of** the self-check and not after 
 recheck of what changed. Open: whether a small fix needs it; what it costs on one ordinary spec —
 measure before building.
 
-### 130. Delivery and the change review stop depending on `test-principles`
-**Proposed**: 126's smaller first step, for the one skill it found in the way; 126 keeps the rest.
-Delivery and `change-reviewer` were used for 37 specs of a TypeScript frontend and worked unchanged, but
-34 of 71 implementer runs loaded `test-principles` because `delivery-implementer` names it, and five
-reports said it did not apply or set one of its rules aside. No harm to the code was found. Proposal: what
-delivery needs of it — a test before the code, seen failing, strong enough to fail on the wrong behaviour,
-a fix's failing test — is stated without a language in delivery, and the skill is named as an example for
-a Python project, as `pyhouse-git` names catalogue skills; the same in `change-reviewer`. Places:
-`delivery-implementer` (2), `delivery-spec` (5), `delivery-change-contract` (1), `change-reviewer` (1). Open: the
-plugin's dependency, since `/pyhouse-delivery:implement` also runs the review that ships in
-`pyhouse-universal`; whether it lands before 125.
+### 133. `change-reviewer` asks about a failure that is dropped, and about a regenerated snapshot
+**Proposed** (2026-11-30, from the review of D226). Two gaps in its lenses, both confirmed by the
+verifier, neither seen to have let a defect through. Lens 2 asks what a call raises and whether it is
+caught or escapes; a failure that is neither, only dropped, is asked about nowhere: an error value
+ignored, a promise nobody awaits, a background task whose result nobody reads. Lens 3 question 4 names
+"a test", and the reading steps skim generated and data files, so a stored snapshot or golden file
+regenerated to match broken output is never classified as form or meaning, and the stop on a meaning
+edit never fires. Proposal: in lens 2 question 1, "can raise, or return as an error" and "or is it
+dropped — an error value ignored, a task or promise nobody waits for?"; in lens 3 question 4, "a stored
+snapshot or golden file holding the values a test expects is part of that test". Measure first: D214 saw
+an added section cost a finding the lenses had made before.
 
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D225).
+D216, D217, D219, D220, D222–D226).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a

@@ -15,14 +15,14 @@ a second copy of the code, and it does not carry the reasons for a design.
 
 - Why a design was chosen, and what was rejected → the project's decision record; a spec points at
   the section it implements and restates none of it.
-- Whether a new service is hexagonal or flat → `architecture-choice`.
-- How the tests written from a spec are written — layers, substitution, assert strength, a defect's
-  failing test → `test-principles`.
+- How the tests written from a spec are written — layers, substitution, assert strength → the project's
+  own test rules; in a Python project `test-principles`, in the `pyhouse-universal` plugin, where
+  installed.
 - The commit or merge message of the change → `git-commit-message`, in the `pyhouse-git` plugin, where
   installed.
 - What implementing a ready spec may change besides its own code, and how an edit to what is frozen is
   caught → `delivery-change-contract`.
-- What a change breaks, read from its diff once it exists → `/pyhouse-universal:change-review`, not a
+- What a change breaks, read from its diff once it exists → `/pyhouse-delivery:change-review`, not a
   spec.
 
 ## Template(s)
@@ -102,8 +102,8 @@ Status: draft
 
 ## Regression test
 
-<The test `test-principles` *A defect's test* asks for; where no test can reach the defect, the check
-that would have caught it.>
+<The test that fails on today's code with the symptom itself and passes with the fix; where no test
+inside the suite can reach the defect, the check that would have caught it.>
 
 ## Steps for the person
 
@@ -119,8 +119,14 @@ runs, and whether it comes before the fix lands or after it.>
    line count: where the work has to be cut into parts implemented one after another, each part is its
    own spec, ordered by **Depends on**.
 2. **A fix takes the short form; anything else takes the full one.** A fix states the symptom, its
-   cause and the regression test `test-principles` asks for. A change that adds behaviour, a surface or
-   a schema is a feature, however small, and takes every section whose condition holds.
+   cause and its regression test. The test is seen to fail on the code being fixed, on the defect's
+   own symptom and not on a failure to build, load or set up, and the fix turns that same test
+   green; a test never seen failing proves nothing about the defect. Where no test inside the suite
+   can reach the defect — it shows only against a real external system, at production volume, or in
+   what no test asserts on, such as a log line — the spec and the fix's commit message say so and
+   name the check that would have caught it, never a comment in the code or a skipped test. A change
+   that adds behaviour, a surface or a schema is a feature, however small, and takes every section
+   whose condition holds.
 3. **A spec states what, never why.** Where the project keeps decision records, the reasons live there
    and the spec names the section it implements. Where a spec and a decision disagree, the decision
    wins and the spec is corrected — by the person, not by whoever is implementing it.
@@ -139,7 +145,7 @@ runs, and whether it comes before the fix lands or after it.>
    and, where the change holds state, a restart or a partial write — so they are decided before the
    code and not discovered in it. Each entry is a result a test can assert: "errors are handled" is
    not one, "a payload with no `id` is rejected and nothing is stored" is. The level each test takes is
-   `test-principles`'.
+   not the spec's to say.
 6. **How to see it working is a hint, not a check.** It exists only where the change shows only in a
    running process — a request answered, a message consumed, a log line written — and says in words
    what to do to the process and what shows the change working. It names no command and no environment
@@ -210,5 +216,5 @@ runs, and whether it comes before the fix lands or after it.>
 - Asked to record why a design was chosen, or which alternatives were rejected → stop; that is the
   project's decision record, and the spec points at it.
 - Asked to write the code, the tests or the commit for a spec → stop, this skill writes only the spec;
-  implementing a ready spec is `/pyhouse-delivery:implement`, under `delivery-change-contract`, and
-  tests are `test-principles`.
+  implementing a ready spec, its tests included, is `/pyhouse-delivery:implement`, under
+  `delivery-change-contract`.

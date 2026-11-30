@@ -76,8 +76,8 @@ A contract is anything the changed code shares with code, configuration or peopl
 4. **What the change makes reachable.** A listener's bind address, a port published beyond the host, a
    default credential, a widened permission, a secret written where it can be read. Who can reach it now
    that could not before, and should they? Inside a container, listening on all interfaces is the
-   narrowest address that works (`python-container-image` rule 11); what the change publishes beyond the
-   host is the question.
+   narrowest address that works (`python-container-image` rule 11, where installed); what the change
+   publishes beyond the host is the question.
 
 ### Lens 2 — Failure paths: what happens when something goes wrong
 
@@ -102,8 +102,9 @@ A contract is anything the changed code shares with code, configuration or peopl
 
 ### Lens 3 — Tests: would they catch this change being wrong?
 
-The owner of test strength is `test-principles`. Once a finding here has its scenario, load it and cite
-the rule that states the obligation, by subsection and number, where one does.
+Where the project installs a skill that owns test strength — for a Python project, `test-principles` —
+load it once a finding here has its scenario, and cite the rule that states the obligation, by
+subsection and number, where one does.
 
 1. Would a test fail if the change's core behaviour were reverted or broken? A behaviour the change adds
    with no test that pins it is a finding only when its scenario from lens 1 or 2 is real.
