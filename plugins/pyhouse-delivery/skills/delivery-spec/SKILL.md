@@ -1,6 +1,6 @@
 ---
 name: delivery-spec
-description: Use when writing, splitting or checking the spec for one change before it is implemented — a feature or a fix, what it names as contracts, and the behaviour its tests are written from. Owns the spec's sections and which of them exist only where the project has them, the shorter form a fix takes, contracts limited to what other code depends on, the sign that one spec is several, behaviour stated as what each path leaves behind, an optional note in words on how to see a change that shows only in a running process, a step the person must take written as the command they run, the spec's claims about today's system, and about another system it relies on, checked before any code is written, what is asked of the person and what the author decides and lists as an assumption, and which sections are frozen once the spec is ready — the goal, the scope and the contracts, a fix's symptom — and which may be refined during the work, and the status it carries from draft to implemented, set by the change itself so the mainline reads implemented only once it has landed. Not why a design was chosen — that is the project's own decision record, which a spec points at. - Also when asked for a definition of done, what a spec should say about tests, how large a spec may be, whether a spec should name internal functions and types, how to write up a bug before fixing it, or whether an implementer may change what a spec says.
+description: Use when writing, splitting or checking the spec for one change before it is implemented — a feature or a fix, what it names as contracts, and the behaviour its tests are written from. Owns the spec's sections and which of them exist only where the project has them, the shorter form a fix takes, contracts limited to what other code depends on, the sign that one spec is several, behaviour stated as what each path leaves behind, an optional note in words on how to see a change that shows only in a running process, a step the person must take written as the command they run, the spec's claims about today's system, and about another system it relies on, checked before any code is written, a feature's spec read before it is ready by a reader who did not write it, what is asked of the person and what the author decides and lists as an assumption, and which sections are frozen once the spec is ready — the goal, the scope and the contracts, a fix's symptom — and which may be refined during the work, and the status it carries from draft to implemented, set by the change itself so the mainline reads implemented only once it has landed. Not why a design was chosen — that is the project's own decision record, which a spec points at. - Also when asked for a definition of done, what a spec should say about tests, how large a spec may be, whether a spec should name internal functions and types, how to write up a bug before fixing it, or whether an implementer may change what a spec says.
 user-invocable: false
 ---
 
@@ -129,7 +129,8 @@ runs, and whether it comes before the fix lands or after it.>
    whose condition holds.
 3. **A spec states what, never why.** Where the project keeps decision records, the reasons live there
    and the spec names the section it implements. Where a spec and a decision disagree, the decision
-   wins and the spec is corrected — by the person, not by whoever is implementing it.
+   wins and the spec is corrected — a draft as rules 8 and 15 say, a ready one by the person, not by
+   whoever is implementing it.
 4. **Contracts hold only what other code depends on** — a table or schema, a message or payload, a
    function another component calls, an HTTP or command-line surface, a setting's or metric's name —
    with exact names and shapes. A name used inside one component is left out: the implementation lays
@@ -170,14 +171,16 @@ runs, and whether it comes before the fix lands or after it.>
    how a system the project uses but does not own behaves is set against that system's source, the
    documentation of the version in use, or a measurement; where none of these is possible, or the
    person did not agree to the one that is, the spec marks the statement unchecked, in the sentence
-   that makes it. A statement that fails its check is corrected with the person, then checked again.
+   that makes it. A statement that fails its check is corrected, with the person where it is theirs, a
+   record's or one they have been shown, then checked again.
    A check reads, a file of secrets only by one that prints no value; one that writes to an
    environment, costs money or calls a real external system runs only once the person agrees, told
    what it touches, and without that agreement it is not run, and is reported as not run. Whether an
    environment is anyone else's is theirs to say.
-9. **A spec is ready only once the person has accepted it and its statements have passed their
-   check.** A statement marked unchecked under rule 8 does not hold it back: the person accepts it as
-   marked. Its status says so, and until then it is a draft that no implementation starts from.
+9. **A spec is ready only once its statements have passed their check, what a feature's reader found
+   is answered (rule 15), and the person, shown each finding and its answer, has accepted it as it
+   then stands.** A statement marked unchecked under rule 8 does not hold it back: the person accepts
+   it as marked. Its status says so, and until then it is a draft that no implementation starts from.
 10. **A ready spec's goal, scope and contracts change only with the person's consent.** **Goal**,
     **In scope / out of scope** and **Contracts** are frozen, and so is a fix's **Symptom**: whoever
     implements the spec stops and asks before changing what the change does, what it leaves alone or
@@ -210,6 +213,21 @@ runs, and whether it comes before the fix lands or after it.>
 14. **Questions that do not depend on each other's answers are asked in one message.** Each gives its
     situation, its options and the one recommended, in terms a person who has not read the contracts
     can answer.
+
+### Read by another before it is ready
+
+15. **A feature's spec is read, before it is ready, by a reader who did not write it.** They answer
+    two questions: what it contradicts — itself, a decision record, another spec, the repository's own
+    instructions — and what goes wrong if it is implemented exactly as written. Where each looks, and
+    what counts as a finding, is the `spec-reviewer` agent's; the reader is told where the spec, the
+    records and the other specs are, and nothing else about it. The author's check of the spec's
+    statements (rule 8) is not repeated. Specs written together are read together, by one reader
+    started by whoever had them written, before any of them is ready. Each finding is answered: the
+    spec is corrected, with the person where rule 12 makes the choice theirs or the correction changes
+    a record or a goal, scope or contract they have been shown; or the finding is shown to be wrong; or
+    the person accepts the spec with it open. The corrections are read once more, by themselves; what
+    that finds, and anything not answered, goes to the person, not to another reading. Where nobody
+    else can read it, the person is told so before they accept it. A fix's spec has no such reading.
 
 ## Hard stops
 

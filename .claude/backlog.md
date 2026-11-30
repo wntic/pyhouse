@@ -17,20 +17,10 @@ that does not say Python. It also has to settle the four rules `CLAUDE.md` state
 both, `/pyhouse:setup`'s dependency list, the three commands it runs, and which part `tools/` goes with.
 Waits for a second language to have skills of its own. Open: whether git stays separate from delivery.
 
-### 128. `/pyhouse-delivery:spec` has the claims checked by an agent that did not write them
-**Proposed.** Step 4 is the author checking their own statements. In the week D222 describes, all four
-groups of specs added, unasked, a reviewer that read the spec against the code, and it was the filter
-that paid: at least 31 blockers in one group of 29 specs, before any code. Its own fixes broke things
-four times, caught by a recheck. 23 of 23 authors of the first group did not run the command at all,
-only the skill. Proposal: step 4's check is done by one agent given the spec and the repository, one for
-a batch of specs written together, **in place of** the self-check and not after it (D192), with one
-recheck of what changed. Open: whether a small fix needs it; what it costs on one ordinary spec —
-measure before building.
-
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D228).
+D216, D217, D219, D220, D222–D229).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a

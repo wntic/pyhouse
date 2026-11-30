@@ -31,9 +31,10 @@ Two architecture families exist because two kinds of service exist: hexagonal fo
 business rules of its own, flat for workers, ingest, ETL and glue with no rules to protect. The
 universal plugin holds what binds any Python project, including a library or a CLI tool.
 `pyhouse-delivery` holds how one change is delivered rather than how its code is written: the spec it is
-implemented from, its claims about today's system checked before any code exists, and its implementation
-— tests from the spec before the code, the gate, one review, one round of fixes — whose every edit to
-what is frozen is caught by a diff. The review ships there too, for a change with or without a spec; the
+implemented from, its claims about today's system checked before any code exists and a feature's spec
+read by an agent that did not write it (D229), and its implementation — tests from the spec before the
+code, the gate, one review, one round of fixes — whose every edit to what is frozen is caught by a
+diff. The review ships there too, for a change with or without a spec; the
 plugin holds in a repository of any language and depends on nothing (D226). `pyhouse-secrets` holds no
 skill: its hook keeps an agent from reading or destroying a file of secrets, in a repository of any
 language, while it may still name, check, load and copy one (D208). One more plugin, `pyhouse`, holds no

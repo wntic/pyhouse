@@ -50,9 +50,10 @@ stack, a different layout and a different domain?** If the honest answer is no, 
 rather than a style.
 
 The corollary for anything that reviews: the rules live in the skills, so a review artifact states none
-of its own. The one review the catalogue ships, `/pyhouse-delivery:change-review`, asks where to look
-rather than what code must be: each finding stands on a concrete failure scenario, and cites a skill
-only where one states the obligation the scenario breaks (D187). A project's own checks, which the
+of its own. The one review of a change the catalogue ships, `/pyhouse-delivery:change-review`, asks where
+to look rather than what code must be: each finding stands on a concrete failure scenario, and cites a
+skill only where one states the obligation the scenario breaks (D187); the `spec-reviewer` that reads a
+feature's spec does the same, on two statements that disagree or a scenario (D229). A project's own checks, which the
 reviewer reads from `.claude/review-checks.md` at the change's base, are the project's, written by its
 owner; the catalogue ships none (D214). The catalogue ships no conformance
 audit; the one it had was removed when nothing ran it (D200).
@@ -205,8 +206,8 @@ plugins/pyhouse-flat/                    8 flat-* skills
 plugins/pyhouse-git/                     2 git-* skills, /commit, /release, /release-notes,
                                          /pyhouse-git:adopt, /install-commit-hook and the
                                          commit-msg hook it installs — no dependency
-plugins/pyhouse-delivery/                2 delivery-* skills, /pyhouse-delivery:spec,
-                                         /pyhouse-delivery:implement and its implementer agent,
+plugins/pyhouse-delivery/                2 delivery-* skills, /pyhouse-delivery:spec and its spec
+                                         reviewer, /pyhouse-delivery:implement and its implementer,
                                          /change-review and agents/change-reviewer — no dependency
 plugins/pyhouse-secrets/                 no skills: the PreToolUse hook that keeps an agent from
                                          reading or destroying a file of secrets — no dependency
