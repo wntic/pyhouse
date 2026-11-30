@@ -88,7 +88,7 @@ too. The counts in every heading are the number of directories on disk.
 
 ### Delivery (2)
 
-- `delivery-spec` — The spec one change is implemented from, written before any code; contracts only what other code relies on, a fix in a shorter form, behaviour the tests are written from, its statements about today's system and any other it relies on checked before code, what is asked of the person and what the author assumes, and its goal, scope and contracts frozen once the spec is ready, its status set to implemented by the change that implements it; why a design was chosen stays in the project's decision record.
+- `delivery-spec` — The spec one change is implemented from, written before any code; contracts only what other code relies on, a fix in a shorter form, behaviour the tests are written from, its statements about today's system and any other it relies on checked before code, a feature's spec read by another before it is ready, what is asked of the person and what the author assumes, and its goal, scope and contracts frozen once the spec is ready, its status set to implemented by the change that implements it; why a design was chosen stays in the project's decision record.
 - `delivery-change-contract` — While a ready spec is implemented, the short list of what is frozen, everything else free, and every edit to what is frozen caught by a diff from a base commit rather than forbidden; the spec's own rules stay `delivery-spec`'s.
 
 ## Packaging — which plugin a skill ships in
@@ -111,14 +111,14 @@ of secrets. Like `pyhouse-git` it depends on nothing, and no skill may require i
 | `pyhouse-hex` | `plugins/pyhouse-hex/` | every `hex-*` skill (23) | `pyhouse-universal` |
 | `pyhouse-flat` | `plugins/pyhouse-flat/` | every `flat-*` skill (8) | `pyhouse-universal` |
 | `pyhouse-git` | `plugins/pyhouse-git/` | every `git-*` skill (2), `/commit`, `/release`, `/release-notes`, `/pyhouse-git:adopt`, `/install-commit-hook`, the `commit-msg` hook | — |
-| `pyhouse-delivery` | `plugins/pyhouse-delivery/` | every `delivery-*` skill (2), `/pyhouse-delivery:spec`, `/pyhouse-delivery:implement` with the `delivery-implementer` subagent behind it, `/pyhouse-delivery:change-review` with the `change-reviewer` subagent behind it | — |
+| `pyhouse-delivery` | `plugins/pyhouse-delivery/` | every `delivery-*` skill (2), `/pyhouse-delivery:spec` with the `spec-reviewer` subagent behind it, `/pyhouse-delivery:implement` with the `delivery-implementer` subagent behind it, `/pyhouse-delivery:change-review` with the `change-reviewer` subagent behind it | — |
 | `pyhouse-secrets` | `plugins/pyhouse-secrets/` | no skill; the PreToolUse hook that refuses reading or destroying a file of secrets | — |
 | `pyhouse` | `plugins/pyhouse/` | no skill; `/pyhouse:setup`, which runs the other plugins' setup commands in order | the other six |
 
 **`pyhouse` takes no skill.** It exists so one install brings the whole catalogue, and nothing depends
 on it, so no skill may name it. No prefix maps to it, and a skill is never added to it.
 
-**The review artifacts state no rules.** `/pyhouse-delivery:change-review` and the `change-reviewer` subagent behind it review a change for what it breaks and restate no rule a skill owns: their lenses say where to look, each finding stands on a concrete failure scenario, and a skill is cited only where it states the obligation the scenario breaks — never swept for findings.
+**The review artifacts state no rules.** `/pyhouse-delivery:change-review` and the `change-reviewer` subagent behind it review a change for what it breaks and restate no rule a skill owns: their lenses say where to look, each finding stands on a concrete failure scenario, and a skill is cited only where it states the obligation the scenario breaks — never swept for findings. The `spec-reviewer` subagent that reads a feature's spec does the same: its questions say where to look, and each finding stands on two statements that disagree or on a scenario.
 
 A new skill's directory goes under that plugin's `skills/`, beside its siblings. The plugin's own
 manifest is the single file `.claude-plugin/plugin.json`; nothing else belongs in that directory, and

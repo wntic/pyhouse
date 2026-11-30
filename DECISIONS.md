@@ -4414,3 +4414,48 @@ that meets one writes a check of its own in `.claude/review-checks.md`.
 
 **Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a change
 the review read lets through a dropped failure or a snapshot regenerated to match broken output.
+
+### D229 — A feature's spec is read by an agent that did not write it, before it is ready
+Taken by the maintainer (2026-11-30), closing backlog item 128, which proposed that step 4's check of the
+spec's statements be done by an agent that did not write them. The week D222 describes was read again
+before building it: the first reviews of one group of 19 specs whose authors had all loaded the command
+and had been told to check every statement, so that what a reviewer found there it found after the
+author's own check. The reports and their severities are the reviewers', not checked against the code;
+the kinds are one reader's, one per finding.
+
+Of 41 findings the reviewers called blocking or major, 5 were a statement about today's system that was
+false or unchecked, though the reviewers were told to open at least thirty and most did. 16 were a
+contradiction of a decision record or of a neighbouring spec, which the authors had been told to check
+and had not seen. 16 were silence: what breaks, or is left unproved, if the spec is built as written — a
+list that deadlocks, a country code the format reads as false, a process that cannot start after a
+rollback. 4 were form. So the statements stay the author's to check, as they are written, and the new
+reading asks the other two questions and is told not to repeat that check. It asks nothing about form.
+
+The reading is an addition to the author's check and not the replacement the item asked for, against
+D192's reading that a step earns its place: here a self-check of the same kind had been made and had
+missed. It is limited by what the week also showed. One reading and one recheck, because the correction
+of one deadlock added another and one spec's correction broke its neighbour. One reviewer for specs
+written together. None for a fix, whose symptom is reproduced. Nothing is told to the reviewer about the
+spec, where that week's reviewers were given the author's choices to judge, so its catch here may be
+smaller. The cost there was about 102 million tokens read from cache for the 19, 5 million a spec with
+rechecks and with four readings that returned no report.
+
+It binds every feature, though the 19 were a linked group written in parallel by different agents, where
+a contradiction between neighbours is likelier than in one spec written alone. Whether a single small
+feature gains from it is not known.
+
+The rule is in the skill, at the end so that nothing is renumbered, since authors load the skill without
+the command (D222); the command starts the reviewer, and where none can be started the person is told
+before they accept the spec.
+
+The check of the statements is now made as the draft is written, so a statement refuted before anyone has
+been shown it is corrected by the author alone, where rule 8 had every such correction made with the
+person. What D189 guards, a correction to something the person has seen, stated or recorded, still waits
+for them. Rule 3 is narrowed the same way: a draft is brought to the decision it contradicts by its
+author, the answer being one (D222), and a ready spec only by the person.
+
+**Reverse by:** removing rule 15 and its clauses in rules 3, 8 and 9 and in the description, the
+`spec-reviewer` agent, and the words about it in the two indexes, `CONVENTIONS.md`, `README.md`,
+`CLAUDE.md`, `kickoff.md` and the manifest, and restoring `/pyhouse-delivery:spec` as of the parent of
+this entry's commit — or limiting it to specs written together or that implement a decision record — when
+the readings of specs written alone find nothing that changes them.

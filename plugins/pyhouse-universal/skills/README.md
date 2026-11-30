@@ -20,7 +20,7 @@ repository:
 | `pyhouse-hex` | `plugins/pyhouse-hex/` | the 23 `hex-*` |
 | `pyhouse-flat` | `plugins/pyhouse-flat/` | the 8 `flat-*` |
 | `pyhouse-git` | `plugins/pyhouse-git/` | the 2 `git-*`, the `/commit`, `/release`, `/release-notes`, `/pyhouse-git:adopt` and `/install-commit-hook` commands |
-| `pyhouse-delivery` | `plugins/pyhouse-delivery/` | the 2 `delivery-*`, the `/pyhouse-delivery:spec`, `/pyhouse-delivery:implement` and `/pyhouse-delivery:change-review` commands and the implementer and reviewer agents behind the last two |
+| `pyhouse-delivery` | `plugins/pyhouse-delivery/` | the 2 `delivery-*`, the `/pyhouse-delivery:spec`, `/pyhouse-delivery:implement` and `/pyhouse-delivery:change-review` commands and the spec reviewer, implementer and change reviewer agents behind them |
 | `pyhouse-secrets` | `plugins/pyhouse-secrets/` | no skill; the hook that keeps an agent from reading or destroying a file of secrets |
 | `pyhouse` | `plugins/pyhouse/` | no skill; `/pyhouse:setup`, and the other six as its dependencies |
 
@@ -200,7 +200,7 @@ In `pyhouse-delivery`, which depends on nothing.
 
 | Skill | Owns |
 |---|---|
-| `delivery-spec` | The spec one change is implemented from — its sections and which exist only where the project has them, the short form of a fix, contracts limited to what other code depends on, the sign that one spec is several, behaviour stated as the list the tests are written from, a person's step as the command they run, its statements about today's system and any other it relies on checked before code, what is asked of the person and what the author assumes, and its goal, scope and contracts frozen once the spec is ready, its status set to implemented by the change that implements it |
+| `delivery-spec` | The spec one change is implemented from — its sections and which exist only where the project has them, the short form of a fix, contracts limited to what other code depends on, the sign that one spec is several, behaviour stated as the list the tests are written from, a person's step as the command they run, its statements about today's system and any other it relies on checked before code, a feature's spec read by another before it is ready, what is asked of the person and what the author assumes, and its goal, scope and contracts frozen once the spec is ready, its status set to implemented by the change that implements it |
 | `delivery-change-contract` | What implementing a ready spec may not change without the person — the short frozen list, everything else free, the base commits the change is measured from, and every edit to what is frozen caught by a diff from them rather than forbidden; whether a test edit weakened it is the review's to say |
 
 ## Conventions across both sets
