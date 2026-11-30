@@ -4459,3 +4459,22 @@ author, the answer being one (D222), and a ready spec only by the person.
 `CLAUDE.md`, `kickoff.md` and the manifest, and restoring `/pyhouse-delivery:spec` as of the parent of
 this entry's commit — or limiting it to specs written together or that implement a decision record — when
 the readings of specs written alone find nothing that changes them.
+
+### D230 — The catalogue is not split by subject: backlog 126 closed after its first step
+Taken by the maintainer (2026-11-30). Item 126 proposed splitting the catalogue into Python, delivery and
+perhaps git with releases, each in a repository or a marketplace of its own, with its own versions, tags,
+`DECISIONS.md` and `CHANGELOG.md` and a name that does not say Python. Its first step landed as D226: a
+repository in any language installs delivery with the review, git and secrets, and no Python, which was
+what the split was wanted for.
+
+What is left buys little today. One project in another language uses the catalogue, and no skills for
+its language are written. It would cost several repositories where there is one, the moving of installed
+plugins, and a settlement of what the one repository holds together now: the four rules `CLAUDE.md`
+states for git and Python both, `/pyhouse:setup`'s dependency list and the three commands it runs, which
+part `tools/` goes with, and whether git stays apart from delivery.
+
+It is closed and not kept as proposed, since it waited on no decision but on a second language having
+skills of its own.
+
+**Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a second
+language has skills of its own.
