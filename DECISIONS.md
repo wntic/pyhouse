@@ -7,6 +7,10 @@ does not survive in a diff, and because a decision nobody can find is one the ne
 
 This file is not a changelog. It holds only choices that could defensibly have gone the other way.
 
+A decision that reverses an earlier one, whole or in part, marks it in the same change: one bold line
+under the earlier entry's heading, naming what no longer holds and the new entry's number. A reader who
+searches reaches the earlier entry first, and nothing else there says it was reversed.
+
 ## Settled before execution began
 
 ### D1 — Keep the `flat-*` prefix; do not rename the family
@@ -112,6 +116,7 @@ Option (a) calls for one sentence in `flat-layered` too. That file is rewritten 
 sentence goes in there rather than being written into text about to move.
 
 ### D18 — Storage settings: engine factory, not a settings class per storage package
+**Reversed by D23; its single-package reading superseded by D81.**
 Plan 04 suggested `flat-persistence`'s single-service form carry its own settings class with a
 `MYAPP_` prefix. That contradicts `flat-layered` rules 7 and 8 — a package below the process
 definition importing settings, and two classes sharing one prefix. The single-service form is an
@@ -235,6 +240,7 @@ the plugin carried two engine sibling files, one per owning skill. Both files ar
 they held sit in their owning skills' `## Rules`, and there is no engine file left to merge.
 
 ### D36 — `flat-monorepo` stays in the flat plugin for now
+**Superseded by D44.**
 All nine of its rules survive a move to a universal `python-workspace`, and nothing in it is
 flat-specific. Not moved, because it changes counts in nineteen places and three of its rules currently
 lean on `flat-persistence` and `flat-test-integration-setup` for obligations a universal skill may name
@@ -482,6 +488,7 @@ clean report is never read as "the code is correct".
 ## Versioning
 
 ### D58 — `python-versioning` is a new universal skill, not an edit to `python-packaging`
+**The root-`__version__` occupant superseded by D74.**
 An audit of all 57 files under `skills/` found four fragments touching versions, every one a *token*
 rather than a rule: `__version__` named as the sole permitted occupant of an application root
 (`python-packaging`, `hex-architecture`), two inert `version = "0.1.0"` lines in `python-workspace`
@@ -553,6 +560,7 @@ description specific enough to understand without the diff.
 `## Releasing`; nothing else reads the types yet.
 
 ### D62 — `/commit` ships in a new `pyhouse-git` plugin, not in `pyhouse-universal`
+**That the plugin ships no skills superseded by D68.**
 The repository already had a private `/commit` in `.claude/commands/`, whose step 2 checks the
 catalogue's own contract and is meaningless anywhere else. What was wanted was a *shipped* command
 anyone can install, which is a different artifact with a different subject.
@@ -579,6 +587,7 @@ promise, which is honest for a plugin whose contents are expected to grow. It st
 something depends on it.
 
 ### D63 — The private command stopped restating the spec
+**That the private command points at `commands/commit.md` superseded by D68.**
 With the shipped command carrying the Conventional Commits template, scope rule, breaking-change form
 and description rules, the private one held a second copy — the exact drift failure this catalogue
 keeps finding in its own skills. Its step 4 now points at `plugins/pyhouse-git/commands/commit.md`,
@@ -1256,7 +1265,7 @@ for a transport failure; and replaced the startup-state recovery message with on
 `flat-project-setup` and `naming` sentences from the commit before this one, renumbering the durable
 obligations back to 13, and removing the superseded markers on D19, D51 and D90.
 
-## The hex family, reduced to what most hex services have
+## D108 onwards
 
 ### D108 — The sample application leaves the hex family
 **The blob-store add-on superseded by D109.**
@@ -1368,6 +1377,7 @@ conforming project breaks on, so nothing a reader carries needs to change.
 parent of the commit that removed them; the `/commit` pointer is not reversed on its own.
 
 ### D113 — The repository builds its own chunked upsert; the table-generic `bulk_upsert` is gone
+**The chunked write as the template superseded by D142.**
 `flat-persistence` shipped `bulk_upsert(conn, table, rows, conflict_columns, update_columns)` in
 `engine.py`, a table-agnostic helper carried over from the application the first skills were written
 from. The obligations it bound are the house pattern — one multi-row statement per chunk (rule 9), a
@@ -1478,6 +1488,7 @@ and the `match=`-free `pytest.raises(ValueError)` in `hex-test-domain` (template
 
 ### D117 — The flat entrypoint templates mark their optional blocks; a delivered record is timed by its sender
 **The delivered record's stamp (`FooDelivery`, later `FooChangePayload`) reversed by D169.**
+**`record_batch([foo])` reversed by D131.**
 Shape 1's process definition in `flat-entrypoint` and the uvicorn process definition in its `HTTP.md`
 built an engine and, in Shape 1, an HTTP client, followed by a sentence saying each block exists only
 for a role the service has. An agent copies the template and not the sentence after it, so a queue
@@ -1556,6 +1567,7 @@ either way. `meta-skill-author` now says so beside the field. No skill changes, 
 from the 18.
 
 ### D121 — A template earns its place by being copied
+**The keep of the forge settings block reversed by D130.**
 The maintainer's read-through found `## Template(s)` filled where nothing is copied: `git-branching`
 carried a fourteen-line script — switch, fixup, autosquash, force-with-lease push, open and merge the
 request — that no repository takes as written, that rule 4 does not need, and that named its branch
@@ -1951,6 +1963,8 @@ restoring the headings, the `UNIT_OF_WORK.md` lead, the replaced paragraphs and 
 middleware", from the parent of the commits that added this entry.
 
 ### D134 — A universal `persistence` skill owns every store-generic data-access obligation
+**That the chunked multi-row write stays in flat, and batched writes out of `persistence`, reversed
+by D142.**
 Taken by the maintainer on 2026-09-28 (backlog items 14 and 21, "all store-generic"), revised by a
 four-lens review and a re-verification. One universal reference skill, `persistence`, holds what every
 program with a store obeys whatever its family: one transaction owner per callable and none across two
@@ -2021,6 +2035,7 @@ verifier needs fail before the app reports ready.
 `hex-test-restapi-endpoint`; and the index lines.
 
 ### D136 — The test obligations any store or HTTP test carries are `test-principles`'s; the flat test skills keep their binding
+**The template's batch collapse superseded by D142.**
 Taken under backlog item 26 (batch 1: the four `flat-test-*` skills), after a four-lens audit, a
 four-lens verification and a check of the merged tree. What any project's store or HTTP test obliges
 lived in both families, worded apart; it now lives once in `test-principles`: a *Datastore contract*
@@ -2414,6 +2429,7 @@ and as a CLI with `ENTRYPOINT`.
 **Reverse by:** from the parent of the commits that added this entry, reverting them.
 
 ### D155 — A process that outlives one run stops after the run it holds
+**Reversed by D156; the flat loop's stop stays.**
 Taken by the maintainer (2026-10-08, backlog item 58), after a four-lens review. `python-container-image`
 delivers the platform's stop signal, but no skill said what a loop or a consumer does with it, and the
 flat loop template was `while True` around a sleep, which only a kill ends. The rule is the same in both
@@ -2458,6 +2474,7 @@ names stay out: `test-principles` already names a test for the rule it pins.
 
 ### D158 — A repository adopts the catalogue by writing it into its agents' instructions file
 **The `AGENTS.md` branch reversed by D164.**
+**`git-branching` rule 9 reversed by D159.**
 Taken autonomously on the maintainer's instruction (2026-10-09, backlog item 59), from 78 headless
 Claude Code runs and an end-to-end check, after a four-lens review. Installed plugins alone were not
 used: on a new service agents committed straight to the mainline (0/6 on a branch), loaded a git skill
@@ -3187,6 +3204,7 @@ relay paragraph to `UNIT_OF_WORK.md` and the skill's routing of the sending side
 D145 and D175 markers.
 
 ### D183 — A fifth plugin, `pyhouse`, installs the catalogue and sets a repository up in one command
+**That the command does not write the skill-listing budget reversed by D205.**
 Taken by the maintainer (2026-11-02). Adopting the catalogue took five install commands and five
 commands in the session — `/init`, `/choose-architecture`, both adopt commands and the hook — and the
 plugins lean on each other past their declared dependencies: `/choose-architecture` routes to either
@@ -3341,6 +3359,7 @@ paragraph in `CONVENTIONS.md` and `skills/README.md`, the manifest description, 
 
 ### D188 — A sixth plugin, `pyhouse-delivery`, and the spec a change is implemented from
 **That it depends on `pyhouse-universal` ended by D226.**
+**Its criteria ended by D192.**
 Taken by the maintainer (2026-11-04). In an adopted repository whose changes were implemented by agents
 from written specs, the specs failed in two ways no style rule reaches. They grew to hundreds of lines,
 because their contracts section carried the exact names and types of functions inside one component —
@@ -3384,6 +3403,7 @@ in `plugins/pyhouse/.claude-plugin/plugin.json`, and reverting the plugin and co
 prefix table and `.claude/commands/kickoff.md`.
 
 ### D189 — The spec command's waits hold when the skill runs alone, and contracts get a test
+**Rule 11's consent moved to `delivery-change-contract` rule 9 by D193.**
 Taken by the maintainer (2026-11-04), from a first run of `/pyhouse-delivery:spec` on a new service in
 an adopted repository. The person typed the skill's own name from the `/` menu instead of the command,
 and every step only the command held was skipped: the draft was marked ready without the person seeing
@@ -3415,6 +3435,7 @@ environment others share", with the command's step 4 stating the ask again; and 
 test, the **Where the code goes** clause and the preamble's sentence on earlier specs.
 
 ### D190 — A ready spec is implemented by step agents whose every edit outside the change is caught by a diff
+**Declarations, the skeleton, the test writer, acceptance and the prover ended by D192.**
 Taken by the maintainer (2026-11-04). In an adopted repository whose specs were implemented by an
 implementer agent and a separate tester, the edits that mattered were not forbidden ones but silent
 ones. The implementer edited the tester's tests in 17 of 20 specs, so an edit stopped being a signal,
@@ -3468,6 +3489,8 @@ READMEs and `CONVENTIONS.md` (index, packaging), the sentence in `.claude/comman
 restoring backlog item 85.
 
 ### D191 — A criterion is a test written before the code by default; the stand keeps a fixed block and what no test can show
+**The criteria, acceptance, the prover and the test writer ended by D192; the gate run by the
+command by D194.**
 Taken by the maintainer (2026-11-07), from nine changes implemented through `/pyhouse-delivery:implement`
 in an adopted repository. Four of the nine had a criterion fail through its own fault, not the code's:
 the stand criteria were commands, and the commands were what was wrong — a schema-dump comparison that
@@ -3919,6 +3942,7 @@ are kept in the sources repository.
 `CLAUDE.md`'s "Source material is evidence" goes with it.
 
 ### D208 — `pyhouse-secrets` refuses reading and destroying a file of secrets, never naming one, and first only logs
+**That it first only logs ended by D221.**
 Taken by the maintainer (2026-11-17, agreed in D204 as backlog items 117 and 120; settled while it was
 built on 2026-11-18). An agent was kept out of dotenv files by a PreToolUse hook outside the catalogue,
 kept by hand in two copies, which refused any command whose text held the name. Of the 359 refusals in
