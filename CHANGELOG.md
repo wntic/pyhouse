@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.45.0 — 2026-11-30
+
+Plugin versions in this release: `pyhouse-delivery` 0.12.0 (from 0.11.0); `pyhouse-universal` 0.30.0,
+`pyhouse-hex` 0.16.1, `pyhouse-flat` 0.13.1, `pyhouse-git` 0.13.0, `pyhouse-secrets` 0.2.0 and
+`pyhouse` 0.4.0 are unchanged.
+
+### Added
+
+- **A feature's spec is read by an agent that did not write it, before it can be ready.** The new
+  `spec-reviewer` agent, which `/pyhouse-delivery:spec` starts, asks two questions: what the spec
+  contradicts — itself, a decision record, another spec, the repository's agent instructions — and what
+  goes wrong if it is built exactly as written. Each finding is two statements that disagree or a
+  scenario that goes wrong, never form or wording. You are shown every finding with its answer — the
+  spec corrected, the finding shown to be wrong, or left open for you to accept — and what was corrected
+  is read once more. A fix's spec has no such reading. Specs written together are read together, by one
+  reviewer, and stay drafts until then. Where no agent can be started, you are told the spec was not
+  read before you accept it. The reading costs tokens on every feature.
+
+### Changed
+
+- **A spec's statements about today's system are checked while the draft is written,** rather than after
+  you have seen it. What a check refutes is corrected by the author where you have not been shown it.
+  What you said, what a decision record says and what you have been shown is still corrected with you.
+- **You accept the spec last,** once its statements have passed their check and the findings of its
+  reading are answered, as it then stands. An acceptance given before the spec was corrected no longer
+  makes it ready.
+- **A draft that contradicts a decision record is brought to the record by its author.** It comes to you
+  only where the correction changes a record, or a goal, scope or contract you have been shown, or where
+  the choice is yours. A ready spec is still corrected only by you.
+
 ## 0.44.0 — 2026-11-30
 
 Plugin versions in this release: `pyhouse-delivery` 0.11.0 (from 0.10.1) and `pyhouse-universal` 0.30.0
