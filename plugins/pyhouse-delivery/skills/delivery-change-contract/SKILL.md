@@ -13,9 +13,11 @@ is caught by a diff from a fixed commit, and reaches the person as a stop.
 ## When to use vs. neighbours
 
 - What a spec holds, and which of its sections are frozen once it is ready → `delivery-spec`.
-- Whether a test is strong enough, at which level, and a fix's failing test → `test-principles`.
+- A fix's failing test → `delivery-spec` rule 2. Whether a test is strong enough, and at which level →
+  the project's own test rules; in a Python project `test-principles`, in the `pyhouse-universal`
+  plugin, where installed.
 - Whether an edit to a test repaired its form or weakened its meaning →
-  `/pyhouse-universal:change-review`, which classifies every such edit from the diff, and is told the
+  `/pyhouse-delivery:change-review`, which classifies every such edit from the diff, and is told the
   tests' base so that a test written before the code counts as one that existed.
 - The messages of the change's commits → `git-commit-message`, in the `pyhouse-git` plugin, where
   installed.
@@ -49,7 +51,7 @@ is caught by a diff from a fixed commit, and reaches the person as a stop.
 4. **An artifact the list does not name takes the standing of what it serves.** A fixture or a test
    helper follows the tests it serves; a file that guards other files follows the checks that guard the
    repository.
-5. **The project names its paths; the list is this skill's.** Which directory holds the tests, which
+5. **The project names its paths; the list is this skill's.** Where the tests live, which
    file is the architecture test, where CI lives — the project records them in its agent instructions.
    Where it records none, they are read from the repository, and the person is told the paths were not
    named.
@@ -90,4 +92,4 @@ is caught by a diff from a fixed commit, and reaches the person as a stop.
 - Asked to write or check the spec itself, or to decide whether it is ready → stop, use
   `delivery-spec`.
 - Asked whether the change is correct, or what it breaks → stop, use
-  `/pyhouse-universal:change-review`.
+  `/pyhouse-delivery:change-review`.

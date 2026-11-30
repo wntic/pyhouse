@@ -50,7 +50,7 @@ stack, a different layout and a different domain?** If the honest answer is no, 
 rather than a style.
 
 The corollary for anything that reviews: the rules live in the skills, so a review artifact states none
-of its own. The one review the catalogue ships, `/pyhouse-universal:change-review`, asks where to look
+of its own. The one review the catalogue ships, `/pyhouse-delivery:change-review`, asks where to look
 rather than what code must be: each finding stands on a concrete failure scenario, and cites a skill
 only where one states the obligation the scenario breaks (D187). A project's own checks, which the
 reviewer reads from `.claude/review-checks.md` at the change's base, are the project's, written by its
@@ -68,9 +68,9 @@ claude plugin install pyhouse@pyhouse              # all six, or one: pyhouse-he
 repository**: step 2 checks the catalogue contract — frontmatter, the placeholder vocabulary, the two
 layers, the index counts — because there is no Python here to lint. It calls nothing external.
 
-`/pyhouse-universal:change-review` (shipped in that plugin, not in `.claude/commands/`) is the other
-direction: its subject is a **Python project that installs the catalogue**. It reviews one change of
-such a project for what it breaks — contracts, failure paths, tests — through the `change-reviewer`
+`/pyhouse-delivery:change-review` (shipped in that plugin, not in `.claude/commands/`) is the other
+direction: its subject is a **project that installs the plugin**, in any language. It reviews one change
+of such a project for what it breaks — contracts, failure paths, tests — through the `change-reviewer`
 subagent, in one find run; it is the review a change goes through before it lands.
 
 `/kickoff` (in `.claude/commands/`) starts a session: it carries why this catalogue exists, the lessons
@@ -199,16 +199,15 @@ tools/measure_skill_loading.py           runs a fixed set of short prompts throu
 plugins/pyhouse/                         no skills: depends on the other six and ships /pyhouse:setup,
                                          which runs their setup commands in order
 plugins/pyhouse-universal/               18 skills (17 universal + meta-skill-author),
-                                         /choose-architecture, /change-review,
-                                         /pyhouse-universal:adopt, agents/change-reviewer
+                                         /choose-architecture, /pyhouse-universal:adopt
 plugins/pyhouse-hex/                     23 hex-* skills
 plugins/pyhouse-flat/                    8 flat-* skills
 plugins/pyhouse-git/                     2 git-* skills, /commit, /release, /release-notes,
                                          /pyhouse-git:adopt, /install-commit-hook and the
                                          commit-msg hook it installs — no dependency
 plugins/pyhouse-delivery/                2 delivery-* skills, /pyhouse-delivery:spec,
-                                         /pyhouse-delivery:implement and its implementer agent —
-                                         depends on pyhouse-universal only
+                                         /pyhouse-delivery:implement and its implementer agent,
+                                         /change-review and agents/change-reviewer — no dependency
 plugins/pyhouse-secrets/                 no skills: the PreToolUse hook that keeps an agent from
                                          reading or destroying a file of secrets — no dependency
 ```
@@ -250,10 +249,14 @@ separately, one `v<version>` naming an aggregate where one artifact ships every 
 moving by a minor if any member moved by a minor or more and by a patch if every member that moved only
 patched — stated by `/release` and by `python-versioning` rule 13. None is a duplicate to delete.
 
-`delivery-*` → `pyhouse-delivery`, which holds how one change is delivered — its spec and its implementation
-— rather than how its code is written. It depends on `pyhouse-universal`
-like a family plugin, and on nothing else: it does not depend on `pyhouse-git`, which it may name only
-as an example, and no other skill plugin depends on it.
+`delivery-*` → `pyhouse-delivery`, which holds how one change is delivered — its spec and its
+implementation — rather than how its code is written, in a repository of any language. It also holds the
+review a change goes through before it lands, with or without a spec. It depends on nothing: it may name
+a Python skill or a `git-*` skill only as an example, and must read correctly with it absent, and no
+other skill plugin depends on it. The two rules it shares with a Python skill are stated in both, worded
+to agree: a fix's regression test is seen to fail on the code being fixed (`delivery-spec` rule 2,
+`test-principles` *A defect's test*), and a test asserts the result so that a wrong one fails
+(`delivery-implementer`, `test-principles` *Assert strength*). Neither is a duplicate to delete.
 
 `pyhouse-secrets` holds no skill: only a PreToolUse hook that refuses an agent reading a file of secrets
 or destroying one, and never refuses naming one (D208). Like `pyhouse-git` it stands outside the graph,

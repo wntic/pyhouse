@@ -95,29 +95,30 @@ too. The counts in every heading are the number of directories on disk.
 
 The catalogue is distributed on the Claude Code marketplace as seven plugins under the marketplace name
 `pyhouse`. Three of them hold Python house style, and every new Python skill belongs to exactly one of
-those three. The fourth, `pyhouse-git`, ships beside them and holds the `git-*` skills — repository workflow rather than Python house style. It
-depends on nothing and no skill plugin depends on it, so a `git-*` skill may name a catalogue
-skill only as an example and must read correctly in a repository with no Python in it. The fifth,
-`pyhouse-delivery`, holds the `delivery-*` skills — how one change is specified and delivered rather
-than how its code is written. It depends on `pyhouse-universal` like a family plugin, and on nothing
-else: a `delivery-*` skill may name a `git-*` skill only as an example. The sixth, `pyhouse-secrets`,
-holds no skill: only the hook that keeps an agent from reading or destroying a file of secrets. Like
-`pyhouse-git` it depends on nothing, and no skill may require it.
+those three. The fourth, `pyhouse-git`, ships beside them and holds the `git-*` skills — repository
+workflow rather than Python house style. It depends on nothing and no skill plugin depends on it, so a
+`git-*` skill may name a catalogue skill only as an example and must read correctly in a repository with
+no Python in it. The fifth, `pyhouse-delivery`, holds the `delivery-*` skills — how one change is
+specified and delivered rather than how its code is written, in a repository of any language — and the
+review a change goes through before it lands. It depends on nothing: a `delivery-*` skill may name a
+`git-*` or a Python skill only as an example, and must read correctly with it absent. The sixth,
+`pyhouse-secrets`, holds no skill: only the hook that keeps an agent from reading or destroying a file
+of secrets. Like `pyhouse-git` it depends on nothing, and no skill may require it.
 
 | Plugin | Directory | Contains | Depends on |
 |---|---|---|---|
-| `pyhouse-universal` | `plugins/pyhouse-universal/` | the 17 unprefixed universal skills + `meta-skill-author`, the architecture chooser `architecture-choice` among them, with its `/choose-architecture` command, the `/pyhouse-universal:change-review` command with the `change-reviewer` subagent behind it, and `/pyhouse-universal:adopt` | — |
+| `pyhouse-universal` | `plugins/pyhouse-universal/` | the 17 unprefixed universal skills + `meta-skill-author`, the architecture chooser `architecture-choice` among them, with its `/choose-architecture` command, and `/pyhouse-universal:adopt` | — |
 | `pyhouse-hex` | `plugins/pyhouse-hex/` | every `hex-*` skill (23) | `pyhouse-universal` |
 | `pyhouse-flat` | `plugins/pyhouse-flat/` | every `flat-*` skill (8) | `pyhouse-universal` |
 | `pyhouse-git` | `plugins/pyhouse-git/` | every `git-*` skill (2), `/commit`, `/release`, `/release-notes`, `/pyhouse-git:adopt`, `/install-commit-hook`, the `commit-msg` hook | — |
-| `pyhouse-delivery` | `plugins/pyhouse-delivery/` | every `delivery-*` skill (2), `/pyhouse-delivery:spec`, `/pyhouse-delivery:implement` with the `delivery-implementer` subagent behind it | `pyhouse-universal` |
+| `pyhouse-delivery` | `plugins/pyhouse-delivery/` | every `delivery-*` skill (2), `/pyhouse-delivery:spec`, `/pyhouse-delivery:implement` with the `delivery-implementer` subagent behind it, `/pyhouse-delivery:change-review` with the `change-reviewer` subagent behind it | — |
 | `pyhouse-secrets` | `plugins/pyhouse-secrets/` | no skill; the PreToolUse hook that refuses reading or destroying a file of secrets | — |
 | `pyhouse` | `plugins/pyhouse/` | no skill; `/pyhouse:setup`, which runs the other plugins' setup commands in order | the other six |
 
 **`pyhouse` takes no skill.** It exists so one install brings the whole catalogue, and nothing depends
 on it, so no skill may name it. No prefix maps to it, and a skill is never added to it.
 
-**The review artifacts state no rules.** `/pyhouse-universal:change-review` and the `change-reviewer` subagent behind it review a change for what it breaks and restate no rule a skill owns: their lenses say where to look, each finding stands on a concrete failure scenario, and a skill is cited only where it states the obligation the scenario breaks — never swept for findings.
+**The review artifacts state no rules.** `/pyhouse-delivery:change-review` and the `change-reviewer` subagent behind it review a change for what it breaks and restate no rule a skill owns: their lenses say where to look, each finding stands on a concrete failure scenario, and a skill is cited only where it states the obligation the scenario breaks — never swept for findings.
 
 A new skill's directory goes under that plugin's `skills/`, beside its siblings. The plugin's own
 manifest is the single file `.claude-plugin/plugin.json`; nothing else belongs in that directory, and

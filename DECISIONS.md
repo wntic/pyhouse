@@ -3296,6 +3296,7 @@ row and schema-table wording in `persistence`, *A defect's test*, the rule 8 wor
 clause and the two index lines in `test-principles`, and the last sentence of `git-commit-message` rule 5.
 
 ### D187 — A change is reviewed for what it breaks by `/change-review`, whose findings stand on a scenario rather than a rule
+**That it ships in `pyhouse-universal` ended by D226.**
 **That `/pyhouse-universal:code-review` stays an audit run on request ended by D200.**
 Taken by the maintainer (2026-11-04). Revisits D53 in one respect: D53 and `CLAUDE.md` held that a review
 artifact states none of its own criteria, and `/pyhouse-universal:code-review` hunts no bugs. That left
@@ -3339,6 +3340,7 @@ paragraph in `CONVENTIONS.md` and `skills/README.md`, the manifest description, 
 `.claude/commands/kickoff.md`, and the pointers in `code-review.md` and `pyhouse-reviewer`'s description. D53 then holds unrevised.
 
 ### D188 — A sixth plugin, `pyhouse-delivery`, and the spec a change is implemented from
+**That it depends on `pyhouse-universal` ended by D226.**
 Taken by the maintainer (2026-11-04). In an adopted repository whose changes were implemented by agents
 from written specs, the specs failed in two ways no style rule reaches. They grew to hundreds of lines,
 because their contracts section carried the exact names and types of functions inside one component —
@@ -4327,3 +4329,36 @@ the caller cannot help being made to hand back. Not yet seen on a real gate.
 
 **Reverse by:** removing the paragraph from *Checking your work* of `delivery-implementer`, when Claude
 Code lets an agent wait for a child that is waiting on a command, or delivers the child's report to it.
+
+### D226 — The review moves to `pyhouse-delivery`, which stops depending on Python
+Taken by the maintainer (2026-11-30), doing backlog item 130 and the first step of 126. Specs are now
+implemented in repositories that are not Python: 37 of them in a TypeScript frontend, where delivery and
+`change-reviewer` worked unchanged. Installing them brought eighteen Python skills along, and 34 of 71
+implementer runs loaded `test-principles` because the agent named it. No harm to the code was found;
+what is bought is that such a repository installs no Python.
+
+The only real dependency was the review, which `/pyhouse-delivery:implement` runs. The command and the
+`change-reviewer` agent move out of `pyhouse-universal` into `pyhouse-delivery`, which then depends on
+nothing. A plugin of its own for the review was built first and dropped before it landed: it added an
+eighth plugin and a dependency for one command and one agent, and no one was seen to install the review
+without delivery. What that costs is that a repository which writes no specs takes the two delivery
+skills with the review. No alias is left behind: it would call a plugin `pyhouse-universal` does not
+depend on. A project with `pyhouse-universal` or a family and no delivery loses the command until it
+installs `pyhouse-delivery`, and one that got `pyhouse-universal` only through delivery installs it
+itself.
+
+What delivery took from `test-principles` is stated in delivery without a language: a test asserts the
+result itself, and a fix's regression test is seen failing on the symptom, with the same exception and
+the same record of it (`delivery-spec` rule 2, kept in agreement with *A defect's test*). The skill is
+still named, for a Python project where it is installed, so it goes on loading there. Levels and
+substitution are the project's own test rules. `change-reviewer`'s citations of Python skills are
+conditional on their being installed.
+
+**Reverse by:** moving the command and the agent back to `pyhouse-universal`, with `change-reviewer`'s
+wording, and restoring the dependency, description and keywords of `pyhouse-delivery`, the description
+and keywords of `pyhouse-universal`, `marketplace.json`'s description, `delivery-spec`,
+`delivery-change-contract`, `delivery-implementer`, `/pyhouse-delivery:implement`, `CLAUDE.md`,
+`kickoff.md`, both READMEs, `CONVENTIONS.md`, the lines this entry put under D187 and D188, and backlog
+items 123, 126 and 130 with the Agreed range, as of the parent of this entry's commit. A repository that
+wants the review and no specs is the reason to split it out, into a plugin that repository and one that
+writes specs can each install.

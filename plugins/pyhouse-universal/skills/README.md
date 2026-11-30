@@ -16,17 +16,20 @@ repository:
 
 | Plugin | Directory | Skills |
 |---|---|---|
-| `pyhouse-universal` | `plugins/pyhouse-universal/` | the 17 universal + `meta-skill-author`, the `/choose-architecture`, `/pyhouse-universal:change-review` and `/pyhouse-universal:adopt` commands |
+| `pyhouse-universal` | `plugins/pyhouse-universal/` | the 17 universal + `meta-skill-author`, the `/choose-architecture` and `/pyhouse-universal:adopt` commands |
 | `pyhouse-hex` | `plugins/pyhouse-hex/` | the 23 `hex-*` |
 | `pyhouse-flat` | `plugins/pyhouse-flat/` | the 8 `flat-*` |
 | `pyhouse-git` | `plugins/pyhouse-git/` | the 2 `git-*`, the `/commit`, `/release`, `/release-notes`, `/pyhouse-git:adopt` and `/install-commit-hook` commands |
-| `pyhouse-delivery` | `plugins/pyhouse-delivery/` | the 2 `delivery-*`, the `/pyhouse-delivery:spec` and `/pyhouse-delivery:implement` commands and the implementer agent behind the second |
+| `pyhouse-delivery` | `plugins/pyhouse-delivery/` | the 2 `delivery-*`, the `/pyhouse-delivery:spec`, `/pyhouse-delivery:implement` and `/pyhouse-delivery:change-review` commands and the implementer and reviewer agents behind the last two |
+| `pyhouse-secrets` | `plugins/pyhouse-secrets/` | no skill; the hook that keeps an agent from reading or destroying a file of secrets |
+| `pyhouse` | `plugins/pyhouse/` | no skill; `/pyhouse:setup`, and the other six as its dependencies |
 
-Installing `pyhouse-hex`, `pyhouse-flat` or `pyhouse-delivery` brings `pyhouse-universal` with it. To carry a family
+Installing `pyhouse-hex` or `pyhouse-flat` brings `pyhouse-universal` with it. To carry a family
 everywhere without the marketplace, copy that plugin's `skills/` **and** `pyhouse-universal/skills/`
 into a project's `.claude/skills/` or into `~/.claude/skills/`; copying carries the skills only, not
-`/choose-architecture`, `/pyhouse-universal:change-review`, `/pyhouse-universal:adopt` or the reviewer subagent. **This index ships inside `pyhouse-universal`, so every install has it** — and
-it lists the whole catalogue, including the skills of a family plugin that is not installed.
+`/choose-architecture`, `/pyhouse-universal:adopt` or another plugin's commands. **This index ships
+inside `pyhouse-universal`, so every Python install has it** — and it lists the whole catalogue,
+including the skills of a family plugin that is not installed.
 
 ## How the catalogue fits together
 
@@ -39,17 +42,17 @@ catalogue does not cover. It is itself universal, because it is what you consult
 which family you are in, and the `/choose-architecture` command walks it one question at a time.
 
 **The catalogue ships as seven plugins** on the Claude Code marketplace: `pyhouse-universal` (the
-unprefixed skills, `meta-skill-author`, the chooser), `pyhouse-hex` and `pyhouse-flat` for Python
-house style, and `pyhouse-git`, which ships beside them for repository workflow rather than Python house style; it depends on
-nothing, no skill plugin depends on it, and it holds in a repository of any language.
-`pyhouse-delivery` holds how one change is delivered rather than how its code is written, and depends on
-`pyhouse-universal` alone. `pyhouse-secrets` holds no skill: a hook that keeps an agent from
-reading or destroying a file of secrets, depending on nothing. The seventh, `pyhouse`, holds no skill:
-it depends on the other six, so one install brings the whole catalogue, and
-ships `/pyhouse:setup`, which runs their setup commands in order. Both family
-plugins depend on `pyhouse-universal`, which Claude Code enables transitively, so installing one family
-always brings the universal skills with it. `pyhouse-universal` is installable alone: a universal skill
-may *name* a family skill as an example but never require one.
+unprefixed skills, `meta-skill-author`, the chooser), `pyhouse-hex` and `pyhouse-flat` for Python house
+style, and `pyhouse-git`, which ships beside them for repository workflow rather than Python house
+style; it depends on nothing, no skill plugin depends on it, and it holds in a repository of any
+language. `pyhouse-delivery` holds how one change is delivered rather than how its code is written — its
+spec, its implementation and its review — in a repository of any language, and depends on nothing.
+`pyhouse-secrets` holds no skill: a hook that keeps an agent from reading or destroying a file of
+secrets, depending on nothing. The seventh, `pyhouse`, holds no skill: it depends on the other six, so
+one install brings the whole catalogue, and ships `/pyhouse:setup`, which runs their setup commands in
+order. Both family plugins depend on `pyhouse-universal`, which Claude Code enables transitively, so
+installing one family always brings the universal skills with it. `pyhouse-universal` is installable
+alone: a universal skill may *name* a family skill as an example but never require one.
 
 Frontmatter and description rules — including the real length limits — are owned by
 `meta-skill-author`. `description` truncates at **1,536 characters**, and the skill listing has a total
@@ -193,7 +196,7 @@ In `pyhouse-git`, which depends on nothing and holds in a repository of any lang
 
 ## Delivery (2)
 
-In `pyhouse-delivery`, which depends on `pyhouse-universal` alone.
+In `pyhouse-delivery`, which depends on nothing.
 
 | Skill | Owns |
 |---|---|
