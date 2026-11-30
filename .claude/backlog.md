@@ -88,18 +88,10 @@ a Python project, as `pyhouse-git` names catalogue skills; the same in `change-r
 plugin's dependency, since `/pyhouse-delivery:implement` also runs the review that ships in
 `pyhouse-universal`; whether it lands before 125.
 
-### 132. An implementer's report reaches the session that started `/pyhouse-delivery:implement`
-**Proposed, to be reproduced first.** Where the command was run by a subagent an orchestrator had started,
-the implementers' reports went to the orchestrator instead of the subagent that started them: about 50 of
-its 109 messages were forwarding, and one forwarded instruction stopped a working implementer in its gate.
-It may be Claude Code's behaviour rather than the command's. Reproduce on the current version with one
-nested run; then either the command says how it is run by an orchestrator (the implementer and the review
-started by it directly), or the item is closed as not ours.
-
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D224).
+D216, D217, D219, D220, D222–D225).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a
