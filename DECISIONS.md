@@ -4392,3 +4392,25 @@ is none, was weighed and left out: it passes through the same agents.
 **Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a defect
 gets past a review that a check proposed for an earlier one, and never shown to the person, would have
 caught.
+
+### D228 — `change-reviewer` gains no question on a dropped failure or a regenerated snapshot: backlog 133 closed unbuilt
+Taken by the maintainer (2026-11-30). Item 133, from the review of D226, named two gaps in the reviewer's
+lenses. Lens 2 question 1 asks what a call raises and whether it is caught or escapes, and nothing asks
+about a failure that is neither, only dropped: an error value ignored, a promise nobody awaits, a
+background task whose result nobody reads. Lens 3 question 4 names "a test", and the reading steps skim
+generated and data files, so a stored snapshot regenerated to match broken output need not be classified
+as form or meaning. Both gaps are in the text, confirmed by the verifier of that review.
+
+Neither is seen to have let a defect through. The reports on the week D222 describes, in which 122 specs
+were implemented, trace thirteen findings of two end-to-end runs to where each began. Two are failures
+that went unreported, and both began in code older than that week's work; the reports do not say whether
+the review had ever read it. No report mentions a snapshot or a golden file. These are the reports on
+one project, searched, and not its transcripts or its code.
+
+Against that stands a cost already seen: with the section D214 added, a finding the lenses had made in 3
+runs of 3 was made in 0 of 2. Two clauses are smaller than a section, but whether they cost a finding
+could only be told by runs that spend the usage window, for gaps no defect has come through. A project
+that meets one writes a check of its own in `.claude/review-checks.md`.
+
+**Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a change
+the review read lets through a dropped failure or a snapshot regenerated to match broken output.
