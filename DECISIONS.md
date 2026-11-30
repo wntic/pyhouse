@@ -4285,6 +4285,12 @@ entry was decided from.
 sentences of `README.md` and `CLAUDE.md`, as of the parent of this entry's commit.
 
 ### D222 — A spec's author asks only what the person alone can decide, and asks it together
+**That neither group's specs were corrected afterwards is wrong for one of the two (found 2026-12-01).** It
+had written four points for a third person, each with what was taken meanwhile; the answers changed
+three, and four ready specs were corrected before they were implemented. The rules stand: the changed
+points were about money and users, which rule 12 asks. The reverse condition below starts from
+these corrections, not from none.
+
 Taken by the maintainer (2026-11-30). `/pyhouse-delivery:spec` step 2 asked for "one question per turn".
 In a week in which 122 specs were implemented, the person took the recommended option in 63 of the 78
 questions asked while the system was designed, one group of 18 specs spent 320 minutes waiting for
