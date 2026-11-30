@@ -88,14 +88,6 @@ a Python project, as `pyhouse-git` names catalogue skills; the same in `change-r
 plugin's dependency, since `/pyhouse-delivery:implement` also runs the review that ships in
 `pyhouse-universal`; whether it lands before 125.
 
-### 131. Delivery says nothing about an index of specs
-**Proposed.** D199 makes none and moves the row only where a project keeps one. With up to five branches
-at a time, that one index line was the conflict in at least seven merges of the same frontend; another
-repository of the system without an index missed nothing in 44 specs. Proposal: the clauses go from
-`delivery-spec` rule 11, `/pyhouse-delivery:spec` steps 3 and 5 and `/pyhouse-delivery:implement`, and a
-project that wants an index generates it or states it in its own `CLAUDE.md`. It reverses part of D199.
-Against: the project can drop its index today without a change here — try that first.
-
 ### 132. An implementer's report reaches the session that started `/pyhouse-delivery:implement`
 **Proposed, to be reproduced first.** Where the command was run by a subagent an orchestrator had started,
 the implementers' reports went to the orchestrator instead of the subagent that started them: about 50 of
@@ -107,7 +99,7 @@ started by it directly), or the item is closed as not ours.
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222, D223).
+D216, D217, D219, D220, D222–D224).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a

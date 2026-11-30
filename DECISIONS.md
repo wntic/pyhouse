@@ -4293,3 +4293,15 @@ knowingly. Consent for a check that costs money or calls the system was already 
 
 **Reverse by:** removing the sentence from rule 8, the one from rule 9, the clause in the description and
 the two index lines, and the words in `/pyhouse-delivery:spec` step 5.
+
+### D224 — Delivery keeps its clauses about an index of specs
+Taken by the maintainer (2026-11-30), closing backlog item 131 with nothing changed. It proposed
+removing from `delivery-spec` rule 11, `/pyhouse-delivery:spec` and `/pyhouse-delivery:implement` the
+clauses that keep an existing index's row in step with a spec's status: with up to five branches at a
+time, that one line was the conflict in at least seven merges of one adopted repository, and another
+repository of the same system that kept no index missed nothing in 44 specs. But D199 makes no index, so
+the cost falls only on a project that chose to keep one, and it can stop without a change here. Removing
+the clauses would leave a project that keeps one with rows that go stale.
+
+**Reverse by:** removing those clauses, when a project that wants its index and generates it, or says
+in its own `CLAUDE.md` how it is kept, is made to edit it by hand because of them.
