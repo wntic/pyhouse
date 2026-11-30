@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.44.0 — 2026-11-30
+
+Plugin versions in this release: `pyhouse-delivery` 0.11.0 (from 0.10.1) and `pyhouse-universal` 0.30.0
+(from 0.29.1); `pyhouse-hex` 0.16.1, `pyhouse-flat` 0.13.1, `pyhouse-git` 0.13.0, `pyhouse-secrets`
+0.2.0 and `pyhouse` 0.4.0 are unchanged.
+
+### Breaking
+
+- **The change review moves to `pyhouse-delivery`, which no longer installs `pyhouse-universal`.**
+  `/pyhouse-universal:change-review` is now `/pyhouse-delivery:change-review`, with the same arguments.
+  The `change-reviewer` agent moves with it. The old name is not kept as an alias. To upgrade:
+  1. Update both plugins together: `claude plugin update pyhouse-delivery@pyhouse` and
+     `claude plugin update pyhouse-universal@pyhouse`. With only `pyhouse-universal` updated, an older
+     `/pyhouse-delivery:implement` calls a command that is gone.
+  2. Replace the old name wherever your repositories write it, such as `CLAUDE.md` or a saved prompt.
+  3. If you have `pyhouse-universal` or a family without `pyhouse-delivery`, install the review with
+     `claude plugin install pyhouse-delivery@pyhouse`.
+  4. If `pyhouse-universal` came only with `pyhouse-delivery` and you want to keep it, run
+     `claude plugin install pyhouse-universal@pyhouse`. Until you do, `claude plugin prune` may remove it.
+
+### Changed
+
+- **`pyhouse-delivery` works in a repository of any language, and depends on nothing.** Install it alone
+  for a frontend or a service in another language: you get the spec, its implementation and the review,
+  and no Python skills. The tests follow the project's own test rules. In a Python project with
+  `pyhouse-universal`, they still follow `test-principles`.
+- **`delivery-spec` states what a fix's regression test must show.** It is seen to fail on the code being
+  fixed, on the defect's own symptom. Where no test inside the suite can reach the defect, the spec and
+  the fix's commit message say so and name the check that would have caught it. The rule used to point
+  at `test-principles`, which a project without Python does not have.
+- **An implementer's tests must assert the result itself, so that a wrong one fails,** for a fix as well
+  as a feature, whatever the language.
+
 ## 0.43.1 — 2026-11-30
 
 Plugin versions in this release: `pyhouse-delivery` 0.10.1 (from 0.10.0); `pyhouse-universal` 0.29.1,
