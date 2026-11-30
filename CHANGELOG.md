@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.43.1 — 2026-11-30
+
+Plugin versions in this release: `pyhouse-delivery` 0.10.1 (from 0.10.0); `pyhouse-universal` 0.29.1,
+`pyhouse-hex` 0.16.1, `pyhouse-flat` 0.13.1, `pyhouse-git` 0.13.0, `pyhouse-secrets` 0.2.0 and
+`pyhouse` 0.4.0 are unchanged.
+
+### Fixed
+
+- **An implementer's report no longer goes past the agent that ran `/pyhouse-delivery:implement`.**
+  Where that agent was itself a subagent, an implementer that ended its turn to wait for a long gate
+  made Claude Code end the agent's run, and the report went to your main session, which had to pass it
+  back. The implementer now waits for such a command without ending its turn.
+
 ## 0.43.0 — 2026-11-30
 
 Plugin versions in this release: `pyhouse-delivery` 0.10.0 (from 0.9.0); `pyhouse-universal` 0.29.1,
