@@ -4305,3 +4305,25 @@ the clauses would leave a project that keeps one with rows that go stale.
 
 **Reverse by:** removing those clauses, when a project that wants its index and generates it, or says
 in its own `CLAUDE.md` how it is kept, is made to edit it by hand because of them.
+
+### D225 — The implementer waits for its commands without ending its turn
+Taken by the maintainer (2026-11-30), doing backlog item 132 after reproducing it. Where
+`/pyhouse-delivery:implement` was run by a subagent an orchestrator had started, implementers' reports
+reached the orchestrator: about 50 of its 109 messages were forwarding, and one forwarded instruction
+stopped a working implementer in its gate. The cause is Claude Code's (2.1.332): a subagent that ends
+its turn to wait for a command wakes the agent that started it with a notice that carries no report; the
+woken agent answers that it is waiting, is made to hand back, and its run ends, so the report goes to
+the session above. Of 90 implementers started by a subagent in that run, all 40 whose report was lost
+had ended a turn to wait and had a caller made to hand back; none of the 31 without both lost one. A
+background start is not needed: in all 96 cases a subagent's foreground command was moved to the
+background after 180 seconds, 81 of them having asked for ten minutes.
+
+Four nested probes, one run each: the report was lost when the child ended its turn on a background
+command, and reached its caller when nothing ran in the background, when the child waited in the
+foreground, and when a command of 260 seconds was moved to the background and waited for in a short
+foreground call. So `delivery-implementer` now says not to end a turn while such a command runs. The
+180 seconds are not written down, being one version's. `/pyhouse-delivery:implement` is unchanged, since
+the caller cannot help being made to hand back. Not yet seen on a real gate.
+
+**Reverse by:** removing the paragraph from *Checking your work* of `delivery-implementer`, when Claude
+Code lets an agent wait for a child that is waiting on a command, or delivers the child's report to it.

@@ -94,6 +94,11 @@ Such a test is never skipped, marked as expected to fail or left out of the run.
 step at most:** a third that still fails ends the step — return its output and what you tried. The
 live check counts its own runs the same way.
 
+**Never end your turn while a command whose result you need still runs.** One that outlives a single
+call, or is moved to the background, is waited for in short foreground calls until it has ended: an
+agent that started you and is woken before your report may have to end its own run, and your report
+then reaches someone else.
+
 **The live check**, only where the change shows only in a running process — the spec's **How to see it
 working** says what to do and what to see — or, for a fix whose defect no test reaches, the check its
 **Regression test** names, seeing the symptom gone:
