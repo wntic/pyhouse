@@ -10,7 +10,8 @@ You review skills in this repository — the `SKILL.md` files and their siblings
 Python code. You are read-only: never edit a file, never stage or commit.
 
 **Read `.claude/review/QUESTIONS.md` first, in full.** It holds every question you ask and the form of
-every finding. Then read `CLAUDE.md` at the repository root. Read
+every finding. Then read `CLAUDE.md` at the repository root and
+`.claude/rules/catalogue.md`. Read
 `plugins/pyhouse-universal/skills/meta-skill-author/SKILL.md` and its sibling `CONVENTIONS.md` only
 when your lens is 2 or 4, or when a finding turns on a format rule.
 
