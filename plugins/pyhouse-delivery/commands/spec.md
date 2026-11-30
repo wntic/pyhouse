@@ -26,9 +26,8 @@ memory.
 - Start from `$ARGUMENTS`; empty → ask for a sentence or two about the change. Decide from it whether
   it is a fix or a feature, say which, and let the person correct it.
 - Read the code the change touches before asking anything the repository answers: where it goes, who
-  calls what it changes, what already exists. Ask the person only for what the code and the records
-  cannot tell — intent, scope, what is out, how a failure should behave. One question per turn, each in
-  the person's terms.
+  calls what it changes, what already exists. Ask the person what `delivery-spec` rule 12 leaves to
+  them, in the form of rule 14, and keep what you decide yourself for step 3.
 - When the work needs cutting into parts done one after another, say so and propose the specs it
   splits into before writing any of them; write the one the person picks.
 
@@ -38,9 +37,10 @@ Write the file in the specs directory, named the way the specs already there are
 `Status: draft` — and its row in the index of specs, where the project keeps one (`delivery-spec`
 rule 11). Show it to the person and take their corrections before checking anything.
 
-Showing is done in the reply: what a tool printed reaches only you. A draft is shown by its path, its
-goal and scope, its contracts and its behaviour list; a diff the person asks for is quoted in full, and
-a check's output in the lines that decide it.
+Showing is done in the reply: what a tool printed reaches only you. A draft is shown by its path,
+its goal and scope, its contracts and its behaviour list, or a fix's symptom, cause and regression
+test, with the assumptions under them (`delivery-spec` rule 13); a diff the person asks for is
+quoted in full, and a check's output in the lines that decide it.
 
 ## 4. Check what the spec says about today's system
 
@@ -59,6 +59,7 @@ Ask the person to accept the spec as it now stands. Set `Status: ready`, and the
 there is one, once the skill's rule for a ready spec holds. Otherwise it stays a draft, and the report
 says what blocks it.
 
-Report the file's path and one line per statement checked: how it was checked, and whether it held.
+Report the file's path and one line per statement checked: how it was checked, and whether it held,
+or that it is marked unchecked.
 Leave the spec and its index row uncommitted. Where the person asks for the commit, it is a change of
 its own, by the branching the repository records.

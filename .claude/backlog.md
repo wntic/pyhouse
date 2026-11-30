@@ -66,42 +66,15 @@ Either way it is a break. A plugin that is renamed, moved or loses a dependency 
 installed project resolves, so it takes a minor bump below 1.0.0, and the release note says how to
 reinstall.
 
-### 127. A spec's claim about another system is checked against that system, or marked unchecked
-**Proposed** (maintainer asked for 127–132 to be recorded, 2026-11-29, after a week in which an adopted
-system's feature was redesigned and 122 specs were implemented across its repositories). `delivery-spec`
-rule 8 sets a feature's statements about what already exists against "the code, the data and the records
-themselves"; a service the project calls but does not own is none of the three. Two defects reached a
-release that way: a spec stated when a gateway refuses a request over budget, untrue of the version
-installed, and a batch was built on what another service's contract accepts per item. Proposal: one
-sentence in rule 8 — a statement about another system the change relies on is set against that system's
-source, the documentation of the version in use or a measurement, and where none was done the spec says
-so. The rule's existing consent for a check that calls a real external system already covers the cost.
-Open: whether an unchecked statement may be in a ready spec (proposed: yes, marked).
-
 ### 128. `/pyhouse-delivery:spec` has the claims checked by an agent that did not write them
-**Proposed.** Step 4 is the author checking their own statements. In the same week all four groups of specs
-added, unasked, a reviewer that read the spec against the code, and it was the filter that paid: at least
-31 blockers in one group of 29 specs, before any code. Its own fixes broke things four times, caught by a
-recheck. 23 of 23 authors of the first group did not run the command at all, only the skill. Proposal:
-step 4's check is done by one agent given the spec and the repository, one for a batch of specs written
-together, **in place of** the self-check and not after it (D192), with one recheck of what changed. Open:
-whether a small fix needs it; what it costs on one ordinary spec — measure before building.
-
-### 129. `/pyhouse-delivery:spec` asks only what the person alone can decide, and asks it together
-**Proposed**, and the one the maintainer names as the real bottleneck. Step 2 says "One question per turn".
-Of 78 questions asked while that week's system was designed the recommended option was taken in 63 (81%);
-one group of 18 specs spent 320 minutes waiting for answers, most asked one at a time. About seven answers
-changed the design, nearly all of them on what the product does, which no code or record could tell. Two
-groups written with the decisions delegated asked nothing, and their specs were not corrected afterwards.
-Against asking less: free-text corrections to a shown draft changed the design too. Proposal: a question
-is asked where the answer changes what the system does for its users, its contracts, its money or its
-data, or cannot be undone cheaply; anything else the author decides and lists under the draft as an
-assumption with its reason, for the person to overturn. Independent questions go in one message, each with
-its situation, its options and the recommended one, and nothing the **Source** already answers is asked —
-a second person, who had not written the contracts, asked for a question to be explained about twenty
-times. Open: where the line runs, so "only what is disputed or changes the whole picture" is something an
-author can apply; whether it is `delivery-spec`'s rule or the command's step; how to see that too little
-was asked (a correction of a ready spec's goal, scope or contracts).
+**Proposed.** Step 4 is the author checking their own statements. In the week D222 describes, all four
+groups of specs added, unasked, a reviewer that read the spec against the code, and it was the filter
+that paid: at least 31 blockers in one group of 29 specs, before any code. Its own fixes broke things
+four times, caught by a recheck. 23 of 23 authors of the first group did not run the command at all,
+only the skill. Proposal: step 4's check is done by one agent given the spec and the repository, one for
+a batch of specs written together, **in place of** the self-check and not after it (D192), with one
+recheck of what changed. Open: whether a small fix needs it; what it costs on one ordinary spec —
+measure before building.
 
 ### 130. Delivery and the change review stop depending on `test-principles`
 **Proposed**: 126's smaller first step, for the one skill it found in the way; 126 keeps the rest.
@@ -134,7 +107,7 @@ started by it directly), or the item is closed as not ours.
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220).
+D216, D217, D219, D220, D222, D223).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a
