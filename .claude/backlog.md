@@ -27,22 +27,10 @@ a batch of specs written together, **in place of** the self-check and not after 
 recheck of what changed. Open: whether a small fix needs it; what it costs on one ordinary spec —
 measure before building.
 
-### 133. `change-reviewer` asks about a failure that is dropped, and about a regenerated snapshot
-**Proposed** (2026-11-30, from the review of D226). Two gaps in its lenses, both confirmed by the
-verifier, neither seen to have let a defect through. Lens 2 asks what a call raises and whether it is
-caught or escapes; a failure that is neither, only dropped, is asked about nowhere: an error value
-ignored, a promise nobody awaits, a background task whose result nobody reads. Lens 3 question 4 names
-"a test", and the reading steps skim generated and data files, so a stored snapshot or golden file
-regenerated to match broken output is never classified as form or meaning, and the stop on a meaning
-edit never fires. Proposal: in lens 2 question 1, "can raise, or return as an error" and "or is it
-dropped — an error value ignored, a task or promise nobody waits for?"; in lens 3 question 4, "a stored
-snapshot or golden file holding the values a test expects is part of that test". Measure first: D214 saw
-an added section cost a finding the lenses had made before.
-
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D227).
+D216, D217, D219, D220, D222–D228).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a
