@@ -65,6 +65,10 @@ Code's, and nothing is added to serve another agent.
 
 ## How work is done here
 
+An outside skill, tool or idea considered for the catalogue is written up in `.sources/research/`, with a
+row in its `README.md` — taken or not, why, and what would reopen it — and that list is read before
+considering another.
+
 Each change goes on its own branch and lands with a merge commit, as `CLAUDE.md` records. Every change
 to a skill is reviewed with `/review-skills` before it is committed; every agent that writes or reviews
 skills is given `QUESTIONS.md`. Its findings are verified before they are shown, rechecked once on the

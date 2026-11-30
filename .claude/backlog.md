@@ -5,7 +5,29 @@ Remove an entry in the change that does it; record the decision in `DECISIONS.md
 
 ## Proposed
 
-Nothing is proposed.
+### 134. A question only someone else can answer has a place in the spec
+**Proposed** (2026-12-01). `delivery-spec` rule 12 divides decisions between the person and the author.
+One that belongs to a third party — the lead, whoever runs the infrastructure — falls to the author, and
+rule 13 then keeps what the author decided out of every file, so nothing in a ready spec says which statement
+waits for an answer. In one project eight such decisions were written as questions, each with what was
+taken meanwhile; the answers changed five, and four specs already `ready` were corrected before they
+were implemented. Where a question held several decisions or assumed the author's context, it came
+back as not understood.
+
+The change, with no command, template or section: rule 14 gains *"A question only someone else can
+answer is worded so the person can send it as it stands: one decision, in terms its reader can answer,
+with what the spec takes meanwhile. The spec marks the statement resting on it as awaiting that answer,
+which holds it back no more than an unchecked one."*, and rule 13 says its ban on a file does not cover
+such a question. Rule 9 names that mark beside the unchecked one. The form — a message, a file, a
+request — stays the person's. A changed answer that reaches a frozen section goes through rule 10.
+
+Against: every case predates D222; agents wrote such files from one sentence of instruction; and no
+question whose options included asking another person was answered that way. Rule 12 filters first, so
+the rule must not become a way to route to others what the person would settle.
+
+**Close unbuilt if** the next specs that meet such a question have it sent and what was taken meanwhile
+traced without the rule, or if none meets one. **It worked if** a question reaches its reader unedited,
+is not asked twice, and a changed answer finds its statements by the spec's marks alone.
 
 ## Agreed
 
