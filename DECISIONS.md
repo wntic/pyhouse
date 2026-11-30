@@ -4362,3 +4362,33 @@ and keywords of `pyhouse-universal`, `marketplace.json`'s description, `delivery
 items 123, 126 and 130 with the Agreed range, as of the parent of this entry's commit. A repository that
 wants the review and no specs is the reason to split it out, into a plugin that repository and one that
 writes specs can each install.
+
+### D227 — No catalogue rule asks whether a fix earns a review check: backlog 123 closed unbuilt
+Taken by the maintainer (2026-11-30). Item 123 proposed that the catalogue ask, when a change fixes a
+defect already on the mainline, whether the review should have caught it, with an entry for
+`.claude/review-checks.md` on a yes (D214). It waited on an adopted repository whose `CLAUDE.md` had
+asked exactly that since 2026-11-22. Its fixes since then were read in git and in the transcripts kept
+on one machine: 25, of which 21 are counted, three having been made elsewhere and one branched before
+the line.
+
+The agents follow the line without the catalogue: 12 of the 21 raised the question. Three more fixed
+defects that were only on the development branch, and the other six a deployment value or another
+system's behaviour, which by their commit messages no diff could show. What is lost is lost above the
+implementer. Of the 12, five reached the maintainer, as three questions: one yes, which became a check,
+and two noes. Seven stopped at the agent or the orchestrator between them, which a rule for the agent
+fixing the defect does not reach, and one more question to the person runs against D222. One loss is
+plain: one class of defect was fixed twice in a day, the second fix's message said what the review had
+never asked, and no check was written.
+
+Nor is the return of checks shown. About 45 reviews read the file and its three checks matched 13 times,
+with one important finding, which the reviewer also put under a lens, so that it may have been found
+without the check. The check that matched most also missed a defect in its own subject: the branch that
+brought it in was reviewed, the check matched, and nothing was found.
+
+D226 had settled the item's open question of an owner, the review and the fix's implementation now being
+in one plugin. A line in `/pyhouse-delivery:implement`'s hand-over, proposing a check or saying why there
+is none, was weighed and left out: it passes through the same agents.
+
+**Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a defect
+gets past a review that a check proposed for an earlier one, and never shown to the person, would have
+caught.
