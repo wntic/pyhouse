@@ -6,8 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `pyhouse` is a **Claude Code plugin marketplace**, not a Python project. It has no build system and no
 runtime dependencies — only Markdown skills, seven plugin manifests, two hook scripts (`pyhouse-git`'s
-`commit-msg` and `pyhouse-secrets`' guard, which has the repository's one test file), and two
-maintainer scripts — one checks templates' imports, one measures which skills an agent loads.
+`commit-msg` and `pyhouse-secrets`' guard, which has the repository's one test file), and three
+maintainer scripts — one checks templates' imports, one measures which skills an agent loads, one counts
+how the catalogue was used.
 The "code" is 53 `SKILL.md` files — 49 that tell an agent
 how to write Python services, two that tell it how to commit and branch, and two that tell it how to write the spec a
 change is implemented from and what implementing it may change. The Python in them is template content, not executed as part of
@@ -70,6 +71,10 @@ subagent, in one find run; it is the review a change goes through before it land
 every change is made under, and points at `.claude/backlog.md` for open work. **When the purpose, the
 families, the review setup or the way work is done changes, update `kickoff.md` in the same change;**
 an edit agreed but not made goes in `.claude/backlog.md`.
+
+`/usage-report` (in `.claude/commands/`) analyses how the catalogue was used over a period, for the
+maintainer alone: `tools/usage_stats.py` counts, `usage-analyst` subagents read the sessions, and the report
+and the numbers are kept in `.sources/usage/` (D233).
 
 `/review-skills` (in `.claude/commands/`) reviews **this repository's skills**. It runs the
 `catalogue-reviewer` subagent (`.claude/agents/`) once per lens and merges the findings; the questions
@@ -147,11 +152,15 @@ tools/measure_skill_loading.py           runs a fixed set of short prompts throu
                                          projects in skill_fixtures/, raw output to .sources; each
                                          run spends the usage window, so a batch is the maintainer's
                                          call, started small; it asks before it starts (D210, D211)
+tools/usage_stats.py                     counts a period's sessions from the transcripts and the local
+                                         clones, for /usage-report; runs no model and fetches nothing
 .claude/review/QUESTIONS.md              the questions a review of a skill answers
 .claude/rules/catalogue.md               what is easy to break in a skill or a plugin; loads by itself
                                          when a file under plugins/ is opened
 .claude/agents/catalogue-reviewer.md     the reviewer, run once per lens by /review-skills
-.claude/commands/                        /kickoff, /commit and /review-skills, this repository's own
+.claude/agents/usage-analyst.md          reads the sessions' digests, run once per lens by /usage-report
+.claude/commands/                        /kickoff, /commit, /review-skills and /usage-report, this
+                                         repository's own
 .claude/backlog.md                       catalogue edits agreed or proposed, not yet made
 plugins/pyhouse/                         no skills: depends on the other six and ships /pyhouse:setup,
                                          which runs their setup commands in order
