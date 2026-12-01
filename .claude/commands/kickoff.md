@@ -55,7 +55,8 @@ Code's, and nothing is added to serve another agent.
   against that application. Most services of the family must have a line for it to belong in a
   template; everything else is one sentence of prose or nothing.
 - **A defect becomes a rule, not a template.** A failure seen in one generated service is stated as an
-  obligation without the mechanism. Reviews only ever added until deletion became a finding.
+  obligation without the mechanism. Reviews only ever added until deletion became a finding. A rule a
+  change adds names the defect seen, or the run of an agent without it, that shows it is needed (D232).
 - **Language-level concerns live in universal skills**; a family skill uses them and defines no
   family-wide instance. What is optional is shown as optional.
 - **Judge by outcome.** The real test is what an agent builds from a short prompt with the skills

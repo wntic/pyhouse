@@ -78,6 +78,11 @@ the siblings they explicitly tell it to read, the templates copied as written.
    governs, or only in a sibling nothing points to.
 4. **What would the agent invent where the skill is silent?** The answer is a missing rule — not a
    missing template.
+5. **For a rule the change adds or widens, what shows it is needed?** A defect seen in what an agent
+   produced, or a run of an agent without the rule, named in the change's `DECISIONS.md` entry or in the
+   backlog item it closes. With neither, adding the rule is a finding. A rule moved or reworded is not
+   added, and the question is never asked of a rule already there: one an agent follows unprompted may
+   still be what a review holds code to.
 
 ### Lens 4 — Contract: is it well-formed?
 
@@ -110,11 +115,12 @@ Each finding carries:
   owner), `FIX`, or `KEEP` when a lens-1 question was asked and the answer was yes.
 - **The question it failed** — lens and number.
 - **Evidence** — concretely which test service gets what: "a queue consumer with no store gets an
-  empty `postgres/` package and a migrations directory".
+  empty `postgres/` package and a migrations directory". For lens 3 question 5 it is the rule, and
+  where a defect or a run was looked for and not found.
 - **Severity** — `Important` when the evidence is a test service that gets wrong code, a missed rule
-  or a broken reference; `Nit` when no test service's result changes — wording, ordering, a sentence said
-  twice. The evidence decides it, not the lens: a placement finding is `Important` when a reader following
-  it writes the wrong thing.
+  or a broken reference, or when the finding answers lens 3 question 5; `Nit` when no test service's
+  result changes — wording, ordering, a sentence said twice. The evidence decides it, not the lens: a
+  placement finding is `Important` when a reader following it writes the wrong thing.
 - **Pre-existing** — yes when the artifact is on a line the change under review did not touch. It is
   still reported; it does not hold the change up.
 - **Recorded decision** — the `D` number, where the proposal would undo what `DECISIONS.md` records, and
@@ -132,7 +138,9 @@ A second reviewer, who wrote none of the findings, asks of each one:
 1. **Is the artifact there, as quoted, at the cited line** in the current files?
 2. **Does the evidence hold?** Would that test service, read as the table above describes it, really get
    what the finding says — or does a rule, a precondition or a hard stop of the skill already keep it
-   out?
+   out? For lens 3 question 5: does the change name a defect or a run after all, and does it show what
+   the rule is for? Whether a model would follow the rule unprompted is not asked: only a run settles
+   that, and a run is the maintainer's call (D211).
 3. **Does it undo a recorded decision** without naming it, or without new evidence against its reasoning?
 4. **For a `MOVE` or a pointer:** does the owner it names actually state the rule?
 5. **Severity and pre-existing** — are they right by the definitions above?
