@@ -4560,3 +4560,28 @@ adding a rule has been reviewed with it.
 **It worked if** a review drops or returns an added rule for want of a defect or a run, and the
 maintainer agrees. **Reverse by:** from the parent of the commit that added this entry, restoring
 `QUESTIONS.md`, `catalogue-reviewer.md` and the sentence in `kickoff.md`.
+
+### D233 — A periodic report on how the catalogue is used, for the maintainer alone
+Taken on the maintainer's request (2026-12-02). A week of heavy use had been analysed once by hand, with
+scripts written for that week, and its numbers survived only because someone thought to keep them:
+transcripts are deleted after about 30 days. `/usage-report` makes that repeatable. A script counts,
+three analysts read digests of the sessions, one verifier tries to refute what they claim, and the report,
+the numbers and one row per day and project go to the private sources repository. It also checks the
+conditions this file and the backlog leave open — `It worked if`, `Close unbuilt if` — which nothing read
+on a schedule until now.
+
+It is not the `/retro` that D219 closed: that was a command for projects, run over a released change to turn
+an escaped defect into a rule, and it waits for what D219 says. This one ships in no plugin, concerns the
+maintainer's own use, and writes nothing into the catalogue: an idea becomes a backlog entry only when the
+maintainer takes it.
+
+Seen to count right: run on the week analysed by hand, the script gives its 95 questions, 73 recommended
+options taken, 19 interruptions, peak of 27 subagents and 122 specs implemented. The reading half is untried.
+
+What it costs: four subagents a run, drawn on the usage window, hence the cap in the command; and the format
+of the transcripts is Claude Code's own, undocumented, so a release can break the script. One that finds no
+such field counts nothing for it, silently, which the numbers of the previous report would show.
+
+**It worked if** within a few reports an idea from one is taken, or a condition here is settled from one.
+**Reverse by:** deleting the command, the agent and `tools/usage_stats.py`, and their lines in `CLAUDE.md` and
+`kickoff.md`, from the parent of the commit that added this entry; the reports in the sources repository stay.
