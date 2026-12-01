@@ -4549,6 +4549,10 @@ item did not name had to give way for the question to be answerable: `catalogue-
 tied to no test service, and severity made one that changes no test service's result a `Nit`. This
 question's finding has no test service by nature, so both except it.
 
+It is not asked of a rule a finding proposes, as question 4 of the same lens invites: a reviewer runs
+nothing and rarely has a seen defect to name, so question 4 would go unanswered, and the maintainer
+already decides which findings are applied.
+
 Against it: a rule may be worth stating as a review criterion alone, and the maintainer can already
 refuse one; a reviewer who cannot run anything may take a named defect on trust. It is untried: no change
 adding a rule has been reviewed with it.
