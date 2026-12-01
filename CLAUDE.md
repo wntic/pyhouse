@@ -72,9 +72,13 @@ every change is made under, and points at `.claude/backlog.md` for open work. **
 families, the review setup or the way work is done changes, update `kickoff.md` in the same change;**
 an edit agreed but not made goes in `.claude/backlog.md`.
 
-`/usage-report` (in `.claude/commands/`) analyses how the catalogue was used over a period, for the
-maintainer alone: `tools/usage_stats.py` counts, `usage-analyst` subagents read the sessions, and the report
-and the numbers are kept in `.sources/usage/` (D233).
+`/retro` (in `.claude/commands/`) analyses how the catalogue was used over a period, for the
+maintainer alone: `tools/usage_stats.py` counts, `retro-analyst` subagents read the sessions, and the report
+and the numbers are kept in `.lab/retro/` (D233).
+
+`.lab/` is a private repository of its own, `pyhouse-lab`, git-ignored here: what the catalogue was judged by —
+outside sources, studies, experiments, discussions, retros. Its layout is frozen (D234). **Before writing anything
+there, read `.lab/CLAUDE.md`**: it does not load by itself in a session started here.
 
 `/review-skills` (in `.claude/commands/`) reviews **this repository's skills**. It runs the
 `catalogue-reviewer` subagent (`.claude/agents/`) once per lens and merges the findings; the questions
@@ -149,17 +153,17 @@ tools/test_secret_files_hook.py          the cases pyhouse-secrets' hook must al
 tools/measure_skill_loading.py           runs a fixed set of short prompts through Opus with this
                                          checkout's plugins and reports which skills loaded before
                                          the first write; prompts in skill_prompts.json, starting
-                                         projects in skill_fixtures/, raw output to .sources; each
+                                         projects in skill_fixtures/, raw output to .lab; each
                                          run spends the usage window, so a batch is the maintainer's
                                          call, started small; it asks before it starts (D210, D211)
 tools/usage_stats.py                     counts a period's sessions from the transcripts and the local
-                                         clones, for /usage-report; runs no model and fetches nothing
+                                         clones, for /retro; runs no model and fetches nothing
 .claude/review/QUESTIONS.md              the questions a review of a skill answers
 .claude/rules/catalogue.md               what is easy to break in a skill or a plugin; loads by itself
                                          when a file under plugins/ is opened
 .claude/agents/catalogue-reviewer.md     the reviewer, run once per lens by /review-skills
-.claude/agents/usage-analyst.md          reads the sessions' digests, run once per lens by /usage-report
-.claude/commands/                        /kickoff, /commit, /review-skills and /usage-report, this
+.claude/agents/retro-analyst.md          reads the sessions' digests, run once per lens by /retro
+.claude/commands/                        /kickoff, /commit, /review-skills and /retro, this
                                          repository's own
 .claude/backlog.md                       catalogue edits agreed or proposed, not yet made
 plugins/pyhouse/                         no skills: depends on the other six and ships /pyhouse:setup,

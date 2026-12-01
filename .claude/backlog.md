@@ -37,7 +37,7 @@ median 0.12 s against 0.02 s for the body. Emptying only the tables left with ro
 one query, took the local run from 445 s to 254 s, every test passing in file order. The cost was the store
 emptied one table a round trip — 72 ms for 21 empty tables, against 15 ms for a relational truncate of 61 —
 and a suite with one small relational store gained nothing (404 s to 400 s). Measured with the method in the
-sources repository, `research/2026-12-01-test-suites/`.
+lab repository, `studies/2026-12-01-test-suites/`.
 
 The change: rule 2 gains *"What the reset costs does not grow with the schema: it empties what the test left,
 and a test that takes no store does not pay for one."*; the flat template's wipe asks which tables hold rows

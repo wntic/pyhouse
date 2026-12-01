@@ -4570,6 +4570,9 @@ the numbers and one row per day and project go to the private sources repository
 conditions this file and the backlog leave open — `It worked if`, `Close unbuilt if` — which nothing read
 on a schedule until now.
 
+Renamed the same day, from `/usage-report` to `/retro`, with its analyst: the report answers what worked, what
+did not and what to change, and the old name promised numbers. The sources repository is the lab of D234.
+
 It is not the `/retro` that D219 closed: that was a command for projects, run over a released change to turn
 an escaped defect into a rule, and it waits for what D219 says. This one ships in no plugin, concerns the
 maintainer's own use, and writes nothing into the catalogue: an idea becomes a backlog entry only when the
@@ -4585,3 +4588,24 @@ such field counts nothing for it, silently, which the numbers of the previous re
 **It worked if** within a few reports an idea from one is taken, or a condition here is settled from one.
 **Reverse by:** deleting the command, the agent and `tools/usage_stats.py`, and their lines in `CLAUDE.md` and
 `kickoff.md`, from the parent of the commit that added this entry; the reports in the sources repository stay.
+
+### D234 — The private repository is `pyhouse-lab`, and its layout is frozen
+Taken by the maintainer (2026-12-02). The sources repository had grown a folder per occasion: the same kind of
+study lay in `research/` and in `delivery/runs/`, an article in one place and its reading in another, and
+`delivery/` was laid out by the steps of a build that had ended, under a status file eleven minor releases
+behind. Agents chose the folder, so each session added to it. Now a folder is chosen by where the material came
+from — `external/`, `book-skills/`, `studies/`, `experiments/`, `discussions/`, `retro/` — each item is a dated
+folder with a `README.md`, and no status is kept there: open work is in the backlog, decisions are here.
+
+The layout is stated in the lab's own `CLAUDE.md`, pointed at from this repository's, since a nested one does
+not load for a session that writes through the shell, and refused by a pre-commit hook there. A folder for a
+new kind of material is the maintainer's call. The name follows the contents: outside sources are one folder of
+six, and "meta" already means, in a project of the maintainer's, a repository that holds others.
+
+Paths of the old layout in this file are history and stay; the lab's `MOVED.md` maps each to the new one.
+
+What it costs: a hook is local to a clone and must be switched on in each; a topic's material is spread over
+folders by its kind, and a search finds it where a theme folder would have listed it.
+**It worked if** the next months add no folder the maintainer did not ask for, and none is wanted.
+**Reverse by:** `git mv` back along `MOVED.md` in the lab, and the paths in `CLAUDE.md`, `kickoff.md`, `retro.md`,
+`.gitignore` and `tools/measure_skill_loading.py`, from the parent of the commit that added this entry.

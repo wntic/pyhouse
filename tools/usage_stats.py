@@ -579,7 +579,7 @@ def main():
     if args.daily and args.daily.exists() and args.since < oldest:
         parser.error(f"transcripts before {oldest:%Y-%m-%d %H:%M} are gone: kept rows of {args.daily} would be "
                      "replaced by emptier ones; start later, or leave --daily out")
-    if args.out and (args.out / "README.md").exists():
+    if args.out and (args.out / "STATS.md").exists():
         parser.error(f"{args.out} already holds a report; give another directory")
     sessions, responses, calls = collect(args.since, args.until)
     if args.list:
