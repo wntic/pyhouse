@@ -33,6 +33,13 @@ long test run inside one call is not in them. The wait on a question runs from t
 answer and includes the time the person was away. Commits are those on the mainlines of the local clones
 by committer date, by every author; a clone not fetched recently misses some. Money, the share of the
 usage window and the person's reading time are not in the transcripts and are not guessed.
+
+The transcripts' format is Claude Code's own and may change under any release. A field that is gone would count
+as nothing, and a zero reads like a quiet week, so every run checks the shares of records that carry the fields
+relied on (`CHECKS`). Below its floor, it says which, marks `STATS.md`, leaves `--daily` alone and exits 3. The
+files of `--out` may then be written again once the script is mended; the transcripts last about 30 days. What no
+share can show is a field that stays and means something else, and an event too rare for one — an interruption,
+a compaction, a refusal: those show only beside the previous report.
 """
 
 import argparse
@@ -58,6 +65,16 @@ REMINDER = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 COMMAND = re.compile(r"<command-name>/?([\w:.-]+)</command-name>")
 RECOMMENDED = re.compile(r"\((?:recommended|рекоменд\w*)\)", re.I)
 MAINLINES = ("origin/main", "origin/master", "origin/develop", "main", "master", "develop")
+CHECKS = (  # the share of records with what is relied on, its floor, and the fewest records that say anything
+    ("lines that parse as JSON", "parsed", "lines", 0.99, 20),
+    ("records with a timestamp", "stamped", "records", 0.95, 20),
+    ("model responses with an id and token usage", "usage", "assistant", 0.95, 20),
+    ("person's text records with an origin", "origin", "text", 0.6, 20),
+    ("tool calls with a result", "results", "calls", 0.8, 50),
+    ("Skill calls naming the skill", "skill_named", "skills", 0.95, 5),
+    ("questions with an answer read", "answers", "asks", 0.3, 5),
+    ("subagent files with a type", "typed", "subagents", 0.9, 10),
+)
 LINE_KINDS = (
     ("generated and data", re.compile(r"(^|/)(uv\.lock|poetry\.lock|package-lock\.json|pnpm-lock\.yaml|yarn\.lock)$"
                              r"|/generated/|\.(snap|svg|json|csv|tsv|lock)$")),
@@ -157,6 +174,7 @@ def lines(path):
 
 def collect(since, until):
     sessions, responses, calls, seen, before = {}, {}, {}, set(), set()
+    health, versions = Counter(), Counter()
     for sub, path, sid in files(since):
         session = sessions.setdefault(sid, Session(sid))
         agent = {"type": "main", "description": ""}
@@ -166,15 +184,20 @@ def collect(since, until):
             except (OSError, ValueError):
                 meta = {}
             agent = {"type": meta.get("agentType") or "?", "description": meta.get("description") or ""}
+            health.update(subagents=1, typed=int(agent["type"] != "?"))
         times, asked, report = [], {}, ""
         skills, tools = [], 0
         for line in lines(path):
             if not any(k in line for k in KINDS) and '"ai-title"' not in line:
                 continue
+            health["lines"] += 1
             try:
                 r = json.loads(line)
             except ValueError:
                 continue
+            health["parsed"] += 1
+            if r.get("type") in ("user", "assistant"):
+                health.update(records=1, stamped=int(bool(r.get("timestamp"))))
             if r.get("type") == "ai-title" and not sub:
                 session.title = r.get("aiTitle") or session.title
             stamp = r.get("timestamp")
@@ -193,6 +216,10 @@ def collect(since, until):
             if not since <= when < until:
                 before.add(message.get("id"))  # a response belongs to the day of its first record
                 continue
+            versions[r.get("version") or "?"] += 1
+            if kind == "assistant":
+                usage = message.get("usage") or {}
+                health.update(assistant=1, usage=int(bool(message.get("id")) and "output_tokens" in usage))
             if kind in ("user", "assistant"):
                 times.append(when)
             if kind == "system" and r.get("subtype") == "compact_boundary" and not sub:
@@ -213,8 +240,10 @@ def collect(since, until):
                 if block.get("type") == "tool_use" and block.get("id") not in calls:
                     name, given = block.get("name"), block.get("input") or {}
                     calls[block["id"]] = {"sid": sid, "name": name, "type": agent["type"], "when": when,
-                                          "error": False, "skill": None}
+                                          "error": False, "answered": False, "skill": None}
                     tools += 1
+                    health.update(calls=1, skills=int(name == "Skill"), asks=int(name == "AskUserQuestion"),
+                                  skill_named=int(name == "Skill" and bool(given.get("skill"))))
                     if name == "Skill":
                         skill = given.get("skill") or "?"
                         calls[block["id"]]["skill"] = skill
@@ -225,6 +254,9 @@ def collect(since, until):
                         asked[block["id"]] = when
                     elif name == "SubagentHandback":
                         report = given.get("message") or report
+                if block.get("type") == "tool_result" and (call := calls.get(block.get("tool_use_id"))):
+                    health["results"] += not call["answered"]
+                    call["answered"] = True
                 if block.get("type") == "tool_result" and block.get("is_error"):
                     call = calls.get(block.get("tool_use_id"))
                     if call and call["sid"] == sid:
@@ -233,6 +265,7 @@ def collect(since, until):
                     r.get("toolUseResult"), dict) else None
                 if block.get("type") == "tool_result" and answers and block.get("tool_use_id") in asked:
                     put = asked.pop(block["tool_use_id"])
+                    health["answers"] += 1
                     for n, q in enumerate(r["toolUseResult"].get("questions") or []):
                         answer = str(answers.get(q.get("question"), ""))
                         options = [o.get("label", "") for o in q.get("options") or []]
@@ -251,6 +284,8 @@ def collect(since, until):
             person = None
             if not sub and kind == "user" and not r.get("isMeta") and not r.get("isCompactSummary"):
                 person = REMINDER.sub("", text_of(content)).strip()
+                if person and not person.startswith(("<", "[", "This session is being continued")):
+                    health.update(text=1, origin=int(isinstance(r.get("origin"), dict)))
                 if isinstance(r.get("origin"), dict) and r["origin"].get("kind") != "human":
                     person = None
             elif not sub and kind == "attachment":
@@ -286,7 +321,25 @@ def collect(since, until):
             took = (times[-1] - times[0]).total_seconds() / 60
             session.events.append((times[-1], f"AGENT {agent['type']}: {agent['description']} — {took:.0f} min, "
                                    f"skills {', '.join(sorted(set(skills))) or 'none'}\n  REPORT {report[:500]}"))
-    return {k: s for k, s in sessions.items() if s.times}, responses, calls
+    return {k: s for k, s in sessions.items() if s.times}, responses, calls, health, versions
+
+
+def unhealthy(health, read):
+    """What of the format relied on is missing from this period's transcripts, in words; empty when nothing is."""
+    problems = [f"{what}: {health[part]} of {health[whole]}, expected at least {floor:.0%}"
+                for what, part, whole, floor, fewest in CHECKS
+                if health[whole] >= fewest and health[part] < floor * health[whole]]
+    if read and not health["records"]:
+        problems.insert(0, f"{read} transcripts are recent enough and no record was recognised in them")
+    return problems
+
+
+def may_be_replaced(out):
+    """Numbers already kept are replaced only where the run that wrote them said they were not to be trusted."""
+    try:
+        return bool(json.loads((out / "stats.json").read_text())["health"]["problems"])
+    except (OSError, ValueError, KeyError):
+        return not (out / "STATS.md").exists()
 
 
 def repositories(sessions):
@@ -484,11 +537,15 @@ def token_table(name, data, by_key=False):
 
 
 def markdown(stats, commits, sessions, since, until, oldest):
+    problems = stats["health"]["problems"]
     n, t = stats["all"], stats["all"]["tokens"]
     taken, advised = n["recommendation_taken"], n["questions_with_recommendation"]
     out = [f"# Usage {since:%Y-%m-%d %H:%M} … {until:%Y-%m-%d %H:%M} ({since:%Z})\n",
            "Written by `tools/usage_stats.py`; its docstring says how each number is counted. "
            "Machine-readable: `stats.json`.\n"]
+    if problems:
+        out.append("**Do not trust these numbers: the transcripts' format has probably changed.**\n\n"
+                   + "\n".join(f"- {p}" for p in problems) + "\n")
     if since < oldest:
         out.append(f"**The oldest transcript left is of {oldest:%Y-%m-%d}: days before it are incomplete.**\n")
     facts = [
@@ -501,6 +558,8 @@ def markdown(stats, commits, sessions, since, until, oldest):
         ["wait on questions: sum / median, min",
          f"{n['question_wait_minutes']['sum']} / {n['question_wait_minutes']['median']}"],
         ["interrupted / compactions", f"{n['interrupts']} / {n['compactions']}"],
+        ["Claude Code versions (records)",
+         ", ".join(f"{k} ({v})" for k, v in stats["health"]["versions"].items()) or "none"],
         ["denied calls", ", ".join(f"{k} {v}" for k, v in n["denials"].items()) or 0],
         ["tool calls / errors", f"{n['tool_calls']} / {n['tool_errors']}"],
         ["tokens, M: output / cache write / cache read",
@@ -579,9 +638,12 @@ def main():
     if args.daily and args.daily.exists() and args.since < oldest:
         parser.error(f"transcripts before {oldest:%Y-%m-%d %H:%M} are gone: kept rows of {args.daily} would be "
                      "replaced by emptier ones; start later, or leave --daily out")
-    if args.out and (args.out / "STATS.md").exists():
+    if args.out and not may_be_replaced(args.out):
         parser.error(f"{args.out} already holds a report; give another directory")
-    sessions, responses, calls = collect(args.since, args.until)
+    sessions, responses, calls, health, versions = collect(args.since, args.until)
+    problems = unhealthy(health, len(files(args.since)))
+    for problem in problems:
+        print(f"FORMAT: {problem}", file=sys.stderr)
     if args.list:
         for s in sorted(sessions.values(), key=lambda s: min(s.times)):
             print(f"{min(s.times):%m-%d %H:%M} {s.kind:9} {s.sid[:8]} {s.project} — {s.title}")
@@ -589,6 +651,8 @@ def main():
     commits = git_numbers(one_clone_each(repositories(sessions)), args.since, args.until)
     stats = {"since": args.since.isoformat(), "until": args.until.isoformat(),
              "oldest_transcript": oldest.isoformat(),
+             "health": {"problems": problems, "counts": dict(health), "versions": dict(sorted(
+                 versions.items(), key=lambda v: [int(n) for n in re.findall(r"\d+", v[0])]))},
              "all": summarise(sessions, responses, calls),
              "with_pyhouse": summarise({k: s for k, s in sessions.items() if s.kind == "pyhouse"}, responses, calls),
              "git": [{**r, "added": dict(r["added"])} for r in commits]}
@@ -597,7 +661,7 @@ def main():
     (args.out / "STATS.md").write_text(markdown(stats, commits, sessions, args.since, args.until, oldest))
     rows = daily(sessions, responses, calls, commits)
     write_daily(args.out / "daily.csv", rows, args.since, args.until)
-    if args.daily:
+    if args.daily and not problems:
         write_daily(args.daily, rows, args.since, args.until, merge_from=args.daily)
     print(f"{len(sessions)} sessions {stats['all']['sessions_by_kind']}, {stats['all']['subagents']} subagents, "
           f"{stats['all']['messages']} messages; oldest transcript {oldest:%Y-%m-%d}")
@@ -605,6 +669,8 @@ def main():
     if args.digest:
         sizes = write_digests(args.digest, sessions)
         print(f"digests: {args.digest} — {len(sizes)} files, {sum(n for _, n in sizes) // 1024} KB")
+    if problems:
+        sys.exit(3)
 
 
 if __name__ == "__main__":
