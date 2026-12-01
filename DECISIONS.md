@@ -4533,3 +4533,26 @@ arrive before any file is opened.
 **Reverse by:** from the parent of the commit that added this entry, restoring `CLAUDE.md`, and deleting
 `.claude/rules/catalogue.md`, `RELEASING.md` and their lines in `kickoff.md`, `catalogue-reviewer.md` and
 `commit.md`.
+
+### D232 — A review asks what shows that an added rule is needed
+Taken by the maintainer (2026-12-01), from backlog item 135. A rule an agent already follows is a line
+every reader pays for with no output changed: D216 closed one on that ground, and filter 5 of D207 asks
+it of a fragment taken from a book. Nothing asked it of any other rule, so one written ahead of any
+failure met no such question: `python-process-stop` (D155) was withdrawn by D156 because it answered no
+defect seen in a generated service.
+
+Lens 3 of `QUESTIONS.md` now asks it, of a rule the change adds or widens. Asked of rules already there,
+it would propose undoing recorded decisions wholesale, and a rule an agent follows unprompted may still
+be what a review holds code to. The verifier checks the defect or the run named, not whether a model
+would follow the rule, which only a run settles and a run is the maintainer's call (D211). Two things the
+item did not name had to give way for the question to be answerable: `catalogue-reviewer` drops a finding
+tied to no test service, and severity made one that changes no test service's result a `Nit`. This
+question's finding has no test service by nature, so both except it.
+
+Against it: a rule may be worth stating as a review criterion alone, and the maintainer can already
+refuse one; a reviewer who cannot run anything may take a named defect on trust. It is untried: no change
+adding a rule has been reviewed with it.
+
+**It worked if** a review drops or returns an added rule for want of a defect or a run, and the
+maintainer agrees. **Reverse by:** from the parent of the commit that added this entry, restoring
+`QUESTIONS.md`, `catalogue-reviewer.md` and the sentence in `kickoff.md`.

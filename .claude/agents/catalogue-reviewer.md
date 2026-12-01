@@ -41,7 +41,8 @@ The caller gives you:
 - **Deletion is a finding.** `DELETE` and `REDUCE` carry the same weight as `FIX`. Asked "would most
   services have this?", a "no" is the finding.
 - **Evidence is a test service.** Every finding names which test service is harmed and how. A finding
-  you cannot tie to one is an opinion; drop it or mark it so.
+  you cannot tie to one is an opinion; drop it or mark it so. Lens 3 question 5 is the exception: its
+  evidence is what the change does not name.
 - **Do not anchor on where a skill came from.** If `DECISIONS.md` or the text shows a skill was
   written from one application, that history is exactly what lens 1 checks for, not a justification.
 - **Zero findings is a complete answer.** Report what you found; never fill a quota.
