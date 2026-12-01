@@ -15,14 +15,14 @@ finish and keeps the files it wrote, for reading what the code looks like; that 
 person's. The prompt set is fixed so runs stay comparable across releases: add a prompt rather than
 rewording one.
 
-    python3 tools/measure_skill_loading.py --out .sources/experiments/<date>-<name> --only hex-crud,cli-tool
+    python3 tools/measure_skill_loading.py --out .lab/experiments/<date>-<name>/data --only hex-crud,cli-tool
     python3 tools/measure_skill_loading.py --out <dir> --only hex-crud --levels competing --repeat 3
     python3 tools/measure_skill_loading.py --out <dir> --only hex-crud --setup  # as /pyhouse:setup leaves it
     python3 tools/measure_skill_loading.py --out <dir> --only hex-crud --plugins none  # no catalogue
     python3 tools/measure_skill_loading.py --out <dir> --report-only    # rebuild report.md from raw/
 
 Raw streams go to `<out>/raw/`, one summary line per run to `<out>/summary.jsonl`, and the tables to
-`<out>/report.md`. Raw output belongs in the sources repository, not in this one.
+`<out>/report.md`. Raw output belongs in the lab repository, not in this one.
 
 Every run is a full Opus session drawn on the account running it. The whole set at both levels, 42
 runs, emptied a subscription's five-hour usage window in minutes (D210). So the tool guards the batch:
