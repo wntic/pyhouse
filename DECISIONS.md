@@ -4582,8 +4582,11 @@ Seen to count right: run on the week analysed by hand, the script gives its 95 q
 options taken, 19 interruptions, peak of 27 subagents and 122 specs implemented. The reading half is untried.
 
 What it costs: four subagents a run, drawn on the usage window, hence the cap in the command; and the format
-of the transcripts is Claude Code's own, undocumented, so a release can break the script. One that finds no
-such field counts nothing for it, silently, which the numbers of the previous report would show.
+of the transcripts is Claude Code's own, undocumented, so a release can break the script. A field that is gone
+would have counted as nothing, silently. Since the same day the script checks the shares of records that carry
+what it relies on, and on a low one exits 3 and leaves the kept rows alone. It raised no alarm on any of the 30
+days from November 2, over 16 releases of Claude Code, and one on each of eleven ways of spoiling a copy of the
+transcripts. Too few records say nothing: under five questions in a period, a lost answer is not seen.
 
 **It worked if** within a few reports an idea from one is taken, or a condition here is settled from one.
 **Reverse by:** deleting the command, the agent and `tools/usage_stats.py`, and their lines in `CLAUDE.md` and
