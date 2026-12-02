@@ -4607,6 +4607,10 @@ six, and "meta" already means, in a project of the maintainer's, a repository th
 
 Paths of the old layout in this file are history and stay; the lab's `MOVED.md` maps each to the new one.
 
+A retro's folder is named for its period, `<first day>_<last day>`, not for the day it was written, like the
+other folders are (same day): a name like `2026-12-02-november` said neither which days a weekly report covered
+nor, past a month, which month.
+
 What it costs: a hook is local to a clone and must be switched on in each; a topic's material is spread over
 folders by its kind, and a search finds it where a theme folder would have listed it.
 **It worked if** the next months add no folder the maintainer did not ask for, and none is wanted.

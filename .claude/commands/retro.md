@@ -30,13 +30,13 @@ LAB=$MAIN/.lab; git -C "$LAB" status -sb; tail -5 "$LAB/retro/README.md"
 ## 2. Count
 
 ```bash
-OUT=$LAB/retro/<today>; SCRATCH=<your scratchpad>/retro
+OUT=$LAB/retro/<from>_<last day>; SCRATCH=<your scratchpad>/retro   # last day = <to> - 1: both days are in it
 python3 tools/usage_stats.py --since <from> --until <to> --out "$OUT/data" \
     --daily "$LAB/retro/daily.csv" --digest "$SCRATCH"
 ```
 
 Read `STATS.md` in full. A digest never leaves the scratchpad. If `OUT` already holds a report, its folder
-takes a suffix (`<today>-2`); a kept report is never overwritten. If the script fails, stop: do not count by
+takes a suffix (`<from>_<last day>-2`); a kept report is never overwritten. If the script fails, stop: do not count by
 hand. **Exit 3** means it no longer recognises the transcripts: the lines that begin with `FORMAT:` say what is missing.
 Stop there too, start no agent — the digests are built by the same script — and tell the maintainer; `daily.csv` was
 left alone, and the same command writes the numbers again once the script is mended, for about 30 days.
@@ -93,9 +93,10 @@ seen again, not seen.
    one case.
 
 The agents' answers go as they came, the refutations among them, to `$OUT/data/reports/`, with any secret value
-removed. Then add a row to `retro/README.md` — date, period, the
-period in a few words, sessions with pyhouse, messages, specs implemented, output tokens, the strongest
-point — newest last.
+removed. Then add a row to `retro/README.md` — the day it was written, the
+period linked to its folder, the period in a few words, then from `with_pyhouse` in `stats.json` sessions,
+messages and output tokens, specs implemented, and the strongest point — newest last. Every report gets one,
+one with no reading too.
 
 ## 7. Present, and take the verdict
 
