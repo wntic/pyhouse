@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.46.0 — 2026-12-04
+
+Plugin versions in this release: `pyhouse-universal` 0.31.0 (from 0.30.0), `pyhouse-hex` 0.17.0 (from
+0.16.1), `pyhouse-flat` 0.14.0 (from 0.13.1) and `pyhouse-delivery` 0.13.0 (from 0.12.0); `pyhouse-git`
+0.13.0, `pyhouse-secrets` 0.2.0 and `pyhouse` 0.4.0 are unchanged.
+
+This release is about what a test suite costs and what a test is for. Agents writing tests from the
+catalogue now write fewer of them, and a review against it will flag tests that guard nothing. Nothing in
+an existing suite has to change to upgrade.
+
+### Added
+
+- **A test is written for a defect its author can name** (`test-principles`, *What earns a test*). A test
+  is kept where the mistake it guards would pass silently or do harm in production; one whose mistake the
+  type check, the build or another test already catches before the change ships is not written, whatever
+  a spec lists. A test that only restates a configuration, a schema or a list of names is replaced by one
+  that compares the two sources that must agree, or pins the value where the other source is outside the
+  repository — rows already stored, clients already deployed.
+- **The app's error handler is tested once, in `tests/integration/api/test_error_handler.py`**
+  (`hex-test-restapi-endpoint`). Each status the handler maps — malformed input to 422, not found to
+  404, a conflict to 409 where the aggregate has a uniqueness constraint — is proven there, through one
+  route that produces it, instead of in every endpoint's file.
+
+### Changed
+
+- **An endpoint's own test file holds its happy path and the refusals the route makes itself** — a bound
+  its signature declares, such as a page-size ceiling, or a body part it validates itself. It no longer
+  holds one test for every error code the route advertises. In an existing service those tests still
+  pass; they simply stop being asked for.
+- **A behaviour is asserted at the cheapest layer that can see it** (`test-principles`). A layer above
+  asserts only what it adds. A store's shared error translator is proven once for a write and once for a
+  read, not once per method, and in `flat-test-persistence` once per store where several classes share
+  it.
+- **A migration revision gets a test of its own only where it rewrites, deletes or refuses rows**
+  (`persistence` rule 20), and that test is deleted once the revision has shipped everywhere; the round
+  trip of the whole history proves the rest. `hex-test-repository-contract` no longer names a
+  `test_<NNNN>_migration.py` file per revision.
+- **What Alembic's comparison skips is checked by a test at head:** a check constraint's expression and a
+  partial index's predicate, in both families. The flat family now runs `alembic check` after a change to
+  the tables and a revision, as the hex family already did.
+- **The reset between integration tests does not grow with the schema** (`test-principles` reliability
+  rule 2), and a test that takes no store does not pay for one. In the flat family the conftest may sit in
+  the directory of the tests that reach the relational store, and a store emptied one table at a time
+  empties only the tables that hold rows. The Postgres wipe is unchanged.
+- **Every test runs in a check whose failure someone sees** — the gate a change passes or a scheduled run
+  whose failure reaches a person. A test that runs nowhere is deleted or moved into one.
+- **`hex-test-domain` pins an enum's values only where they are stored, sent or received.** An enum that
+  never crosses the process's edge gets no test of its values, and the exception catalogue no longer gets a
+  unit test of its own shape.
+- **`/pyhouse-delivery:implement` may stop with more questions.** The implementer returns every entry of a
+  spec's behaviour list that earns no test by the rule above as a question with its reason, and you
+  decide whether it is dropped. A spec (`delivery-spec` rule 5) no longer lists such entries, nor a
+  schema change's reverse where the project runs its migration chain whole.
+
 ## 0.45.0 — 2026-11-30
 
 Plugin versions in this release: `pyhouse-delivery` 0.12.0 (from 0.11.0); `pyhouse-universal` 0.30.0,
