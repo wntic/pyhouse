@@ -29,35 +29,6 @@ the rule must not become a way to route to others what the person would settle.
 traced without the rule, or if none meets one. **It worked if** a question reaches its reader unedited,
 is not asked twice, and a changed answer finds its statements by the spec's marks alone.
 
-### 136. The isolation reset empties only what a test left
-**Proposed** (2026-12-02). `test-principles` reliability rule 2 asks for an empty store at every test and
-says nothing of its cost, and `flat-test-integration-setup`'s wipe names every table, after every test. In
-one suite of 2932 integration tests over a relational and a column store the reset outweighed the tests:
-median 0.12 s against 0.02 s for the body. Emptying only the tables left with rows, asked of the store in
-one query, took the local run from 445 s to 254 s, every test passing in file order. The cost was the store
-emptied one table a round trip — 72 ms for 21 empty tables, against 15 ms for a relational truncate of 61 —
-and a suite with one small relational store gained nothing (404 s to 400 s). Measured with the method in the
-lab repository, `studies/2026-12-01-test-suites/`.
-
-The change: rule 2 gains *"What the reset costs does not grow with the schema: it empties what the test left,
-and a test that takes no store does not pay for one."*; the flat template's wipe asks which tables hold rows
-before it truncates them, and `## Other bindings` says the same of a store emptied table by table.
-
-Against: a truncate of every table restarts every identity and the selective one only those of the tables it
-empties, so a test that asserts a generated number comes to depend on order; the template gains a query; a
-suite with one small store gains nothing, so lens 1 may keep the rule and refuse the template line.
-
-**Close unbuilt if** a suite with one relational store shows no measurable cost on the runner too, and no
-second suite with another store pays it. **It worked if** a generated suite's teardown stays below its
-tests' own time as its schema grows.
-
-Seen on the runner (2026-12-02): the same 2738 tests on two processes took 1847 s before and 708 s after, and
-701 s once merged; the migration tests, whose time is the migrations themselves, 742 s against 501 s. One run
-each. Against, seen once and not traced: a later branch's run failed twice in the column store, a query killed
-while pending and one row too many, where the program cancels its own queries asynchronously. A reset that
-asks what holds rows does not see a write or a cancellation still in flight from the test before, and a
-faster reset leaves it less time to land.
-
 ### 137. The suite can run on parallel processes
 **Proposed** (2026-12-02). Nothing in the catalogue says a suite must survive being run on several processes;
 only `hex-test-integration-setup` mentions workers, in passing. The same machine ran one service's 1775
@@ -210,7 +181,7 @@ also shows where they run and who sees them fail.
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D230, D232).
+D216, D217, D219, D220, D222–D230, D232, D235).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a

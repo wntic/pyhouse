@@ -4616,3 +4616,36 @@ folders by its kind, and a search finds it where a theme folder would have liste
 **It worked if** the next months add no folder the maintainer did not ask for, and none is wanted.
 **Reverse by:** `git mv` back along `MOVED.md` in the lab, and the paths in `CLAUDE.md`, `kickoff.md`, `retro.md`,
 `.gitignore` and `tools/measure_skill_loading.py`, from the parent of the commit that added this entry.
+
+### D235 — What a test's reset costs does not grow with the schema
+Taken by the maintainer (2026-12-03), from backlog item 136. `test-principles` reliability rule 2 asked for an
+empty store at every test and said nothing of what emptying it costs. It now says that cost does not grow with
+the schema, and a test that takes no store does not pay for one. `flat-test-integration-setup` says, under
+`## Other bindings`, that a store emptied table by table asks which tables hold rows and empties only those,
+and that where some integration tests reach no relational store its conftest sits in the directory of those
+that do.
+
+In one suite of 2932 integration tests over a relational and a column store the reset outweighed the tests,
+median 0.12 s against 0.02 s for the body. Emptying only the tables left with rows, asked of the store in one
+query, took the local run from 445 s to 254 s, every test passing in file order, and on the CI runner, for the
+2738 of them its main job runs, from 1847 s to 708 s on two processes, one run each. The cost was the
+column store, emptied one table per round trip: 72 ms for 21 empty tables, against 15 ms for one relational
+truncate of 61. A suite with one small relational store gained nothing (404 s to 400 s; 123 s to 132 s on
+four processes). Tests that take no store paid anyway: in the first suite about 1,800 cases paid the column
+store's reset without asking for that store, and in a second, whose conftest has this template's shape,
+about 186 cases needing no store paid the relational one — counted from the source, not timed. Both suites'
+agents load the catalogue. Measured with the method in the lab repository, `studies/2026-12-01-test-suites/`.
+
+Decided against: changing the Postgres template's `truncate_all`. Its one statement for every table is one
+round trip however large the schema, the measured gain was nil, and lens 1 refuses a line most services
+would not need; one sentence there says why it stays whole.
+
+Against it: a truncate of every table restarts every identity, a selective one only those of the tables it
+empties, so a test that asserts a generated number comes to depend on order. Seen once and not traced, a
+column-store run after the faster reset failed twice, a query killed while pending and one row too many,
+which may be a write or a cancellation still in flight from the test before: a reset that asks what holds
+rows does not see work still in flight, and a faster one leaves it less time to land.
+
+**It worked if** a generated suite's teardown stays below its tests' own time as its schema grows.
+**Reverse by:** restoring `test-principles` and `flat-test-integration-setup` from the parent of the commit
+that added this entry.
