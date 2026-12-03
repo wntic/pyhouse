@@ -1,6 +1,6 @@
 ---
 name: flat-test-persistence
-description: Use when testing a flat-layered service's data-access package against the real datastore — its tables and the repository class that owns its transactions — pinning the generated constraint name where the translator branches on it, the catalogue exception a driver error is translated into on each write and read the class has, what each read returns, and each write's conditional contract where it has one — an upsert's update set from both sides, an ordering-stamp guard where writes for one key can arrive out of order, an empty update set, a batch's chunk edge and same-key inputs, a paged read's tied edge, a multi-statement write's atomicity. Consumes the container and isolation fixtures rather than laying them (`flat-test-integration-setup`). Not the function a trigger calls that reaches this write path, which is `flat-test-entrypoint`, and not a hexagonal `IFooRepository` adapter, which is `hex-test-repository-contract`, in the `pyhouse-hex` plugin.
+description: Use when testing a flat-layered service's data-access package against the real datastore — its tables and the repository class that owns its transactions — pinning the generated constraint name where the translator branches on it, the catalogue exception a driver error is translated into on a write and on a read, each where the class has one, what each read returns, and each write's conditional contract where it has one — an upsert's update set from both sides, an ordering-stamp guard where writes for one key can arrive out of order, an empty update set, a batch's chunk edge and same-key inputs, a paged read's tied edge, a multi-statement write's atomicity. Consumes the container and isolation fixtures rather than laying them (`flat-test-integration-setup`). Not the function a trigger calls that reaches this write path, which is `flat-test-entrypoint`, and not a hexagonal `IFooRepository` adapter, which is `hex-test-repository-contract`, in the `pyhouse-hex` plugin.
 ---
 
 # Flat Test — Data-Access Contract
@@ -93,8 +93,8 @@ data-exception class — so no constraint had to be invented for the test.
 
 Where a write resolves a conflict by doing nothing, the file gains the no-op test of rule 5; where it
 spans statements, the atomicity test of rule 10; where a method takes a batch, the two tests of rule 6;
-where writes for one key can arrive out of order, the test of rule 13; and a test of what each read
-returns, rule 14, wherever the class reads.
+where writes for one key can arrive out of order, the test of rule 13; and, wherever the class reads, a test
+of what each read returns (rule 14) and the forced error on a read (rule 7).
 
 ## Other bindings
 
@@ -128,9 +128,11 @@ returns, rule 14, wherever the class reads.
    leave it alone relies on exactly that.
 6. **Where a method takes a batch, it carries the two tests `test-principles`, *Datastore contract*
    rule 7, states** — a chunk edge crossed and two inputs sharing one key in one call.
-7. **A forced driver error asserts the catalogue exception the data-access package produces, on each
-   write and read the class has** — `test-principles`, *Datastore contract* rule 4. A read
-   with no input the store can refuse takes reliability rule 6's one exception.
+7. **A forced driver error asserts the catalogue exception the data-access package produces, on a write
+   and on a read, each where the class has one** — `test-principles`, *Datastore contract* rule 4. A
+   translator the class's methods share is proven once for each, and one several classes on the store
+   share (`persistence` rule 5) once for the store, not once per class. A read with no input the store
+   can refuse takes reliability rule 6's one exception.
 8. **Where the store assigns a timestamp, assert it as `test-principles` reliability rule 4 states.**
 9. **Ordering is asserted only where the query guarantees it.** Add an explicit order clause to any
    query whose result is compared to a list; a relational store promises no insertion order, and a test

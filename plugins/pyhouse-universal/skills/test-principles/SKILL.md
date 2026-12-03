@@ -80,6 +80,13 @@ the way a caller calls it, and its surface-invariant layer is what that API prom
 invokes the command in process through the CLI library's runner (`python-cli` rule 6). A row with
 no defects of its own to catch is not written to fill the table.
 
+**A behaviour is asserted at the cheapest layer that can see it, and a layer above asserts only what it
+adds** — its own mapping, its wiring, its transport. The cases of a rule a domain object or a handler
+decides are pinned there; a route, a wrapper or a store test above it does not walk them again, since a
+test below already reds on each (*What earns a test*). A mapping several subjects pass through — one
+translator under a store's methods, one error handler turning every error into a status — is proven
+once, not once for each subject.
+
 The shape is the goal: **fast layers run on every save; slow layers run on every commit; the slowest
 layers run in CI.** If a pure unit test starts touching IO, or a datastore test starts constructing the
 entrypoint, the layer is leaking and the speed budget is gone.
@@ -314,9 +321,12 @@ of these binds follows the store's properties (`persistence`, *Which rules bind*
 4. **A forced driver error asserts the catalogue exception and its identifying context, on each kind of
    call the code makes — a write and a read, each where it has one** — never the driver's own class, which is precisely what must
    never escape (`persistence` rule 4). A translation written only around the writes leaves every read
-   leaking the driver's type, and no write test notices. The failure is forced through something the
-   store itself refuses, or a store it cannot reach, never through a value that only happens to be
-   rejected today.
+   leaking the driver's type, and no write test notices. Where the methods share one translator, it is
+   proven once for a write and once for a read, not once per method; a constraint's own name and its
+   conflict path stay tested where the translator branches on them (rules 2 and 3). That every public
+   method goes through it (`persistence` rule 4) is for a review of the method to see, not a test per
+   method. The failure is forced through something the store itself refuses, or a store it cannot
+   reach, never through a value that only happens to be rejected today.
 5. **The subject's own rows are arranged through the subject**; where it has no write for them, through
    the layout the code itself declares, where it declares one, rather than a second hand-written copy of
    that layout in the test — and never from another test's leftovers, which isolation removes. A
