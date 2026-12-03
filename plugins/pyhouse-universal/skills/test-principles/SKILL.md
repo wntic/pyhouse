@@ -1,6 +1,6 @@
 ---
 name: test-principles
-description: Use when writing or changing tests in any Python project and the question is a rule rather than a file — the layer budgets, where tests and shared fixtures sit and what may be autouse, fixture versus module-level builder, the substitution ladder and no-mocks contract, what earns a test whatever a spec lists, assert strength and literal expected values, intercepting HTTP, what a test against a real datastore pins, reliability, and the failing test a defect's fix starts with. Holds for a service, a library or a CLI tool alike. The fixture files a family lays are `hex-test-integration-setup`'s or `flat-test-integration-setup`'s. - Also when fixing a defect or a bug, before the fix is written.
+description: Use when writing or changing tests in any Python project and the question is a rule rather than a file — the layer budgets, where tests and shared fixtures sit and what may be autouse, fixture versus module-level builder, the substitution ladder and no-mocks contract, what earns a test whatever a spec lists, assert strength and literal expected values, intercepting HTTP, what a test against a real datastore pins, reliability, and the failing test a defect's fix starts with. Holds for a service, a library or a CLI tool alike. The fixture files a family lays are `hex-test-integration-setup`'s or `flat-test-integration-setup`'s. - Also when fixing a defect or a bug, before the fix is written, or when moving tests out of the gate a change passes or into a scheduled run.
 ---
 
 # Test — Principles (reference)
@@ -89,7 +89,10 @@ once, not once for each subject.
 
 The shape is the goal: **fast layers run on every save; slow layers run on every commit; the slowest
 layers run in CI.** If a pure unit test starts touching IO, or a datastore test starts constructing the
-entrypoint, the layer is leaking and the speed budget is gone.
+entrypoint, the layer is leaking and the speed budget is gone. **Every test runs in a check whose failure
+someone sees** — the gate a change passes or a scheduled run whose failure reaches a person, for instance;
+one no such check runs is deleted or moved into one, since it costs every change that keeps it and guards
+nothing.
 
 ### Where tests and fixtures sit
 

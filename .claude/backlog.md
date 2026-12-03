@@ -46,23 +46,6 @@ must not carry the plugin for everyone (lens 1: a library with no integration te
 **Close unbuilt if** agents lay fixtures that run in parallel unprompted in the next suites. **It worked if**
 a suite laid from the skills passes under four processes the first time it is tried.
 
-### 142. A test no check runs is deleted or put where one runs
-**Proposed** (2026-12-02). Three cases in one team's repositories: 224 tests of a development stub that the
-pipeline never ran; an instructions file stating that the pipeline runs a static check it does not run; and
-migration tests moved out of the merge gate into a nightly job that pointed at a deleted branch, so for six
-days they ran nowhere while each change still paid for keeping them. Nothing in the catalogue says where a
-test must run.
-
-The change: `test-principles` gains *"Every test runs in a check someone sees fail: the gate a change passes,
-or a scheduled run whose failure reaches a person. One that runs in neither is deleted or moved into one."*,
-and the same of an instructions file that names a check: it names one that runs.
-
-Against: a local-only suite for a tool used by hand can be legitimate; a scheduled run is outside what a skill
-can see, so the rule is checkable only by reading the pipeline.
-
-**Close unbuilt if** no second team shows it. **It worked if** a repository that moves tests out of the gate
-also shows where they run and who sees them fail.
-
 ### 143. A stored enum's constraint accepts every member
 **Proposed** (2026-12-04). Nothing binds a test that the constraint storing an enum accepts every member.
 `persistence` rule 11 says the constraint over the text column matches the program's enum, and the test at
@@ -102,7 +85,7 @@ shows as one file's diff, and no route test asserts a path, a field list or a co
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D230, D232, D235–D238).
+D216, D217, D219, D220, D222–D230, D232, D235–D239).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a
