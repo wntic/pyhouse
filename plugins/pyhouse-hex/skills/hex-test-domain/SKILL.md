@@ -1,6 +1,6 @@
 ---
 name: hex-test-domain
-description: Use when testing a domain entity, value object, enum or domain service with stdlib, `pytest` and `myapp.domain` — no IO, no fixtures, no container, and an orchestrator service run on the in-memory fake of its port. Covers identity equality, one test per invariant and the pinned enum member set; a frozen value object with neither an invariant nor a normalized equality gets no test file at all. Not for writing the domain object itself — `hex-domain-model` or `hex-domain-service`.
+description: Use when testing a domain entity, value object, enum or domain service with stdlib, `pytest` and `myapp.domain` — no IO, no fixtures, no container, and an orchestrator service run on the in-memory fake of its port. Covers identity equality, one test per invariant and the pinned member set of an enum whose values are stored, sent or received; a frozen value object with neither an invariant nor a normalized equality gets no test file at all. Not for writing the domain object itself — `hex-domain-model` or `hex-domain-service`.
 ---
 
 # Hex Test — Domain
@@ -29,7 +29,8 @@ Inside this skill, by what is under test:
 
 - A `@dataclass` entity with UUID identity → **Entity**.
 - A frozen value object **with** `__post_init__` invariants or a normalized equality → **Value object**.
-- A `StrEnum` / `Enum` member set → **Enum**.
+- A `StrEnum` / `Enum` whose values are stored, sent or received → **Enum**; one whose values never
+  cross the process's edge takes no test of them (rule 11).
 - A domain service with injected protocols, or the module-level function a pure transformation takes
   instead of a class (`hex-domain-service`) → **Domain service**.
 
@@ -39,7 +40,7 @@ object the module holds — `foo.py` → `test_foo.py`, `foo_status.py` → `tes
 `foo_uniqueness_service.py` → `test_foo_uniqueness_service.py`. The file name adds no suffix the
 module name does not already carry.
 
-The enum below is `FooStatus`, a `StrEnum` of `ALPHA` and `BETA`.
+The enum below is `FooStatus`, a `StrEnum` of `ALPHA` and `BETA` whose values are stored.
 
 ### Entity — standard
 
@@ -191,11 +192,15 @@ async def test_assert_name_available_passes_when_free() -> None:
 
 ### Enum
 
-11. **Pin every member with an explicit assertion**, one line each. The database and the wire format
-    depend on these strings, so a silent rename must break the test.
+11. **Where the enum's values cross the process's edge — stored, sent or received — pin every member
+    with an explicit assertion**, one line each. Rows already stored, and clients and senders already
+    deployed, keep the old string even when the repository renames it everywhere at once, so a silent
+    rename must break the test (`test-principles`, *What earns a test*). An enum whose values never
+    cross that edge gets no test of them: a renamed member fails loudly where the code names it, and a
+    changed value is read by nothing.
 12. **Never loop over members.** `for member in FooStatus: assert member.value == member.name` masks the very bug it
     looks like it catches — a renamed value still passes.
-13. **Always include the unknown-value rejection**:
+13. **A pinned enum's test always includes the unknown-value rejection**:
     `with pytest.raises(ValueError, match="<unknown>"): FooStatus("<unknown>")` proves the enum is
     closed — the value in the message is the only thing distinguishing the failure (`test-principles`
     *Assert strength* recipe 6).

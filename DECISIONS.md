@@ -4681,3 +4681,37 @@ is in `persistence` and the two kinds only in the bindings.
 a revision drops a CHECK. **Reverse by:** restoring `persistence`, `hex-test-repository-contract`,
 `hex-persistence` (its `SKILL.md` rule 4 and `REVISION.md`), `delivery-spec`, `SETUP.md` and
 `.claude/rules/catalogue.md` from the parent of the commit that added this entry.
+
+### D237 — A test is written for a defect its author can name, whatever a spec lists
+Taken by the maintainer (2026-12-03), from backlog item 139. `test-principles` asked nothing of a test's
+subject, and `delivery-implementer` wrote one test "per contract and per path the spec lists", so a spec line
+naming a removed error code or a setting that must be absent became a test that fails only on an edit of
+that text. Of 27 such tests traced in two projects most came from a spec or plan an agent wrote; of 157 whose
+writing was found, 145 were written by a spec's build, none asked for by a review; six repositories written
+without the catalogue test their own CI file. Across ten repositories, about 12 800 tests, each verdict to
+delete checked by an agent naming the defect the test would catch: about 950 to delete, 80 to shrink, 65
+refuted; about 5% without the catalogue and 10% in the project built from specs, one sample.
+
+Almost every refutation was a configuration-looking test that was the only guard of a silent production
+failure — a deploy that must not roll back after its migration ran, a secret never overwritten with an empty
+value, an alert's metric name, a value stored or sent with no second source — so the item's "no test of a
+copied text" gave way to the criterion they found: keep a test whose mistake would pass silently or do harm
+in production, write none whose mistake fails loudly before the change ships — the type check, the build or
+another test the suite runs reds on it, where a crash once deployed is not loud. By it 23 of
+31 alert-rule tests stayed and 11 of 33 deploy-script tests. Where a copy went and left a gap, the rework
+compared two sources — settings against the deployment's values, form codes against the published schema's
+enums, each enum value stored against its CHECK — hence the rule's second half; where the other source is
+outside the repository, rows stored or clients and senders deployed, the value is pinned. `test-principles`
+gains *What earns a test*, and both indexes name it; `delivery-spec` rule 5 and `delivery-implementer` step 2
+say it in their own words, every listed entry that earns no test returned as a question for the person;
+`.claude/rules/catalogue.md` registers the fourth shared rule. The pyramid's first row pins only values that
+leave the process or enter it, and `hex-test-domain` rules 11 and 13 only an enum whose values are stored,
+sent or received; the catalogue's shape, already pinned by code at each raise site, loses its own test there
+and in `flat-test-service-client`. Whether a stored enum's constraint accepts every member is backlog 143.
+
+Against it: the exception is where an agent will put every such test; a guard a person decided to keep may
+be what a repository asked for; about 85% of tests are of behaviour, so this removes noise, not run time.
+**It worked if** an implementer declines a listed entry with the reason and the person agrees, and the next
+specs built carry no such line. **Reverse by:** restoring `test-principles`, `hex-test-domain`,
+`flat-test-service-client`, `delivery-spec`, `delivery-implementer.md`, `.claude/rules/catalogue.md`,
+`skills/README.md` and `CONVENTIONS.md` from the parent of the commit that added this entry.

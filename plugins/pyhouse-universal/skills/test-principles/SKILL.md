@@ -1,6 +1,6 @@
 ---
 name: test-principles
-description: Use when writing or changing tests in any Python project and the question is a rule rather than a file — the layer budgets, where tests and shared fixtures sit and what may be autouse, fixture versus module-level builder, the substitution ladder and no-mocks contract, assert strength and literal expected values, intercepting HTTP, what a test against a real datastore pins, reliability, and the failing test a defect's fix starts with. Holds for a service, a library or a CLI tool alike. The fixture files a family lays are `hex-test-integration-setup`'s or `flat-test-integration-setup`'s. - Also when fixing a defect or a bug, before the fix is written.
+description: Use when writing or changing tests in any Python project and the question is a rule rather than a file — the layer budgets, where tests and shared fixtures sit and what may be autouse, fixture versus module-level builder, the substitution ladder and no-mocks contract, what earns a test whatever a spec lists, assert strength and literal expected values, intercepting HTTP, what a test against a real datastore pins, reliability, and the failing test a defect's fix starts with. Holds for a service, a library or a CLI tool alike. The fixture files a family lays are `hex-test-integration-setup`'s or `flat-test-integration-setup`'s. - Also when fixing a defect or a bug, before the fix is written.
 ---
 
 # Test — Principles (reference)
@@ -64,7 +64,7 @@ not its identity. A project in neither family has the same layers and writes the
 
 | Layer | What is substituted | What stays real | What it catches | Budget | Bindings |
 |---|---|---|---|---|---|
-| Pure unit | nothing — the subject has no out-of-process collaborator | the subject | construction-time invariants, identity and equality, enum and constant values, single-rule policies, filter and normalize functions, schema validation, the exception catalog | < 10 ms | `hex-test-domain`; elsewhere the test file stands alone |
+| Pure unit | nothing — the subject has no out-of-process collaborator | the subject | construction-time invariants, identity and equality, the enum and constant values that leave the process or enter it (stored, sent or received), single-rule policies, filter and normalize functions, schema validation | < 10 ms | `hex-test-domain`; elsewhere the test file stands alone |
 | Collaborator unit | every out-of-process collaborator, by an in-memory double the subject already accepts, or by the runtime's own test environment | the subject's own orchestration | orchestration and step dispatch, branch selection, partial-update semantics, normalization, retry and continuation policy, exception propagation, compensating undo | < 50 ms, or < 2 s where the double is a runtime's test environment | `hex-test-application-handler`, `flat-test-entrypoint` (orchestration level) |
 | Boundary unit | only the transport beneath one dependency — the socket, never the dependency's own code | the client's request building, response parsing and error translation | request shape, response parsing, library-error → catalog translation, timeouts | < 100 ms | `flat-test-service-client`, `hex-test-capability-adapter` |
 | Wiring smoke | nothing, but nothing out-of-process is reached either | the object graph, constructed the way the entrypoint constructs it | construct-time wiring and framework dependencies the type, lint and unit layers all miss; a generated schema's build, where the entrypoint generates one | < 100 ms | `hex-test-app-invariants` (in `pyhouse-hex`); elsewhere the project writes it where its entrypoint builds an object graph |
@@ -185,6 +185,21 @@ Rules:
 2. **One Act per test.** If a test calls the subject twice, the first call is part of Arrange (setup) for an assertion about the second. When in doubt, split into two tests.
 3. **One assertion subject per test.** Multiple `assert` statements that all check the same returned object are fine (`assert stored.name == "alpha"; assert stored.created_at >= ...`). Multiple assertions across different objects often means two tests in one.
 4. **Arrange constructs valid state.** Don't write defensive `try/except` in Arrange — if the setup fails, the test fails, and that's the right outcome.
+
+### What earns a test
+
+**A test is written for a defect of the program its author can name, and is kept where that mistake would
+pass silently or do harm in production.** One is not written where the mistake fails loudly before the
+change ships — the type check, the build or another test the suite already runs reds on it; a crash once
+deployed is not loud — nor where its only failure would be an edit of the text the test copies, whatever a
+spec or a plan lists: such an entry is declined, with the reason. A copied text — a configuration, a
+statement of the schema, a list of names, a value — is still often the one guard of a silent mistake: a
+deploy that must not roll back once its migration ran, a secret never overwritten with an empty value, the
+metric name an alert reads, a value stored or sent that nothing else checks. There the test compares the
+two sources that must agree — the settings against the deployment's values, a code against the published
+schema, an enum against the constraint that stores it — rather than restating one of them; where the other
+source lies outside the repository — rows already stored, clients already deployed, senders already
+running — it pins the value they hold.
 
 ### Assert strength — pin the contract, not a coincidence
 

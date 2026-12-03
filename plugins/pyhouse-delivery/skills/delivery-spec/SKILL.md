@@ -145,11 +145,19 @@ runs, and whether it comes before the fix lands or after it.>
    paths the tests must cover — what invalid input, a repeat or a failing dependency leaves behind,
    and, where the change holds state, a restart or a partial write — so they are decided before the
    code and not discovered in it. Each entry is a result a test can assert: "errors are handled" is
-   not one, "a payload with no `id` is rejected and nothing is stored" is. The level each test takes is
-   not the spec's to say. Where the project runs its migration chain whole, up, down to the base and up
-   again, a schema change's reverse is that run's to prove and not a path to list; where it runs no such
-   round trip, that run is the entry, once, not a reverse per migration. What a migration leaves behind
-   is an entry only where it rewrites or deletes rows already stored, or refuses to run on some of them.
+   not one, "a payload with no `id` is rejected and nothing is stored" is. An entry is there for a
+   mistake of the program that would pass silently or do harm in production. One whose mistake fails
+   loudly before the change ships — the type check, the build or another test the suite already runs
+   reds on it; a crash once deployed is not loud — is not listed, and neither is a line whose only
+   failure would be an edit of the text it restates: a configuration, a statement of the schema, a list
+   of names, the absence of something removed. Where such a text is the only guard of a silent mistake,
+   the entry names the two things that must agree, or, where one lies outside the repository — rows
+   already stored, clients already deployed, senders already running — the value they hold. The level
+   each test takes is not the spec's to say.
+   Where the project runs its migration chain whole, up, down to the base and up again, a schema
+   change's reverse is that run's to prove and not a path to list; where it runs no such round trip,
+   that run is the entry, once, not a reverse per migration. What a migration leaves behind is an entry
+   only where it rewrites or deletes rows already stored, or refuses to run on some of them.
 6. **How to see it working is a hint, not a check.** It exists only where the change shows only in a
    running process — a request answered, a message consumed, a log line written — and says in words
    what to do to the process and what shows the change working. It names no command and no environment

@@ -46,47 +46,6 @@ must not carry the plugin for everyone (lens 1: a library with no integration te
 **Close unbuilt if** agents lay fixtures that run in parallel unprompted in the next suites. **It worked if**
 a suite laid from the skills passes under four processes the first time it is tried.
 
-### 139. A test's subject is the program, whatever the spec lists
-**Proposed** (2026-12-02). `test-principles` asks of an assertion whether a plausibly wrong body would fail
-it, and of a subject nothing. `delivery-implementer` writes "one per contract and per path the spec lists",
-so a spec line that names a removed error code, a manifest's field, a pipeline's readiness count or a setting
-that must be absent becomes a permanent test that fails only when someone edits that text. Of 27 such tests
-traced in two projects most came from a spec or a plan an agent wrote; of 157 whose writing was found, 145
-were written by a spec's build; none was asked for by a review. No sentence of the catalogue orders a test
-of CI, a chart or documentation, and none forbids it. Six repositories written without the catalogue carry a
-test of their own CI file too, so an agent does this unprompted; the catalogue makes every such line a test.
-
-The change: `test-principles` gains *"A test names the defect of the program it would catch. One whose only
-failure is an edit of the text it copies — a configuration file, a statement of the schema, a list of names,
-the absence of something removed — is not written, even where a spec lists it: say so instead."* with the
-exception that an agreement between two artifacts nothing else compares is a real subject (an image tag
-named in two files; a rule of `test-architecture-rule`). `delivery-implementer` step 2 and `delivery-spec`
-rule 5 say the same without naming the skill, as the plugin must read alone. `hex-test-domain` rule 11 and
-the pyramid's first row, which order a test of every enum value and of the exception catalogue, are read
-again under it: a value the store or the wire depends on is an agreement of two artifacts, the rest is not.
-
-Against: some such tests do catch drift, and the exception is where an agent will put every one of them; a
-guard a person decided to keep may be what a repository asked for; about 85% of the tests in those projects
-are of behaviour, so this removes noise, not run time.
-
-**Close unbuilt if** the next specs built carry no such line. **It worked if** an implementer declines one
-with the reason, and the person agrees.
-
-Seen across ten repositories (2026-12-02), about 12 800 tests, each verdict to delete checked by an agent who
-tried to name the defect the test would catch: about 950 to delete, 80 to shrink, 65 refuted. The share was
-about 5% where no catalogue was used and about 10% in the project built from specs, so agents write such tests
-unprompted and the spec pipeline roughly doubles them; one sample. Almost every refutation was a test that
-looked like a copy of configuration and was the only guard of a failure that would be silent in production: a
-deploy that must not roll back after its migration ran, a secret never overwritten with an empty value, an
-alert rule whose metric name is misspelt, a value stored or sent with no second source. So the rule cannot be
-"no tests of configuration". The question is what the mistake would do with the test gone: **keep a test
-whose mistake would pass silently or do harm in production; drop one whose mistake fails loudly at once, or
-that another kept test catches.** By it 23 of 31 alert-rule tests stayed, 11 of 33 deploy-script tests. Where a
-copy went and left a gap, the rework compared two sources instead of restating one: settings classes built
-from the chart's values, form codes against the published schema's enums, every enum value stored under its
-CHECK. New kinds seen beside those above: a test of a dependency's behaviour; a test that keeps dead code alive
-(a module only its test imports); a copy of shipped data, one of 4482 lines.
-
 ### 140. One behaviour is pinned once, at the cheapest layer that can see it
 **Proposed** (2026-12-02). The pyramid says what each layer catches, and no rule says a behaviour caught
 below is not asserted again above. The family skills ask for the repetition:
@@ -134,10 +93,26 @@ can see, so the rule is checkable only by reading the pipeline.
 **Close unbuilt if** no second team shows it. **It worked if** a repository that moves tests out of the gate
 also shows where they run and who sees them fail.
 
+### 143. A stored enum's constraint accepts every member
+**Proposed** (2026-12-04). Nothing binds a test that the constraint storing an enum accepts every member.
+`persistence` rule 11 says the constraint over the text column matches the program's enum, and the test at
+head that D236 added compares the declared schema with the migrated one, not the enum with the constraint.
+So a member added to the enum but not to the CHECK passes every test and fails at the first production write
+that uses it. The rework D237 records added exactly this test: every enum value stored under its CHECK.
+
+The change: the datastore contract skills (`hex-test-repository-contract`, `flat-test-persistence`) ask for
+one write per member of each stored enum, through the subject, read back.
+
+Against: one more test per stored enum; and it holds only against the migrated schema, since a constraint the
+table declaration builds from the enum still differs from the list a revision froze.
+
+**Close unbuilt if** the next services built from the skills write such a test unprompted, or store no enum.
+**It worked if** a member added to an enum alone reds the suite of a service built from the skills.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D230, D232, D235, D236).
+D216, D217, D219, D220, D222–D230, D232, D235–D237).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a
