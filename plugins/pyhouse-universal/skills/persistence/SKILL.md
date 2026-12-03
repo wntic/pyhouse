@@ -123,7 +123,13 @@ is not a poor fit for this skill: the rules that lapse lapse because their subje
 11. **A closed value set is a constraint over a text column, not a database enum type.** It then matches
     the program's own enum (`python-style` rule 12), and widening the set is an ordinary migration rather
     than a type alteration. The same holds for a length limit: it is a rule of the program, checked where
-    the program checks it, not a stored type that needs a migration to change.
+    the program checks it, not a stored type that needs a migration to change. **Where the code declares
+    the schema, it builds the constraint's values from the program's enum, never from a second list**: a
+    member added to the enum alone then differs from the stored constraint, and rule 20's comparison at
+    head reports it until a revision widens the constraint, where a second list would let it pass every
+    test and fail its first write. **A revision writes the values out as they stand the day it is
+    written**, never reading them from the enum, as rule 20 freezes a baseline: one that read them would
+    widen a fresh store and never a deployed one, and pass at head.
 12. **Index what is filtered, joined and sorted on.** A foreign key gets no index for free, and a paged
     read's ordering column is as load-bearing as its filter's.
 13. **A table name is derived from the record it holds by one rule the project declares once** —

@@ -121,13 +121,17 @@ Both run from the directory holding `alembic.ini` — the distribution's own roo
 where several distributions share the store (rule 4) — so whatever applies the history carries
 `alembic.ini` beside `migrations/` (rule 6). Alembic takes no lock of its own, so `persistence`
 rule 19's one job per deploy is the exclusion. The revision lands in `migrations/postgres/versions/`.
-Autogenerate compares
-tables, columns, types, nullability, indexes, unique and foreign-key constraints; it does not compare a
-`CheckConstraint` nor a partial index's predicate, so a change to either is written into the revision by
-hand, and a test at head compares both against the metadata (`persistence` rule 20). The comparison
-itself is `alembic check`: a change that touched both the metadata and a revision runs it against a
-database migrated to head, and it fails on any difference autogenerate sees, and nothing else — lint, type
-check or the suite — reports the two drifting apart.
+Autogenerate compares tables, columns, types, nullability, indexes, unique and foreign-key constraints; it
+does not compare a `CheckConstraint` nor a partial index's predicate, so a change to either is written into
+the revision by hand — a closed set's values written out in the enum's order, never imported from the enum
+the metadata builds them from (`persistence` rule 11) — and a test at head compares both against the
+metadata (`persistence` rule 20). Postgres stores both in its own rendering — `IN (…)` comes back as
+`= ANY (ARRAY[…])` with casts — so that test never compares the declared text with the stored: it creates
+the tables in a scratch schema on the rollback-scoped `connection` (`metadata.create_all` under a
+`schema_translate_map`) and compares, by name, each check's `pg_get_constraintdef` and each partial index's
+predicate there with the migrated schema's. The comparison itself is `alembic check`: a change that touched
+both the metadata and a revision runs it against a database migrated to head, and it fails on any difference
+autogenerate sees, and nothing else — lint, type check or the suite — reports the two drifting apart.
 
 Where a second store's schema is versioned too, its history sits beside this one in
 `migrations/<store>/`, in whatever format that store's migration tool reads, and is applied by that tool

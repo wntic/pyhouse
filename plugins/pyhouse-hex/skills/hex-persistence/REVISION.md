@@ -13,8 +13,15 @@ lets the chain exist at all is `hex-project-setup`.
 A change that touched both the `Table` and a revision runs `uv run alembic check` against a migrated
 database, since nothing else — lint, type-check or the suite — reports the two drifting apart. It
 compares only what autogenerate compares: not a check constraint's expression nor a partial index's
-predicate, which the code relies on, so a test at head compares those two against the `Table`s
-(`persistence` rule 20); a server default and a rename are compared against the revision by hand.
+predicate, which the code relies on, so a change to either is written into the revision by hand — a
+closed set's values written out in the enum's order, never imported from the enum the `Table` builds them
+from (`persistence` rule 11) — and a test at head compares those two against the `Table`s (`persistence`
+rule 20); a server default and a rename are compared against the revision by hand.
+Postgres stores both in its own rendering — `IN (…)` comes back as `= ANY (ARRAY[…])` with casts — so
+that test never compares the declared text with the stored: it creates the `Table`s in a scratch schema
+inside its rolled-back transaction (`metadata.create_all` under a `schema_translate_map`) and compares,
+by name, each check's `pg_get_constraintdef` and each partial index's predicate there with the migrated
+schema's.
 
 The revision, in `migrations/versions/<revision>_create_foos.py`:
 

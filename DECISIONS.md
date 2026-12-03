@@ -4788,3 +4788,38 @@ item predicted and nobody saw.
 
 **Reopen if** a suite laid from the skills fails under several processes sharing one store. **Reverse by:**
 restoring item 137 of `.claude/backlog.md` from the parent of the commit that added this entry.
+
+### D241 — A stored enum's constraint is built from the enum, never listed twice
+Taken by the maintainer (2026-12-04), from backlog item 143. `persistence` rule 11 kept a closed set as a
+constraint over a text column matching the program's enum and said nothing of how the two stay matched: a
+member added to the enum and not to the constraint passes every test and fails the first production write of
+it. Rule 11 now has the schema the code declares build the constraint's values from the enum, never from a
+second list, so a new member changes the declared constraint and the test at head that D236 added to rule 20
+differs from the migrated schema until a revision widens it. No test is added. `hex-persistence`'s `TABLE.md`
+shows the one expression. Rule 11 also has a revision write the values out as they stand the day it is
+written, never reading them from the enum, since one that did would widen a fresh store, never a deployed one,
+and pass at head; `hex-persistence`'s `REVISION.md` and `flat-persistence`'s `SETUP.md` point at it and add
+that the values are written in the enum's order, since the stored definition keeps the order it was given.
+That clause rests on reasoning, not a defect seen: it is rule 20's frozen baseline applied to every revision,
+and without it rule 11's "never a second list" reads as forbidding the revision's list.
+Both bindings now say how that test compares at all: Postgres returns `IN (…)` as `= ANY (ARRAY[…])` with
+casts, so declared text against the stored definition differs on every check, and a test made to pass by
+normalising the two can normalise the drift away. Both sides are read from the store, the declared tables
+created in a scratch schema inside the test's rolled-back transaction; on Postgres 18 a member added to the
+enum alone differed there, and a partial index's predicate compared equal.
+
+Evidence: in the rework D237 records, two services of one team each added a test comparing every enum value
+against its CHECK. No production failure was seen; the defect is silent until the first write of the member.
+
+Decided against: one write per member of each stored enum, read back, in `hex-test-repository-contract` and
+`flat-test-persistence`, the option the item proposed: N more cases for every stored enum, and holding only
+against the migrated schema, never the one the code declares.
+
+Against it: the test at head is one rule 20 asks for and no template lays, so the catch rests on a project
+having written it; a project that declares no schema in code keeps one list, in its revisions, whose drift
+from the enum nothing compares; the scratch-schema comparison is untried in a generated suite.
+**It worked if** a member added to an enum alone reds the suite of a service built from the skills, and no
+service adds a test per member. **Reverse by:** restoring `persistence`, `hex-persistence`'s `TABLE.md` and
+`REVISION.md`, `hex-test-repository-contract`, `flat-persistence`'s `SETUP.md`, `flat-test-persistence` and
+item 143 of `.claude/backlog.md` from the parent of the
+commit that added this entry.
