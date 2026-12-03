@@ -79,8 +79,9 @@ returns. Where the list still filters or sorts on it, it keeps an index instead 
 - **Text:** `Text`, not `String(n)` (`persistence` rule 11).
 - **Integers:** `Integer`; `SmallInteger` only when the domain is genuinely bounded.
 - **Booleans:** `Boolean`.
-- **Enums:** `Text` plus a `CheckConstraint` listing the valid values, never a database `ENUM` type
-  (`persistence` rule 11).
+- **Enums:** `Text` plus a `CheckConstraint` whose values are built from the domain enum, never typed
+  out — `CheckConstraint(column("status").in_([s.value for s in FooStatus]), name="status_valid")`, with
+  `column` from `sqlalchemy` — and never a database `ENUM` type (`persistence` rule 11).
 
 ## Rules — FK `ondelete`
 

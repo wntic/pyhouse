@@ -30,6 +30,9 @@ opens its own — asserting through a fresh connection only where its own rollba
 - The container, migration and isolation fixtures themselves → `flat-test-integration-setup`; this skill
   consumes `connection`, `engine` and `truncate_all` and lays none of its own.
 - Writing the tables, repository class and migrations under test → `flat-persistence`.
+- Schema-only checks at head — a check constraint's expression or a partial index's predicate, which
+  `alembic check` does not compare, matched against the metadata (`persistence` rule 20,
+  `flat-persistence`'s `SETUP.md`) → a file of its own under `tests/integration/`, through `connection`.
 - The work a trigger calls reaching this write path as part of a run → `flat-test-entrypoint`; this skill tests
   the write path, that one tests the wiring above it.
 - The client feeding these rows → `flat-test-service-client`.

@@ -29,22 +29,6 @@ the rule must not become a way to route to others what the person would settle.
 traced without the rule, or if none meets one. **It worked if** a question reaches its reader unedited,
 is not asked twice, and a changed answer finds its statements by the spec's marks alone.
 
-### 143. A stored enum's constraint accepts every member
-**Proposed** (2026-12-04). Nothing binds a test that the constraint storing an enum accepts every member.
-`persistence` rule 11 says the constraint over the text column matches the program's enum, and the test at
-head that D236 added compares the declared schema with the migrated one, not the enum with the constraint.
-So a member added to the enum but not to the CHECK passes every test and fails at the first production write
-that uses it. The rework D237 records added exactly this test: every enum value stored under its CHECK.
-
-The change: the datastore contract skills (`hex-test-repository-contract`, `flat-test-persistence`) ask for
-one write per member of each stored enum, through the subject, read back.
-
-Against: one more test per stored enum; and it holds only against the migrated schema, since a constraint the
-table declaration builds from the enum still differs from the list a revision froze.
-
-**Close unbuilt if** the next services built from the skills write such a test unprompted, or store no enum.
-**It worked if** a member added to an enum alone reds the suite of a service built from the skills.
-
 ### 144. The published contract is pinned whole, once
 **Proposed** (2026-12-04). A service whose routes were pinned by lists of paths, fields and counts across
 many tests had no snapshot of its published schema; one committed snapshot, compared by equality and
@@ -68,7 +52,7 @@ shows as one file's diff, and no route test asserts a path, a field list or a co
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D230, D232, D235–D240).
+D216, D217, D219, D220, D222–D230, D232, D235–D241).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a
