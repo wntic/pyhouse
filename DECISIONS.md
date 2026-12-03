@@ -4749,3 +4749,25 @@ call. **It worked if** a suite built from the same spec is smaller and the defec
 caught. **Reverse by:** restoring `test-principles`, `hex-test-restapi-endpoint`, `hex-restapi-app`,
 `hex-test-integration-setup`, `hex-test-restapi-auth`, `flat-test-persistence`, item 140 of
 `.claude/backlog.md` and D135's first line from the parent of the commit that added this entry.
+
+### D239 — Every test runs in a check whose failure someone sees
+Taken by the maintainer (2026-12-03), from backlog item 142, in its shorter form. Nothing in the catalogue
+said where a test must run, and two of three cases in one team's repositories showed tests that ran
+nowhere: 224 tests of a development stub the pipeline never ran, and migration tests moved out of the merge
+gate into a nightly job that pointed at a deleted branch, so for six days they ran nowhere while each change
+still paid for keeping them. `test-principles` now says, beside the pyramid's line on where each layer runs,
+that every test runs in a check whose failure someone sees — the gate or a scheduled run, for instance — and
+one no such check runs is deleted or moved into one; its description fires on moving tests out of the gate,
+since that edit is to a pipeline and would not otherwise load the skill.
+
+Decided against: the item's second half, that an instructions file names only a check that runs (the third
+case was such a file). It is not about tests, no skill owns a repository's instructions file, and it would
+widen the catalogue's scope.
+
+Against it: a suite run only by hand, for a tool used by hand, can be legitimate, and the sentence leaves it
+the person seeing it fail; a scheduled run is outside what a skill can see, so the rule is checkable only by
+reading the pipeline. One team showed it.
+
+**It worked if** a repository that moves tests out of the gate also shows where they run and who sees them
+fail. **Reverse by:** restoring `test-principles` and item 142 of `.claude/backlog.md` from the parent of the
+commit that added this entry.
