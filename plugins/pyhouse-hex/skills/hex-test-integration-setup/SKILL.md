@@ -38,6 +38,7 @@ tests/
     ├── postgres/                     # only with a relational store; a client store's sit in <store-kind>/
     └── api/                          # only where the app has an HTTP entrypoint
         ├── conftest.py               # only in an app that declares auth — hex-test-restapi-auth's
+        ├── test_error_handler.py     # the error handler's mappings — not this skill's
         └── <resource>/conftest.py    # per-resource row factories — not this skill's
 ```
 
@@ -45,7 +46,8 @@ The files that fill that tree belong to the skills that write them, each of whic
 fragment: `tests/unit/fakes/` to `hex-test-application-handler`; `tests/unit/test_architecture.py` to
 `test-architecture-rule`; `tests/unit/restapi/` to `hex-test-app-invariants`; `tests/helpers/`,
 `api/conftest.py` and the anonymous-caller probe to `hex-test-restapi-auth`, only for an app that
-declares auth; one file per endpoint under `api/<resource>/` to `hex-test-restapi-endpoint`.
+declares auth; one file per endpoint under `api/<resource>/`, and `api/test_error_handler.py`, to
+`hex-test-restapi-endpoint`.
 
 **Read the sibling `CONFTEST.md` before writing or changing any fixture in that hierarchy.** Only this
 file is loaded automatically, so open it rather than reconstructing the fixtures from the obligations

@@ -2002,6 +2002,7 @@ in `flat-entrypoint`, `HTTP.md`, `flat-layered`, `flat-test-integration-setup`, 
 `plugin.json` description and `pyhouse-reviewer` pointer.
 
 ### D135 — The hex REST skills keep what most HTTP services share; a status is the boundary's; the auth probe assumes protection
+**The endpoint test's one test per advertised code reversed by D238.**
 Taken by the maintainer (backlog item 24, absorbing item 5) after a four-lens audit, a four-lens
 verification and a re-verification. Four contested calls, each decided by the maintainer:
 **`http_status` leaves the catalogue** — `exception-catalog` carries `code` and `context` and no
@@ -4616,3 +4617,174 @@ folders by its kind, and a search finds it where a theme folder would have liste
 **It worked if** the next months add no folder the maintainer did not ask for, and none is wanted.
 **Reverse by:** `git mv` back along `MOVED.md` in the lab, and the paths in `CLAUDE.md`, `kickoff.md`, `retro.md`,
 `.gitignore` and `tools/measure_skill_loading.py`, from the parent of the commit that added this entry.
+
+### D235 — What a test's reset costs does not grow with the schema
+Taken by the maintainer (2026-12-03), from backlog item 136. `test-principles` reliability rule 2 asked for an
+empty store at every test and said nothing of what emptying it costs. It now says that cost does not grow with
+the schema, and a test that takes no store does not pay for one. `flat-test-integration-setup` says, under
+`## Other bindings`, that a store emptied table by table asks which tables hold rows and empties only those,
+and that where some integration tests reach no relational store its conftest sits in the directory of those
+that do.
+
+In one suite of 2932 integration tests over a relational and a column store the reset outweighed the tests,
+median 0.12 s against 0.02 s for the body. Emptying only the tables left with rows, asked of the store in one
+query, took the local run from 445 s to 254 s, every test passing in file order, and on the CI runner, for the
+2738 of them its main job runs, from 1847 s to 708 s on two processes, one run each. The cost was the
+column store, emptied one table per round trip: 72 ms for 21 empty tables, against 15 ms for one relational
+truncate of 61. A suite with one small relational store gained nothing (404 s to 400 s; 123 s to 132 s on
+four processes). Tests that take no store paid anyway: in the first suite about 1,800 cases paid the column
+store's reset without asking for that store, and in a second, whose conftest has this template's shape,
+about 186 cases needing no store paid the relational one — counted from the source, not timed. Both suites'
+agents load the catalogue. Measured with the method in the lab repository, `studies/2026-12-01-test-suites/`.
+
+Decided against: changing the Postgres template's `truncate_all`. Its one statement for every table is one
+round trip however large the schema, the measured gain was nil, and lens 1 refuses a line most services
+would not need; one sentence there says why it stays whole.
+
+Against it: a truncate of every table restarts every identity, a selective one only those of the tables it
+empties, so a test that asserts a generated number comes to depend on order. Seen once and not traced, a
+column-store run after the faster reset failed twice, a query killed while pending and one row too many,
+which may be a write or a cancellation still in flight from the test before: a reset that asks what holds
+rows does not see work still in flight, and a faster one leaves it less time to land.
+
+**It worked if** a generated suite's teardown stays below its tests' own time as its schema grows.
+**Reverse by:** restoring `test-principles` and `flat-test-integration-setup` from the parent of the commit
+that added this entry.
+
+### D236 — A migration is tested by the chain, and the schema it produces by a test at head
+Taken by the maintainer (2026-12-03), from backlog items 138 and 141, built together: 141's gap opens only
+once 138 removes the per-revision tests. `persistence` rule 20 asked for one round trip of the history, while
+`hex-test-repository-contract` named a `test_<NNNN>_migration.py` file and specs listed each revision's upgrade
+and downgrade, so agents wrote a test file per revision. Rule 20 now gives a revision a test of its own only
+where its upgrade rewrites or deletes rows, or refuses to run on some of them, and drops that test once the
+revision has shipped everywhere; the hex test skill points at it, and `delivery-spec` rule 5 leaves a schema
+change's reverse to a run of the whole chain, or lists that run once where the project has none — a rule the
+two plugins state each in its own words, registered in `.claude/rules/catalogue.md`. Rule 20 also asks the
+declared and the migrated schema to agree on every constraint the code relies on, a test at head comparing
+what the comparison tool does not; `REVISION.md` of `hex-persistence` and `SETUP.md` of `flat-persistence`
+name the two kinds Alembic skips, and the flat one now runs the comparison too, as the hex one already did.
+
+In one suite 296 of 2932 integration tests (10%), matched by file name, were per-revision migration tests and
+took 49% of the workers' time, most asserting the DDL restated or the down and up the chain already runs; the
+suite had no round trip of the whole history, and 214 tests of one revision each. Reworked, it has the round
+trip and 49 revision tests, those that move or refuse rows, and went only from 490 s to 426 s: each remaining
+test climbs the chain to its revision first, about 20 s of a worker each. The rule saves writing and reading;
+the deletion clause is what returns minutes. The tool compares neither a CHECK constraint nor a partial
+index's predicate, found in two projects; in one about 20 CHECKs were asserted only by their own revision's
+test, never at head, and its rework added one test at head: every CHECK the metadata declares, with its
+definition.
+
+Against it: the 296 are counted by name and include the chain's own tests; a test kept until its revision
+ships needs someone to delete it; a test that reads the store's catalogue is store-specific, so the obligation
+is in `persistence` and the two kinds only in the bindings.
+
+**It worked if** the next migrations add no test that restates DDL, and a generated service's suite fails when
+a revision drops a CHECK. **Reverse by:** restoring `persistence`, `hex-test-repository-contract`,
+`hex-persistence` (its `SKILL.md` rule 4 and `REVISION.md`), `delivery-spec`, `SETUP.md` and
+`.claude/rules/catalogue.md` from the parent of the commit that added this entry.
+
+### D237 — A test is written for a defect its author can name, whatever a spec lists
+Taken by the maintainer (2026-12-03), from backlog item 139. `test-principles` asked nothing of a test's
+subject, and `delivery-implementer` wrote one test "per contract and per path the spec lists", so a spec line
+naming a removed error code or a setting that must be absent became a test that fails only on an edit of
+that text. Of 27 such tests traced in two projects most came from a spec or plan an agent wrote; of 157 whose
+writing was found, 145 were written by a spec's build, none asked for by a review; six repositories written
+without the catalogue test their own CI file. Across ten repositories, about 12 800 tests, each verdict to
+delete checked by an agent naming the defect the test would catch: about 950 to delete, 80 to shrink, 65
+refuted; about 5% without the catalogue and 10% in the project built from specs, one sample.
+
+Almost every refutation was a configuration-looking test that was the only guard of a silent production
+failure — a deploy that must not roll back after its migration ran, a secret never overwritten with an empty
+value, an alert's metric name, a value stored or sent with no second source — so the item's "no test of a
+copied text" gave way to the criterion they found: keep a test whose mistake would pass silently or do harm
+in production, write none whose mistake fails loudly before the change ships — the type check, the build or
+another test the suite runs reds on it, where a crash once deployed is not loud. By it 23 of
+31 alert-rule tests stayed and 11 of 33 deploy-script tests. Where a copy went and left a gap, the rework
+compared two sources — settings against the deployment's values, form codes against the published schema's
+enums, each enum value stored against its CHECK — hence the rule's second half; where the other source is
+outside the repository, rows stored or clients and senders deployed, the value is pinned. `test-principles`
+gains *What earns a test*, and both indexes name it; `delivery-spec` rule 5 and `delivery-implementer` step 2
+say it in their own words, every listed entry that earns no test returned as a question for the person;
+`.claude/rules/catalogue.md` registers the fourth shared rule. The pyramid's first row pins only values that
+leave the process or enter it, and `hex-test-domain` rules 11 and 13 only an enum whose values are stored,
+sent or received; the catalogue's shape, already pinned by code at each raise site, loses its own test there
+and in `flat-test-service-client`. Whether a stored enum's constraint accepts every member is backlog 143.
+
+Against it: the exception is where an agent will put every such test; a guard a person decided to keep may
+be what a repository asked for; about 85% of tests are of behaviour, so this removes noise, not run time.
+**It worked if** an implementer declines a listed entry with the reason and the person agrees, and the next
+specs built carry no such line. **Reverse by:** restoring `test-principles`, `hex-test-domain`,
+`flat-test-service-client`, `delivery-spec`, `delivery-implementer.md`, `.claude/rules/catalogue.md`,
+`skills/README.md` and `CONVENTIONS.md` from the parent of the commit that added this entry.
+
+### D238 — One behaviour is asserted once, at the cheapest layer that can see it
+Taken by the maintainer (2026-12-04), from backlog item 140. The pyramid said what each layer catches and
+nothing said that a behaviour caught below is not asserted again above, and the family skills asked for the
+repetition: `hex-test-restapi-endpoint` rule 1 wanted a test over HTTP for every code a route advertises,
+*Datastore contract* rule 4 a forced driver error "on each kind of call" and `flat-test-persistence` rule 7
+one "on each write and read the class has", both read by agents as on each method. In two projects 7 of 8
+sampled behaviours were asserted at two or three layers; one route had 135 HTTP tests; one project had about
+62, the other about 66, tests of a store failure's translation. `flat-test-entrypoint` rule 4 already forbade
+a wrapper test repeating the body's and was ignored. `test-principles` now states, beside the pyramid, that a
+behaviour is asserted at the cheapest layer that sees it and a layer above asserts only what it adds, and
+that a mapping several subjects pass through is proven once — the instance by layer of D237's "another test
+reds on it". *Datastore contract* rule 4 and `flat-test-persistence` rule 7 prove a shared translator once
+for a write and once for a read, the flat rule once for the store where several classes share it
+(`persistence` rule 5), the pinned constraint name and conflict path staying (rules 2 and 3); this reads
+D136's "each kind of call" as kinds, and keeps D134's obligation that every public method translates, which
+review checks. `hex-test-restapi-endpoint` rule 1 keeps one test per refusal the route makes itself, which no
+layer below sees — a bound its own signature declares, such as the page-size ceiling, or a body part it
+validates itself. Each status `hex-restapi-app`'s error handler maps is proven once for the app, in a file of
+its own, `api/test_error_handler.py`, through a route that produces it: no skill held a test of that handler,
+and `hex-test-app-invariants` rule 8 forbids the authenticated client a route may need. The template's `422`
+test moved there, the suite map in `hex-test-integration-setup` names the file, and `hex-test-restapi-auth`
+names the endpoint's own refusals. This reverses D135's one test per advertised code. The saving is in
+writing and reading: endpoint tests were 85 s of 1694 s of worker time.
+
+Decided against here: a committed snapshot of the published schema, which revisits `hex-test-app-invariants`
+rule 1 and is backlog 144. Against it: D134, D135 and D136 set the present rules after review; a method that
+skips the shared translator, or a route advertising a code it cannot produce, is caught by no test, only by
+review; and an ignored rule shows a rule alone may not be followed — only a run shows that, the maintainer's
+call. **It worked if** a suite built from the same spec is smaller and the defects planted in it are still
+caught. **Reverse by:** restoring `test-principles`, `hex-test-restapi-endpoint`, `hex-restapi-app`,
+`hex-test-integration-setup`, `hex-test-restapi-auth`, `flat-test-persistence`, item 140 of
+`.claude/backlog.md` and D135's first line from the parent of the commit that added this entry.
+
+### D239 — Every test runs in a check whose failure someone sees
+Taken by the maintainer (2026-12-03), from backlog item 142, in its shorter form. Nothing in the catalogue
+said where a test must run, and two of three cases in one team's repositories showed tests that ran
+nowhere: 224 tests of a development stub the pipeline never ran, and migration tests moved out of the merge
+gate into a nightly job that pointed at a deleted branch, so for six days they ran nowhere while each change
+still paid for keeping them. `test-principles` now says, beside the pyramid's line on where each layer runs,
+that every test runs in a check whose failure someone sees — the gate or a scheduled run, for instance — and
+one no such check runs is deleted or moved into one; its description fires on moving tests out of the gate,
+since that edit is to a pipeline and would not otherwise load the skill.
+
+Decided against: the item's second half, that an instructions file names only a check that runs (the third
+case was such a file). It is not about tests, no skill owns a repository's instructions file, and it would
+widen the catalogue's scope.
+
+Against it: a suite run only by hand, for a tool used by hand, can be legitimate, and the sentence leaves it
+the person seeing it fail; a scheduled run is outside what a skill can see, so the rule is checkable only by
+reading the pipeline. One team showed it.
+
+**It worked if** a repository that moves tests out of the gate also shows where they run and who sees them
+fail. **Reverse by:** restoring `test-principles` and item 142 of `.claude/backlog.md` from the parent of the
+commit that added this entry.
+
+### D240 — A suite that runs on parallel processes needs no rule of its own
+Taken by the maintainer (2026-12-03), closing backlog item 137 with nothing changed in a skill. The item
+proposed a `test-principles` reliability rule that no two processes of one run share what either may change,
+and a sentence in `python-toolchain` naming the runner's parallel plugin. The evidence it gave answers it: one
+service's 1775 integration tests, laid with the catalogue's fixtures, ran in 404 s on one process and 123 s on
+four with no change to a test or a fixture, and another suite built with the catalogue already runs on eight.
+The fixtures pass under several processes because each process starts its own containers, so no defect was
+seen for the rule to answer (lens 3 question 5), and an untried speed-up is the project's choice, not a fault
+of its structure. The plugin sentence fails lens 1: a library with no integration tests has no use for it.
+
+What would break is a run whose processes share one store — a service a pipeline job provides to every
+process, or the already-provisioned throwaway database of reliability rule 1 — which the study behind the
+item predicted and nobody saw.
+
+**Reopen if** a suite laid from the skills fails under several processes sharing one store. **Reverse by:**
+restoring item 137 of `.claude/backlog.md` from the parent of the commit that added this entry.

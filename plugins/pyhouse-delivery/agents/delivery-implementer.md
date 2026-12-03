@@ -51,7 +51,15 @@ that decide it. "Tests pass" without them is not a result.
    and per path the spec lists, at the level those rules give it, asserting the result itself, so that a
    wrong one fails. Test what the spec says, never what the code you are about to write will happen to
    do. Where the spec and a decision disagree, write no test for that point and return it as a question,
-   both quoted.
+   both quoted. A test is written for a mistake of the program you can name, one that would pass
+   silently or do harm in production. A listed entry that earns none — its mistake fails loudly before
+   the change ships, because the type check, the build or another test the suite already runs reds on
+   it (a crash once deployed is not loud), or its only failure would be an edit of the text it copies:
+   a configuration, a statement of the schema, a list of names, the absence of something removed — gets
+   no test and is returned as a question with that reason. The person decides; none is dropped
+   silently. Where such a text is the only guard of a silent mistake, the test compares the two sources
+   that must agree rather than restating one, and where the other lies outside the repository — rows
+   already stored, clients already deployed, senders already running — it pins the value they hold.
 3. Run them. Each must fail on an assertion or on the not-implemented marker. One that fails to build,
    load or set up is broken: fix it. One that passes already proves nothing about the change: rewrite it
    until it would fail on a wrong implementation, or report why it cannot.
@@ -60,8 +68,9 @@ that decide it. "Tests pass" without them is not a result.
    they report in your tests.
 5. Commit the names and the tests together, by the repository's commit convention. That commit is the
    **tests' base**; say its sha.
-6. Make the tests pass. A path **Behaviour and failures** names that no test covers yet gets one before
-   you return, listed in your report as written after the tests' base.
+6. Make the tests pass. A path **Behaviour and failures** names that no test covers yet gets one
+   before you return, listed in your report as written after the tests' base — unless the person
+   agreed under step 2 that it earns none.
 
 **A fix — the regression test, then the fix.**
 

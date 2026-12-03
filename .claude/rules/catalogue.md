@@ -37,10 +37,18 @@ patched — stated by `/release` and by `python-versioning` rule 13. None is a d
 implementation — rather than how its code is written, in a repository of any language. It also holds the
 review a change goes through before it lands, with or without a spec. It depends on nothing: it may name
 a Python skill or a `git-*` skill only as an example, and must read correctly with it absent, and no
-other skill plugin depends on it. The two rules it shares with a Python skill are stated in both, worded
-to agree: a fix's regression test is seen to fail on the code being fixed (`delivery-spec` rule 2,
-`test-principles` *A defect's test*), and a test asserts the result so that a wrong one fails
-(`delivery-implementer`, `test-principles` *Assert strength*). Neither is a duplicate to delete.
+other skill plugin depends on it. The four rules it shares with a Python skill are stated in both,
+worded to agree: a fix's regression test is seen to fail on the code being fixed (`delivery-spec` rule 2,
+`test-principles` *A defect's test*); a test asserts the result so that a wrong one fails
+(`delivery-implementer`, `test-principles` *Assert strength*); and a schema change's reverse is proven
+by running the migration chain whole, a single revision earning its own test only where it rewrites or
+deletes rows, or refuses to run on some of them (`delivery-spec` rule 5, `persistence` rule 20); and a
+test is written for a defect of the program its author can name, kept where that mistake would pass
+silently or do harm in production and not where the type check, the build or another test reds on it
+before the change ships, and where it copies a text it compares the two sources that must agree, or pins
+the value where the other lies outside the repository — rows stored, clients and senders deployed —
+whatever a spec lists (`delivery-spec` rule 5, `delivery-implementer` step 2, `test-principles` *What
+earns a test*). None is a duplicate to delete.
 
 `pyhouse-secrets` holds no skill: only a PreToolUse hook that refuses an agent reading a file of secrets
 or destroying one, and never refuses naming one (D208). Like `pyhouse-git` it stands outside the graph,

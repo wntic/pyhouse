@@ -1,6 +1,6 @@
 ---
 name: test-principles
-description: Use when writing or changing tests in any Python project and the question is a rule rather than a file — the layer budgets, where tests and shared fixtures sit and what may be autouse, fixture versus module-level builder, the substitution ladder and no-mocks contract, assert strength and literal expected values, intercepting HTTP, what a test against a real datastore pins, reliability, and the failing test a defect's fix starts with. Holds for a service, a library or a CLI tool alike. The fixture files a family lays are `hex-test-integration-setup`'s or `flat-test-integration-setup`'s. - Also when fixing a defect or a bug, before the fix is written.
+description: Use when writing or changing tests in any Python project and the question is a rule rather than a file — the layer budgets, where tests and shared fixtures sit and what may be autouse, fixture versus module-level builder, the substitution ladder and no-mocks contract, what earns a test whatever a spec lists, assert strength and literal expected values, intercepting HTTP, what a test against a real datastore pins, reliability, and the failing test a defect's fix starts with. Holds for a service, a library or a CLI tool alike. The fixture files a family lays are `hex-test-integration-setup`'s or `flat-test-integration-setup`'s. - Also when fixing a defect or a bug, before the fix is written, or when moving tests out of the gate a change passes or into a scheduled run.
 ---
 
 # Test — Principles (reference)
@@ -64,7 +64,7 @@ not its identity. A project in neither family has the same layers and writes the
 
 | Layer | What is substituted | What stays real | What it catches | Budget | Bindings |
 |---|---|---|---|---|---|
-| Pure unit | nothing — the subject has no out-of-process collaborator | the subject | construction-time invariants, identity and equality, enum and constant values, single-rule policies, filter and normalize functions, schema validation, the exception catalog | < 10 ms | `hex-test-domain`; elsewhere the test file stands alone |
+| Pure unit | nothing — the subject has no out-of-process collaborator | the subject | construction-time invariants, identity and equality, the enum and constant values that leave the process or enter it (stored, sent or received), single-rule policies, filter and normalize functions, schema validation | < 10 ms | `hex-test-domain`; elsewhere the test file stands alone |
 | Collaborator unit | every out-of-process collaborator, by an in-memory double the subject already accepts, or by the runtime's own test environment | the subject's own orchestration | orchestration and step dispatch, branch selection, partial-update semantics, normalization, retry and continuation policy, exception propagation, compensating undo | < 50 ms, or < 2 s where the double is a runtime's test environment | `hex-test-application-handler`, `flat-test-entrypoint` (orchestration level) |
 | Boundary unit | only the transport beneath one dependency — the socket, never the dependency's own code | the client's request building, response parsing and error translation | request shape, response parsing, library-error → catalog translation, timeouts | < 100 ms | `flat-test-service-client`, `hex-test-capability-adapter` |
 | Wiring smoke | nothing, but nothing out-of-process is reached either | the object graph, constructed the way the entrypoint constructs it | construct-time wiring and framework dependencies the type, lint and unit layers all miss; a generated schema's build, where the entrypoint generates one | < 100 ms | `hex-test-app-invariants` (in `pyhouse-hex`); elsewhere the project writes it where its entrypoint builds an object graph |
@@ -80,9 +80,19 @@ the way a caller calls it, and its surface-invariant layer is what that API prom
 invokes the command in process through the CLI library's runner (`python-cli` rule 6). A row with
 no defects of its own to catch is not written to fill the table.
 
+**A behaviour is asserted at the cheapest layer that can see it, and a layer above asserts only what it
+adds** — its own mapping, its wiring, its transport. The cases of a rule a domain object or a handler
+decides are pinned there; a route, a wrapper or a store test above it does not walk them again, since a
+test below already reds on each (*What earns a test*). A mapping several subjects pass through — one
+translator under a store's methods, one error handler turning every error into a status — is proven
+once, not once for each subject.
+
 The shape is the goal: **fast layers run on every save; slow layers run on every commit; the slowest
 layers run in CI.** If a pure unit test starts touching IO, or a datastore test starts constructing the
-entrypoint, the layer is leaking and the speed budget is gone.
+entrypoint, the layer is leaking and the speed budget is gone. **Every test runs in a check whose failure
+someone sees** — the gate a change passes or a scheduled run whose failure reaches a person, for instance;
+one no such check runs is deleted or moved into one, since it costs every change that keeps it and guards
+nothing.
 
 ### Where tests and fixtures sit
 
@@ -185,6 +195,21 @@ Rules:
 2. **One Act per test.** If a test calls the subject twice, the first call is part of Arrange (setup) for an assertion about the second. When in doubt, split into two tests.
 3. **One assertion subject per test.** Multiple `assert` statements that all check the same returned object are fine (`assert stored.name == "alpha"; assert stored.created_at >= ...`). Multiple assertions across different objects often means two tests in one.
 4. **Arrange constructs valid state.** Don't write defensive `try/except` in Arrange — if the setup fails, the test fails, and that's the right outcome.
+
+### What earns a test
+
+**A test is written for a defect of the program its author can name, and is kept where that mistake would
+pass silently or do harm in production.** One is not written where the mistake fails loudly before the
+change ships — the type check, the build or another test the suite already runs reds on it; a crash once
+deployed is not loud — nor where its only failure would be an edit of the text the test copies, whatever a
+spec or a plan lists: such an entry is declined, with the reason. A copied text — a configuration, a
+statement of the schema, a list of names, a value — is still often the one guard of a silent mistake: a
+deploy that must not roll back once its migration ran, a secret never overwritten with an empty value, the
+metric name an alert reads, a value stored or sent that nothing else checks. There the test compares the
+two sources that must agree — the settings against the deployment's values, a code against the published
+schema, an enum against the constraint that stores it — rather than restating one of them; where the other
+source lies outside the repository — rows already stored, clients already deployed, senders already
+running — it pins the value they hold.
 
 ### Assert strength — pin the contract, not a coincidence
 
@@ -299,9 +324,12 @@ of these binds follows the store's properties (`persistence`, *Which rules bind*
 4. **A forced driver error asserts the catalogue exception and its identifying context, on each kind of
    call the code makes — a write and a read, each where it has one** — never the driver's own class, which is precisely what must
    never escape (`persistence` rule 4). A translation written only around the writes leaves every read
-   leaking the driver's type, and no write test notices. The failure is forced through something the
-   store itself refuses, or a store it cannot reach, never through a value that only happens to be
-   rejected today.
+   leaking the driver's type, and no write test notices. Where the methods share one translator, it is
+   proven once for a write and once for a read, not once per method; a constraint's own name and its
+   conflict path stay tested where the translator branches on them (rules 2 and 3). That every public
+   method goes through it (`persistence` rule 4) is for a review of the method to see, not a test per
+   method. The failure is forced through something the store itself refuses, or a store it cannot
+   reach, never through a value that only happens to be rejected today.
 5. **The subject's own rows are arranged through the subject**; where it has no write for them, through
    the layout the code itself declares, where it declares one, rather than a second hand-written copy of
    that layout in the test — and never from another test's leftovers, which isolation removes. A
@@ -351,9 +379,10 @@ of these binds follows the store's properties (`persistence`, *Which rules bind*
    Where the subject has a datastore that means an empty store at the start of every test — a store
    created per test where that is cheap (a file-backed or in-process one, in the test's temporary
    directory), otherwise the outer-transaction rollback, a whole-schema truncation, or a per-test
-   namespace where the store has no transactions. Where the code fixes its namespace, the namespace a
-   test owns is a whole store the suite started, emptied after each test, and a test asserts only
-   inside it. The rollback covers only code handed the test's
+   namespace where the store has no transactions. What the reset costs does not grow with the schema,
+   and a test that takes no store does not pay for one. Where the code fixes its namespace, the
+   namespace a test owns is a whole store the suite started, emptied after each test, and a test asserts
+   only inside it. The rollback covers only code handed the test's
    connection (`persistence` rule 1): an outer transaction can neither see nor roll back a connection it
    did not open, so code that opens its own takes the wipe. Where it has none, the same rule binds whatever
    state there is: a temporary directory created per test, a fresh in-process object rather than a

@@ -25,8 +25,7 @@ boundary — not an abstraction invented to make the code mockable.
   pure and needs nothing from this skill.
 - The work a trigger calls reaching this client → `flat-test-entrypoint`, which stubs the same transport under
   the whole run against a real datastore, and so lives under `tests/integration/`.
-- The catalog exception this client translates *to*, and where it is declared → `exception-catalog`;
-  asserting the catalog's own shape is a separate unit test, not this skill.
+- The catalog exception this client translates *to*, and where it is declared → `exception-catalog`.
 - Where the client module sits in a flat service's package layout → `flat-layered`.
 - The family's shared datastore fixtures → `flat-test-integration-setup`; nothing in this file needs
   one.

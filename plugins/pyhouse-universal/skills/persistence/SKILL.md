@@ -206,11 +206,18 @@ is not a poor fit for this skill: the rules that lapse lapse because their subje
     against a real store; a downgrade nothing runs is a reverse path nobody has proven. A revision that
     changes only rows reverses what it can and is otherwise a no-op, never a refusal: the round trip runs
     it. A later change is a new revision, never an edit to a shipped one, and a revision a tool generated is a draft, reviewed
-    against rule 19 before it is committed. **A new chain is rooted at its first real revision**, with no
-    placeholder ahead of it for every store to replay as a no-op. **A baseline exists only over a schema
-    that already exists**: that schema's definition frozen by hand the day it is written, never built from the
-    schema definition as it stands when the revision runs, written once into an empty chain, and each
-    existing store marked at it rather than run through it — or the chain stops being replayable from zero.
+    against rule 19 before it is committed. **A revision has a test of its own only where its upgrade
+    rewrites or deletes rows, or refuses to run on some of them**: what it does to the schema, and its
+    reverse, are the round trip's to prove. That test goes once the revision has shipped everywhere,
+    since a shipped revision is never edited again. **The schema the code declares and the one the
+    migrations produce agree on every constraint the code relies on**: whatever the project's comparison
+    of the two does not compare is compared by a test at head, since a constraint seen only by its own
+    revision's test is seen by nothing once that test goes. **A new chain is rooted at its first real
+    revision**, with no placeholder ahead of it for every store to replay as a no-op. **A baseline exists
+    only over a schema that already exists**: that schema's definition frozen by hand the day it is
+    written, never built from the schema definition as it stands when the revision runs, written once
+    into an empty chain, and each existing store marked at it rather than run through it — or the chain
+    stops being replayable from zero.
 
 ### Batched writes
 
