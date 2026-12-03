@@ -123,7 +123,11 @@ where several distributions share the store (rule 4) — so whatever applies the
 rule 19's one job per deploy is the exclusion. The revision lands in `migrations/postgres/versions/`.
 Autogenerate compares
 tables, columns, types, nullability, indexes, unique and foreign-key constraints; it does not compare a
-`CheckConstraint`, so a change to one is written into the revision by hand.
+`CheckConstraint` nor a partial index's predicate, so a change to either is written into the revision by
+hand, and a test at head compares both against the metadata (`persistence` rule 20). The comparison
+itself is `alembic check`: a change that touched both the metadata and a revision runs it against a
+database migrated to head, and it fails on any difference autogenerate sees, and nothing else — lint, type
+check or the suite — reports the two drifting apart.
 
 Where a second store's schema is versioned too, its history sits beside this one in
 `migrations/<store>/`, in whatever format that store's migration tool reads, and is applied by that tool

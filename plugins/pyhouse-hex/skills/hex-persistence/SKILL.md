@@ -112,9 +112,7 @@ loaded automatically:
    sort, a count returns an integer. A hardcoded default order that ignores the filter's sort is a bug,
    not a default.
 4. **A schema change is a coordinated pair in one commit** — the table definition and one new
-   migration. What the migration itself owes — a deploy step compatible with the running code, a
-   reversing downgrade proven by the round trip, a generated draft reviewed before commit — is
-   `persistence` rules 19 and 20.
+   migration. What the migration itself owes is `persistence` rules 19 and 20.
 5. **A unit of work exists only where one command writes two or more repositories that must commit
    together, and there is one per transactional scope, never one per aggregate.** Every repository that
    may join the transaction is a member of the same domain protocol, typed by its port. A second one is

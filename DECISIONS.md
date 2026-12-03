@@ -4649,3 +4649,35 @@ rows does not see work still in flight, and a faster one leaves it less time to 
 **It worked if** a generated suite's teardown stays below its tests' own time as its schema grows.
 **Reverse by:** restoring `test-principles` and `flat-test-integration-setup` from the parent of the commit
 that added this entry.
+
+### D236 — A migration is tested by the chain, and the schema it produces by a test at head
+Taken by the maintainer (2026-12-03), from backlog items 138 and 141, built together: 141's gap opens only
+once 138 removes the per-revision tests. `persistence` rule 20 asked for one round trip of the history, while
+`hex-test-repository-contract` named a `test_<NNNN>_migration.py` file and specs listed each revision's upgrade
+and downgrade, so agents wrote a test file per revision. Rule 20 now gives a revision a test of its own only
+where its upgrade rewrites or deletes rows, or refuses to run on some of them, and drops that test once the
+revision has shipped everywhere; the hex test skill points at it, and `delivery-spec` rule 5 leaves a schema
+change's reverse to a run of the whole chain, or lists that run once where the project has none — a rule the
+two plugins state each in its own words, registered in `.claude/rules/catalogue.md`. Rule 20 also asks the
+declared and the migrated schema to agree on every constraint the code relies on, a test at head comparing
+what the comparison tool does not; `REVISION.md` of `hex-persistence` and `SETUP.md` of `flat-persistence`
+name the two kinds Alembic skips, and the flat one now runs the comparison too, as the hex one already did.
+
+In one suite 296 of 2932 integration tests (10%), matched by file name, were per-revision migration tests and
+took 49% of the workers' time, most asserting the DDL restated or the down and up the chain already runs; the
+suite had no round trip of the whole history, and 214 tests of one revision each. Reworked, it has the round
+trip and 49 revision tests, those that move or refuse rows, and went only from 490 s to 426 s: each remaining
+test climbs the chain to its revision first, about 20 s of a worker each. The rule saves writing and reading;
+the deletion clause is what returns minutes. The tool compares neither a CHECK constraint nor a partial
+index's predicate, found in two projects; in one about 20 CHECKs were asserted only by their own revision's
+test, never at head, and its rework added one test at head: every CHECK the metadata declares, with its
+definition.
+
+Against it: the 296 are counted by name and include the chain's own tests; a test kept until its revision
+ships needs someone to delete it; a test that reads the store's catalogue is store-specific, so the obligation
+is in `persistence` and the two kinds only in the bindings.
+
+**It worked if** the next migrations add no test that restates DDL, and a generated service's suite fails when
+a revision drops a CHECK. **Reverse by:** restoring `persistence`, `hex-test-repository-contract`,
+`hex-persistence` (its `SKILL.md` rule 4 and `REVISION.md`), `delivery-spec`, `SETUP.md` and
+`.claude/rules/catalogue.md` from the parent of the commit that added this entry.
