@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.47.0 — 2026-12-04
+
+Plugin versions in this release: `pyhouse-universal` 0.32.0 (from 0.31.0), `pyhouse-hex` 0.18.0 (from
+0.17.0) and `pyhouse-flat` 0.15.0 (from 0.14.0); `pyhouse-delivery` 0.13.0, `pyhouse-git` 0.13.0,
+`pyhouse-secrets` 0.2.0 and `pyhouse` 0.4.0 are unchanged.
+
+### Changed
+
+- **A stored enum's check constraint is built from the enum, not typed out a second time**
+  (`persistence` rule 11). Before, a member added to the enum but not to the constraint passed every test
+  and failed its first write in production. Now the table declaration takes the constraint's values from
+  the enum, so a new member makes the declared schema differ from the migrated one. The test at head that
+  compares the two fails until a revision widens the constraint. The revision still writes the values out,
+  in the enum's order, and never imports the enum: one that did would widen a fresh database but never a
+  deployed one. In an existing service, replace a hand-typed value list in a table's check constraint with
+  one built from the enum; `hex-persistence` shows the expression.
+- **Both families say how the test at head compares a check constraint or a partial index's predicate.**
+  Postgres stores a constraint in its own rendering, so comparing it with the declared text differs on
+  every check. Instead the test creates the declared tables in a scratch schema inside its rolled-back
+  transaction and compares the two definitions as Postgres returns them. `flat-test-persistence` now
+  points at this test, as `hex-test-repository-contract` already did.
+
 ## 0.46.0 — 2026-12-04
 
 Plugin versions in this release: `pyhouse-universal` 0.31.0 (from 0.30.0), `pyhouse-hex` 0.17.0 (from
