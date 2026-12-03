@@ -29,23 +29,6 @@ the rule must not become a way to route to others what the person would settle.
 traced without the rule, or if none meets one. **It worked if** a question reaches its reader unedited,
 is not asked twice, and a changed answer finds its statements by the spec's marks alone.
 
-### 137. The suite can run on parallel processes
-**Proposed** (2026-12-02). Nothing in the catalogue says a suite must survive being run on several processes;
-only `hex-test-integration-setup` mentions workers, in passing. The same machine ran one service's 1775
-integration tests in 404 s on one process and 123 s on four, with no change to a test or a fixture; it had
-never been tried. Six repositories written without the catalogue run parallel workers.
-
-The change: a `test-principles` reliability rule — no two processes of one run share what either may change:
-each starts its own store, or owns a namespace of its own in a shared one, and a name, a port or a path a
-test fixes is unique to the process — and one sentence in `python-toolchain` naming the runner's parallel
-plugin as a development dependency added once the suite's wall time is worth it.
-
-Against: a small suite is slower under workers, each of which starts its own containers; the toolchain block
-must not carry the plugin for everyone (lens 1: a library with no integration tests).
-
-**Close unbuilt if** agents lay fixtures that run in parallel unprompted in the next suites. **It worked if**
-a suite laid from the skills passes under four processes the first time it is tried.
-
 ### 143. A stored enum's constraint accepts every member
 **Proposed** (2026-12-04). Nothing binds a test that the constraint storing an enum accepts every member.
 `persistence` rule 11 says the constraint over the text column matches the program's enum, and the test at
@@ -85,7 +68,7 @@ shows as one file's diff, and no route test asserts a path, a field list or a co
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D230, D232, D235–D239).
+D216, D217, D219, D220, D222–D230, D232, D235–D240).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a

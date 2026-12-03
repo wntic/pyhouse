@@ -4771,3 +4771,20 @@ reading the pipeline. One team showed it.
 **It worked if** a repository that moves tests out of the gate also shows where they run and who sees them
 fail. **Reverse by:** restoring `test-principles` and item 142 of `.claude/backlog.md` from the parent of the
 commit that added this entry.
+
+### D240 — A suite that runs on parallel processes needs no rule of its own
+Taken by the maintainer (2026-12-03), closing backlog item 137 with nothing changed in a skill. The item
+proposed a `test-principles` reliability rule that no two processes of one run share what either may change,
+and a sentence in `python-toolchain` naming the runner's parallel plugin. The evidence it gave answers it: one
+service's 1775 integration tests, laid with the catalogue's fixtures, ran in 404 s on one process and 123 s on
+four with no change to a test or a fixture, and another suite built with the catalogue already runs on eight.
+The fixtures pass under several processes because each process starts its own containers, so no defect was
+seen for the rule to answer (lens 3 question 5), and an untried speed-up is the project's choice, not a fault
+of its structure. The plugin sentence fails lens 1: a library with no integration tests has no use for it.
+
+What would break is a run whose processes share one store — a service a pipeline job provides to every
+process, or the already-provisioned throwaway database of reliability rule 1 — which the study behind the
+item predicted and nobody saw.
+
+**Reopen if** a suite laid from the skills fails under several processes sharing one store. **Reverse by:**
+restoring item 137 of `.claude/backlog.md` from the parent of the commit that added this entry.
