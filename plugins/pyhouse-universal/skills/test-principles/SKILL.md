@@ -351,9 +351,10 @@ of these binds follows the store's properties (`persistence`, *Which rules bind*
    Where the subject has a datastore that means an empty store at the start of every test — a store
    created per test where that is cheap (a file-backed or in-process one, in the test's temporary
    directory), otherwise the outer-transaction rollback, a whole-schema truncation, or a per-test
-   namespace where the store has no transactions. Where the code fixes its namespace, the namespace a
-   test owns is a whole store the suite started, emptied after each test, and a test asserts only
-   inside it. The rollback covers only code handed the test's
+   namespace where the store has no transactions. What the reset costs does not grow with the schema,
+   and a test that takes no store does not pay for one. Where the code fixes its namespace, the
+   namespace a test owns is a whole store the suite started, emptied after each test, and a test asserts
+   only inside it. The rollback covers only code handed the test's
    connection (`persistence` rule 1): an outer transaction can neither see nor roll back a connection it
    did not open, so code that opens its own takes the wipe. Where it has none, the same rule binds whatever
    state there is: a temporary directory created per test, a fresh in-process object rather than a

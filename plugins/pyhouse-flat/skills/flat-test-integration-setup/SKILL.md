@@ -7,10 +7,11 @@ description: Use when laying the shared fixtures a flat-layered service's integr
 
 Consult `test-principles` for the testing constitution. Where this skill contradicts `test-principles`, the constitution wins.
 
-One-shot per distribution. Everything under its `tests/integration/` depends on this file: the datastore
-the suite runs against, the migration history replayed onto it, the engine every test shares, and the two
-isolation fixtures. **Its home is the distribution's own `tests/integration/conftest.py`.** A distribution
-with no relational store takes none of this file.
+One-shot per distribution. Every integration test that reaches the relational store depends on this file:
+the datastore the suite runs against, the migration history replayed onto it, the engine every test shares,
+and the two isolation fixtures. **Its home is the distribution's own `tests/integration/conftest.py`**, or
+the directory below it that holds every such test, where some integration tests reach no relational store.
+A distribution with no relational store takes none of this file.
 
 **Two isolation fixtures, and which one a test uses follows from the declared transaction owner.** Every
 callable in the data-access package either *accepts* a live connection and never commits, or *opens and owns*
@@ -164,14 +165,19 @@ object's derived `dsn` (`python-settings` rule 10; rule 5 below).
 `truncate_all` is autouse **here** because this conftest is scoped to one directory of integration tests,
 all of which reach code that commits. Autouse is also what orders it: pytest sets it up before any fixture
 the test requests by name and so finalizes it last, after `connection`'s transaction has rolled back and its
-connection returned to the pool — which `TRUNCATE`'s `ACCESS EXCLUSIVE` lock needs (rule 7).
+connection returned to the pool — which `TRUNCATE`'s `ACCESS EXCLUSIVE` lock needs (rule 7). Where some
+integration tests reach no relational store — a second store's own tests — this file is the conftest of the
+directory that holds those that do (`test-principles`, *Where tests and fixtures sit* rule 2), so the rest
+start no container and pay for no wipe (reliability rule 2).
 
 **The wipe asks the store which tables the schema holds**, never the metadata: a `MetaData` knows only
 the tables whose modules the session happened to import, so a test run that never imported one leaves
 its rows behind for the next test. The migration's own version table is spared, so the schema keeps
 the revision it was migrated to. Rows a revision seeds are wiped with the rest; a table whose rows the
 migrations own is spared by name beside the version table, or a test arranges the rows it needs. A
-history that creates tables in a further schema lists that schema beside `current_schema()`.
+history that creates tables in a further schema lists that schema beside `current_schema()`. It empties
+them in one statement, one round trip however many tables the schema holds, so asking first which hold
+rows would add a query and save nothing measurable (`test-principles` reliability rule 2).
 
 No placeholder `MYAPP_POSTGRES_` variables are set for collection: nothing in the service builds
 settings or an engine at import (`python-packaging` rule 8), so an unset variable fails only the code
@@ -200,8 +206,10 @@ pure-unit collection pays nothing for it.
   no longer production's, so `flat-test-persistence`'s constraint-name and conflict-path assertions stop
   meaning anything. Never for the data-access package's own suite.
 - **A non-relational store**, beside a relational one or alone, gets its own session-scoped container
-  and client, and isolates by a per-test namespace deleted at teardown — there is no transaction to roll
-  back.
+  and client. One with no schema isolates by a per-test namespace deleted at teardown — there is no
+  transaction to roll back. One whose tables are created once and emptied one round trip per table, as
+  some column stores are, is wiped after each test by asking in one query which tables hold rows and
+  emptying only those (`test-principles` reliability rule 2).
 - **Creating the schema from the metadata instead of replaying the migration history.** Faster, and it
   stops testing that the migrations produce the schema the code expects — which is the drift the history
   exists to prevent. Keep the history wherever the migrations are themselves an artifact the project
