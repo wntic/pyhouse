@@ -12,8 +12,9 @@ lets the chain exist at all is `hex-project-setup`.
 
 A change that touched both the `Table` and a revision runs `uv run alembic check` against a migrated
 database, since nothing else — lint, type-check or the suite — reports the two drifting apart. It
-compares only what autogenerate compares, so a check constraint's expression, a server default and a
-rename are compared against the revision by hand.
+compares only what autogenerate compares: not a check constraint's expression nor a partial index's
+predicate, which the code relies on, so a test at head compares those two against the `Table`s
+(`persistence` rule 20); a server default and a rename are compared against the revision by hand.
 
 The revision, in `migrations/versions/<revision>_create_foos.py`:
 
