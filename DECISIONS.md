@@ -2002,6 +2002,7 @@ in `flat-entrypoint`, `HTTP.md`, `flat-layered`, `flat-test-integration-setup`, 
 `plugin.json` description and `pyhouse-reviewer` pointer.
 
 ### D135 — The hex REST skills keep what most HTTP services share; a status is the boundary's; the auth probe assumes protection
+**The endpoint test's one test per advertised code reversed by D238.**
 Taken by the maintainer (backlog item 24, absorbing item 5) after a four-lens audit, a four-lens
 verification and a re-verification. Four contested calls, each decided by the maintainer:
 **`http_status` leaves the catalogue** — `exception-catalog` carries `code` and `context` and no
@@ -4715,3 +4716,36 @@ be what a repository asked for; about 85% of tests are of behaviour, so this rem
 specs built carry no such line. **Reverse by:** restoring `test-principles`, `hex-test-domain`,
 `flat-test-service-client`, `delivery-spec`, `delivery-implementer.md`, `.claude/rules/catalogue.md`,
 `skills/README.md` and `CONVENTIONS.md` from the parent of the commit that added this entry.
+
+### D238 — One behaviour is asserted once, at the cheapest layer that can see it
+Taken by the maintainer (2026-12-04), from backlog item 140. The pyramid said what each layer catches and
+nothing said that a behaviour caught below is not asserted again above, and the family skills asked for the
+repetition: `hex-test-restapi-endpoint` rule 1 wanted a test over HTTP for every code a route advertises,
+*Datastore contract* rule 4 a forced driver error "on each kind of call" and `flat-test-persistence` rule 7
+one "on each write and read the class has", both read by agents as on each method. In two projects 7 of 8
+sampled behaviours were asserted at two or three layers; one route had 135 HTTP tests; one project had about
+62, the other about 66, tests of a store failure's translation. `flat-test-entrypoint` rule 4 already forbade
+a wrapper test repeating the body's and was ignored. `test-principles` now states, beside the pyramid, that a
+behaviour is asserted at the cheapest layer that sees it and a layer above asserts only what it adds, and
+that a mapping several subjects pass through is proven once — the instance by layer of D237's "another test
+reds on it". *Datastore contract* rule 4 and `flat-test-persistence` rule 7 prove a shared translator once
+for a write and once for a read, the flat rule once for the store where several classes share it
+(`persistence` rule 5), the pinned constraint name and conflict path staying (rules 2 and 3); this reads
+D136's "each kind of call" as kinds, and keeps D134's obligation that every public method translates, which
+review checks. `hex-test-restapi-endpoint` rule 1 keeps one test per refusal the route makes itself, which no
+layer below sees — a bound its own signature declares, such as the page-size ceiling, or a body part it
+validates itself. Each status `hex-restapi-app`'s error handler maps is proven once for the app, in a file of
+its own, `api/test_error_handler.py`, through a route that produces it: no skill held a test of that handler,
+and `hex-test-app-invariants` rule 8 forbids the authenticated client a route may need. The template's `422`
+test moved there, the suite map in `hex-test-integration-setup` names the file, and `hex-test-restapi-auth`
+names the endpoint's own refusals. This reverses D135's one test per advertised code. The saving is in
+writing and reading: endpoint tests were 85 s of 1694 s of worker time.
+
+Decided against here: a committed snapshot of the published schema, which revisits `hex-test-app-invariants`
+rule 1 and is backlog 144. Against it: D134, D135 and D136 set the present rules after review; a method that
+skips the shared translator, or a route advertising a code it cannot produce, is caught by no test, only by
+review; and an ignored rule shows a rule alone may not be followed — only a run shows that, the maintainer's
+call. **It worked if** a suite built from the same spec is smaller and the defects planted in it are still
+caught. **Reverse by:** restoring `test-principles`, `hex-test-restapi-endpoint`, `hex-restapi-app`,
+`hex-test-integration-setup`, `hex-test-restapi-auth`, `flat-test-persistence`, item 140 of
+`.claude/backlog.md` and D135's first line from the parent of the commit that added this entry.

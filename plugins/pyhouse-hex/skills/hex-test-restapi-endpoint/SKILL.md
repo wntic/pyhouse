@@ -1,17 +1,18 @@
 ---
 name: hex-test-restapi-endpoint
-description: Use when testing one REST endpoint through the real ASGI app — one file per endpoint under `tests/integration/api/<resource>/`, asserting the success body and each advertised error code, with per-resource fixtures in a sibling `conftest.py`. Not properties discovered across all routes at once (`hex-test-app-invariants`), not the auth half — a token verifier's unit test, 401/403, role rejection, cross-tenant 404 (`hex-test-restapi-auth`) — and not the fixtures themselves (`hex-test-integration-setup`).
+description: Use when testing one REST endpoint through the real ASGI app — one file per endpoint under `tests/integration/api/<resource>/`, asserting the success body and the refusals the route makes itself, with per-resource fixtures in a sibling `conftest.py` — and the one file, `tests/integration/api/test_error_handler.py`, that proves each status the app's error handler maps, once for the app. Not properties discovered across all routes at once (`hex-test-app-invariants`), not the auth half — a token verifier's unit test, 401/403, role rejection, cross-tenant 404 (`hex-test-restapi-auth`) — and not the fixtures themselves (`hex-test-integration-setup`).
 ---
 
 # Hex Test — REST API Endpoint
 
 Consult `test-principles` for the testing constitution. Where this skill contradicts `test-principles`, the constitution wins.
 
-Produces one integration-test file per endpoint. Self-contained: every test in the file constructs its own state by calling factory fixtures or POSTing through the API; no cross-test state, no shared registries, no cross-file edits when a new endpoint is added.
+Produces one integration-test file per endpoint, and once per app the file that proves the error handler's mappings. Self-contained: every test in the file constructs its own state by calling factory fixtures or POSTing through the API; no cross-test state, no shared registries, no cross-file edits when a new endpoint is added, save `test_error_handler.py` where the endpoint is the first to produce a status the error handler maps.
 
 ## When to use vs. neighbours
 
 - A new or modified endpoint added by `hex-restapi-endpoint` → this skill.
+- The statuses the app's error handler maps, proven over HTTP once for the app → this skill, `api/test_error_handler.py`.
 - A new resource introduces several endpoints (create + list + get + update + delete) → invoke this skill once per endpoint file; sibling files share a per-resource `conftest.py`.
 - The `tests/integration/conftest.py` itself (rollback, container fixtures, `container`, `real_app`) → `hex-test-integration-setup` (one-shot).
 - The auth half — the `authenticated_client` factory and its signing-key fixtures, a route driven as an authenticated caller, a role rejection or a cross-tenant 404, the token verifier's own unit test → `hex-test-restapi-auth` (auth apps only; this skill is complete without it).
@@ -25,9 +26,11 @@ Produces one integration-test file per endpoint. Self-contained: every test in t
 ## Template(s) — pytest, httpx2 over an in-process ASGI transport, FastAPI
 
 ```
-tests/integration/api/<resource>/
-├── conftest.py                                  # per-resource fixtures (sibling-shared)
-└── test_<verb>_<noun>.py                        # one file per endpoint
+tests/integration/api/
+├── test_error_handler.py                        # the error handler's mappings, once for the app
+└── <resource>/
+    ├── conftest.py                              # per-resource fixtures (sibling-shared)
+    └── test_<verb>_<noun>.py                    # one file per endpoint
 ```
 
 **The templates below are the primary, auth-free form** — a public route, or any route in an app that
@@ -41,8 +44,6 @@ tenancy assertions that only exist when there is a caller to have a role.
 from fastapi import FastAPI
 from httpx2 import ASGITransport, AsyncClient
 
-from myapp.domain.exceptions import ValidationError
-
 
 async def test_create_foo_returns_the_created_foo(real_app: FastAPI) -> None:
     transport = ASGITransport(app=real_app)
@@ -51,6 +52,20 @@ async def test_create_foo_returns_the_created_foo(real_app: FastAPI) -> None:
 
     assert response.status_code == 201
     assert response.json()["name"] == "alpha"
+```
+
+The plain `AsyncClient` over `real_app` is the sanctioned client for a route with no auth dependency
+(`hex-test-restapi-auth` rule 4). A refusal the route makes itself (rule 1) is a further test of the
+same shape, asserted by `code` (rule 8). Where the route transfers a file, the test also asserts the
+media type and disposition the route sets, never a fixed download shape.
+
+### `api/test_error_handler.py` — the error handler's mappings
+
+```python
+from fastapi import FastAPI
+from httpx2 import ASGITransport, AsyncClient
+
+from myapp.domain.exceptions import ValidationError
 
 
 async def test_create_foo_empty_body_returns_422(real_app: FastAPI) -> None:
@@ -62,12 +77,9 @@ async def test_create_foo_empty_body_returns_422(real_app: FastAPI) -> None:
     assert response.json()["code"] == ValidationError.code
 ```
 
-The plain `AsyncClient` over `real_app` is the sanctioned client for a route with no auth dependency
-(`hex-test-restapi-auth` rule 4). Every error path for the same endpoint lives in this file too, each
-asserted by `code` (Rule 8) — here the `422` an empty create body produces. A `404` on an `{id}` route,
-and a `409` where the aggregate carries a uniqueness constraint, are further tests of the same shape.
-Where the route transfers a file, the test also asserts the media type and disposition the route sets,
-never a fixed download shape.
+The framework's rejection of malformed input, translated to the validation class, is shown. The
+not-found class's `404`, read by an id no row holds, is a test of the same shape in this file, and so
+is a conflict's `409` where the aggregate carries a uniqueness constraint (rule 1).
 
 ### Per-resource `conftest.py` — relational seed factory, SQLAlchemy
 
@@ -107,9 +119,9 @@ def make_foo(session_factory: async_sessionmaker[AsyncSession]) -> Callable[...,
 
 ## Rules
 
-1. **One file per endpoint, named for its operation** (`test_create_foo.py`) — the subject is one route, not the router module. It holds the happy path and one test for each error code the route advertises (`hex-restapi-endpoint`); in an auth app the `401` and `403` are `hex-test-restapi-auth`'s. No mega-files spanning a whole resource.
+1. **One file per endpoint, named for its operation** (`test_create_foo.py`) — the subject is one route, not the router module. It holds the happy path and one test per refusal the route itself makes, which no layer below it sees — a bound its own signature declares, such as the list route's page-size ceiling, and, in a route that takes a file, a body part it validates itself (`hex-restapi-endpoint` rule 21) — never one per input or domain rule behind a code, which the schema, domain and handler tests pin below it (`test-principles`, *The testing pyramid*). A status the app's error handler maps (`hex-restapi-app`) is the same mapping whichever route raised it, so it is proven once for the app, in `tests/integration/api/test_error_handler.py`: one test per mapping — malformed input to `422` with the validation class's code, the not-found class to `404`, a conflict to `409` where the aggregate carries a uniqueness constraint — each driven through a route that produces it. In an auth app the `401` and `403` are `hex-test-restapi-auth`'s. No mega-files spanning a whole resource.
 2. **Assert the success body by value** — the fields the request set and those the operation promises to derive or leave alone. A framework that enforces the declared response model on the way out already turns a drifted body into a `500`; validate the whole body only where a route bypasses that model (a raw response).
-3. **No cross-cutting registries but one.** Adding a new endpoint touches exactly one new test file. The one sanctioned table is the auth probe's public set: in an auth app, a route meant to be public is also named there (`hex-test-restapi-auth`). The discovered global checks — "every advertised error code carries the catalogue's shape", and in an auth app "every operation not declared public refuses an anonymous or untrusted caller" — are owned by `hex-test-app-invariants` and `hex-test-restapi-auth`, and derive their inputs from the app's published document and its resolved routes; there is no hand-maintained endpoint table to extend.
+3. **No cross-cutting registries but one.** Adding a new endpoint touches exactly one new test file, and `test_error_handler.py` only where the route is the first to produce a status the error handler maps (rule 1). The one sanctioned table is the auth probe's public set: in an auth app, a route meant to be public is also named there (`hex-test-restapi-auth`). The discovered global checks — "every advertised error code carries the catalogue's shape", and in an auth app "every operation not declared public refuses an anonymous or untrusted caller" — are owned by `hex-test-app-invariants` and `hex-test-restapi-auth`, and derive their inputs from the app's published document and its resolved routes; there is no hand-maintained endpoint table to extend.
 4. **Each test builds its own state** — `make_foo`, or a POST through the API; fixed natural keys and exact counts follow `test-principles`, *Assert strength*.
 5. **An order assertion is reliable only where the seeded rows differ in the sort key**: a store that stamps rows inside one transaction can give them all one instant (`test-principles`, reliability 4), so sort by a key the test sets, or assert the set of ids. A mutation whose response carries no state (a `204` delete) is followed by a read through the API that proves the effect — the row's `404`, and a second row still served.
 6. **The client is entered as a context manager, never assigned.** Bare-assigning it leaks the transport, and the leak surfaces as an unrelated test failing later in the session.
