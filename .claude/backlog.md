@@ -64,6 +64,34 @@ outside the repository, or pin no part of it in route tests and ship no breaking
 worked if** a request field made required in a service with outside consumers reds its gate, and no route
 test asserts a path, a field list or a count of the document.
 
+### 145. Research what "loop engineering" would add to delivery's loop
+**Proposed** (2026-12-05, research before any edit). "Loop engineering" is a recent name for designing the
+loop that runs an agent again and again toward a goal with little human involvement. As its sources
+describe it, such a loop is started on a schedule or an event, stops on a condition a machine checks, keeps
+its state between runs, has its result verified by something other than the agent that produced it, and
+caps its cost. Sources to start from, none yet read in full: IBM's overview
+(ibm.com/think/topics/loop-engineering), the paper "Loop Engineering: Building Blocks, Adoption, and
+Impact" (arXiv 2608.21884), and DeepLearning.AI's course on it. The term is young and its definitions
+differ between authors, so check each claim against the source before using it.
+
+`pyhouse-delivery` already runs a bounded loop. The implementer runs the gate itself, a reviewer that wrote
+none of the code reads the diff, and one round of fixes is rechecked once before the person decides. D192
+set that cap because a review loop without one does not converge. The maintainer has also run a session that
+wrote prompts and spawned agents to implement and test specs, and no artifact in the catalogue describes
+that session.
+
+The research: read the sources and record them in `.lab/external` with their README row, whatever the
+verdict. Compare each of the five properties with delivery and with that orchestrating session, and name a
+property only if delivery lacks it and a session on record shows what its absence cost.
+
+Against: D192 removed steps that served a longer loop. After reading the analysis of one project's week of
+transcripts, the maintainer judged that the bottleneck was questions to the person, not the loop. The term may be a buzzword for practice this catalogue
+already has.
+
+**Close unbuilt if** the reading names no property that delivery lacks and whose absence cost a recorded
+session something. **It worked if** a change it leads to shortens a session or catches a defect the
+current loop let through, counted by `/retro`.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
