@@ -65,28 +65,56 @@ worked if** a request field made required in a service with outside consumers re
 test asserts a path, a field list or a count of the document.
 
 ### 145. Research what "loop engineering" would add to delivery's loop
-**Proposed** (2026-12-05, research before any edit). "Loop engineering" is a recent name for designing the
-loop that runs an agent again and again toward a goal with little human involvement. As its sources
-describe it, such a loop is started on a schedule or an event, stops on a condition a machine checks, keeps
-its state between runs, has its result verified by something other than the agent that produced it, and
-caps its cost. Sources to start from, none yet read in full: IBM's overview
-(ibm.com/think/topics/loop-engineering), the paper "Loop Engineering: Building Blocks, Adoption, and
-Impact" (arXiv 2608.21884), and DeepLearning.AI's course on it. The term is young and its definitions
+**Proposed** (2026-12-05, research before any edit; the evidence of one run added the same day). "Loop
+engineering" is a recent name for designing the loop that runs an agent again and again toward a goal with
+little human involvement. As its sources describe it, such a loop is started on a schedule or an event, stops
+on a condition a machine checks, keeps its state between runs, has its result verified by something other
+than the agent that produced it, and caps its cost. Sources to start from, none yet read in full: IBM's
+overview (ibm.com/think/topics/loop-engineering), the paper "Loop Engineering: Building Blocks, Adoption,
+and Impact" (arXiv 2608.21884), and DeepLearning.AI's course on it. The term is young and its definitions
 differ between authors, so check each claim against the source before using it.
 
 `pyhouse-delivery` already runs a bounded loop. The implementer runs the gate itself, a reviewer that wrote
 none of the code reads the diff, and one round of fixes is rechecked once before the person decides. D192
-set that cap because a review loop without one does not converge. The maintainer has also run a session that
-wrote prompts and spawned agents to implement and test specs, and no artifact in the catalogue describes
-that session.
+set that cap because a review loop without one does not converge.
+
+One run on record built a loop around it. In one team's rewrite of a system of several repositories, an
+orchestrating session wrote no code. It worked a queue of 53 ready specs in three lanes, ran each through
+`/pyhouse-delivery:implement`, and kept its state in the queue file, a log and commits. It was given in
+advance a check of each spec's readiness and dependencies, the team's caps (three full gate runs a step, one
+review, one fix round, one recheck), a list of stops and a list of what it must never do. It landed the 53
+specs in 30.5 hours, with monitors on CI and scheduled jobs that reported progress. Against the five
+properties:
+- it was started by hand, once, not by a schedule or an event;
+- each spec stopped on the gate and one recheck, the whole run on an empty queue;
+- part of its rules lived only in its context, which grew to about 970 thousand tokens across two
+  compactions; following the mainline's CI was not a step of the queue, and a red pipeline went unnoticed
+  for about four hours;
+- the review caught 22 important findings and the recheck three incomplete fixes, but live checks were
+  turned off for speed and nothing ran the system end to end before the major release tag; the two
+  end-to-end runs that followed found 13 problems, 12 of them defects, and no gate or review had caught
+  any of them whole before its merge;
+- the person sent 71 messages in those 30.5 hours, and the loop ran alone only for one night of about eight
+  hours. The messages were status questions, permissions and access, knowledge only the person had, and
+  product answers. The lab's study of that week judged the first three removable by a file written before
+  the start.
+
+Most of what that run lacked is orchestration rather than delivery: a check of the whole system every few
+specs, consents and knowledge filed before the start, and a step that follows each push's pipeline to its
+end. The orchestration lives in the project's own repository, which the catalogue left outside itself on
+2026-11-16 until a condition in the lab's discussion of that date is met. D192 also dropped running several
+implementations at once, to return only if one at a time proves too slow, and this run's three lanes are
+evidence on that condition.
 
 The research: read the sources and record them in `.lab/external` with their README row, whatever the
-verdict. Compare each of the five properties with delivery and with that orchestrating session, and name a
-property only if delivery lacks it and a session on record shows what its absence cost.
+verdict. Compare each of the five properties with delivery and with that run, and say for each finding
+whether it belongs to delivery, to orchestration outside the catalogue, or to neither. Name a property for
+delivery only if delivery lacks it and a session on record shows what its absence cost. Say whether the run
+meets either condition above.
 
-Against: D192 removed steps that served a longer loop. After reading the analysis of one project's week of
-transcripts, the maintainer judged that the bottleneck was questions to the person, not the loop. The term may be a buzzword for practice this catalogue
-already has.
+Against: D192 removed steps that served a longer loop. After reading the study of that week, the maintainer
+judged that the bottleneck was questions to the person, not the loop. The run is one project's, with no
+control run. The term may be a buzzword for practice this catalogue already has.
 
 **Close unbuilt if** the reading names no property that delivery lacks and whose absence cost a recorded
 session something. **It worked if** a change it leads to shortens a session or catches a defect the
