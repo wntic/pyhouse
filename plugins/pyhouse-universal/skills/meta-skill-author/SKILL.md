@@ -16,7 +16,7 @@ This skill produces one new `SKILL.md`; editing other skills is an audit task.
 
 **Read the sibling `CONVENTIONS.md` in this skill's own directory before writing anything.** It carries
 the catalogue's shared placeholder vocabulary (`Foo`, `Bar`, `myapp`, `myschema` and the names derived
-from them), the banned vocabulary, the index of what each existing skill covers, the seven-plugin
+from them), the banned vocabulary, the index of what each existing skill covers, the eight-plugin
 packaging layout, the four skill shapes, and what is deliberately out of scope. Only this file is
 loaded automatically; the sibling is not, so open it rather than working from this summary of it.
 
@@ -83,8 +83,8 @@ instead.
   description is as long as its triggers and routing need, and no shorter cap applies.
 - **The listing has a total budget, a share of the context window** (1% by default,
   `skillListingBudgetFraction`), measured at 30,000 characters. Past it, the least-invoked skills'
-  descriptions are dropped and only their names kept. This catalogue's descriptions come to ~41,600
-  characters, ~780 a skill, more than the default holds, so some are listed by name alone; which skill
+  descriptions are dropped and only their names kept. This catalogue's descriptions come to ~46,700
+  characters, ~820 a skill, more than the default holds, so some are listed by name alone; which skill
   loads was measured not to change with the budget.
 - Truncation is from the end, so **the trigger leads**. A description that does not fit is rewritten as
   complete sentences to fit, never cut mid-sentence.
@@ -314,6 +314,7 @@ hex-test-<artifact>      hex-test-application-handler, ...
 flat-<artifact>          flat-entrypoint, flat-persistence, ...
 flat-test-<artifact>     flat-test-entrypoint, ...
 delivery-<artifact>      delivery-spec
+ops-<artifact>           ops-ci-pipeline, ops-deploy, ...
 ```
 
 `flat-layered` keeps its name — it is the style anchor, not an artifact skill.

@@ -11,7 +11,7 @@ says what is easy to break, and does not replace them.
 
 ## The invariants that are easy to break
 
-**Seven plugins, one-way dependency.** The prefix decides the plugin: unprefixed and `meta-*` →
+**Eight plugins, one-way dependency.** The prefix decides the plugin: unprefixed and `meta-*` →
 `pyhouse-universal`; `hex-*` → `pyhouse-hex`; `flat-*` → `pyhouse-flat`. Family plugins depend on
 `pyhouse-universal`, so a `hex-*`/`flat-*` skill may reference a universal skill freely. A universal
 skill may name a family skill only as an *example* and must still read correctly with that plugin
@@ -58,7 +58,20 @@ hook absent. It refuses by default; the plugin's `mode` option set to `log` only
 `tools/test_secret_files_hook.py` holds the cases it must allow and refuse — run it after any change to
 the hook.
 
-`pyhouse` sits above all six: it depends on each and nothing depends on it, so it may require any of
+`ops-*` → `pyhouse-ops`, which holds how a service is built, published, deployed and run — its pipeline,
+its deploy, its deployment package and what it owes its platform — in a repository of any language. Like
+`pyhouse-git` it depends on nothing and no skill plugin depends on it: an `ops-*` skill may name a
+Python or `git-*` skill only as an example, and must read correctly with it absent. The four rules it
+shares with a Python skill are stated in both, worded to agree: the image the tests passed is the one
+every environment receives (`ops-ci-pipeline` rule 4, `python-container-image` rule 7); a credential the
+build needs reaches it as a build secret, never a build argument (`ops-ci-pipeline` rule 8 and its
+template, `python-container-image` rule 5); an automatic revert is safe only where every schema change
+is one the previous release still runs against, expanded first and contracted a release later
+(`ops-deploy` rule 2, `persistence` rule 19); and configuration is checked by running it, a test of its
+text kept only where it compares two sources that must agree (`ops-ci-pipeline` rule 12,
+`test-principles` *What earns a test*). None is a duplicate to delete.
+
+`pyhouse` sits above all seven: it depends on each and nothing depends on it, so it may require any of
 them and none of them may name it. It holds **no skill and no rule** — only the dependency list that
 makes the whole catalogue one install, and `/pyhouse:setup`, which runs the other plugins' setup
 commands in order and does none of their work itself. A rule or a step written into it is a second copy

@@ -4823,3 +4823,76 @@ service adds a test per member. **Reverse by:** restoring `persistence`, `hex-pe
 `REVISION.md`, `hex-test-repository-contract`, `flat-persistence`'s `SETUP.md`, `flat-test-persistence` and
 item 143 of `.claude/backlog.md` from the parent of the
 commit that added this entry.
+
+### D242 — `pyhouse-ops`: the pipeline, the deploy, the deployment package and what a service owes its platform
+Taken by the maintainer (2026-12-06), from a study of one team's repositories kept in the lab: the history
+of about thirty repositories, read for how the team's devops engineer rewrote their pipelines and deploys and
+how the developers' agent-written pipelines looked before and after. The catalogue said nothing about
+either: `python-container-image` decides what is in an image, `/release` cuts the tag, and nothing said
+what the pipeline publishes, when, or how a release reaches an environment.
+
+The study found the practice mixed. The engineer's shared template, its scan gate, tag-only publishing,
+the manual deploy after the build and the immutable published chart were sound. But several of his
+rewrites replaced something the developers' agents had done better: a secret written atomically with each
+variable checked, the chart rendered against every environment's values and dry-run against the server,
+checks of the pipeline itself, the cluster's CA verified. And the agents had their own defects: five
+near-copies of a release mechanism that waited up to ninety minutes for a branch build, tests asserting the
+pipeline's text, images published for every branch, the shared build script overridden so that the
+scan it gained later never ran. So the skills take obligations from both sides, and each added rule names a
+defect seen in one of those histories rather than a run (the maintainer's choice; D232). The defects are
+recorded here and in the lab, never told as stories in the rules:
+
+- `ops-ci-pipeline`, from two releases spent to make a scan pass that a manual branch build would have
+  caught, tag pipelines that skipped the checks and enforced nothing, one version built twice for two
+  registries, a secret scan made `|| true` that also hid a crashed scanner and a committed private key,
+  guards like `[ -n "$A" ] && [ -n "$B" ]` that passed empty passwords, a check of the chart's settings
+  against the program's dropped in a rewrite and an outage that followed, template tags moved and cut on
+  unmerged branches, a consumer pinned behind with a local patch, a protected-tag check dropped in a
+  migration with nothing in its place, a deploy's runner pin lost in a rewrite, a schema-only change
+  that skipped lint behind a changed-files rule, a key's hash printed to a job log, a template declaring
+  settings nothing read, and a project that overrode the shared build script and so never ran the scan
+  the template added later.
+- `ops-deploy`, from a deploy job with no rule that ran production upgrades from any branch for a week, a
+  first store deploy fixed by twelve commits against production that a server dry run would have caught,
+  secrets deleted then created with values on the command line, `--insecure-skip-tls-verify` in every
+  deploy, a namespace created after the secret put into it, two releases deployed onto a chart that
+  refused a setting they required, a deploy with neither a wait nor a rollback, secret keys renamed on
+  one side only, and a cluster's specifics written into a chart's defaults.
+- `ops-deploy-package`, from a chart re-synced from an older copy that brought back an image-tag fallback
+  the lint fixture could not see, placeholder defaults for values the schema called required, version
+  checks only on merge requests while changes went straight to the mainline, two copies of each chart
+  edited in parallel, a dotted key and values a wrapped upstream chart ignored, rendered without a word,
+  and a hook container below the platform's pod-security level, fixed over three commits.
+- `ops-platform-contract`, from a store's system logs that grew faster than its data, five components'
+  metrics that nothing collected and a monitor whose selector matched nothing, a port opened to every
+  address, grants made by a platform job reaching into a store, backups with no restore tried and no
+  alert, and an alert at a severity that reached no one.
+
+The plugin depends on nothing and holds in a repository of any language, like `pyhouse-git`: the
+pipelines studied served a Python service and a TypeScript frontend alike, and nothing in the rules is
+Python's. `pyhouse` depends on it. The four rules it shares with Python skills — the tested image promoted,
+the build secret, the revert that needs expand and contract, and configuration checked by running it —
+are stated in both (`.claude/rules/catalogue.md`). Templates bind GitLab CI,
+buildah, syft and grype, Helm 4 and kubectl, the stack the study saw; others are bullets.
+
+Decided against: `python-ci-*` skills in `pyhouse-universal`, which a repository in another language
+could not install alone; writing the engineer's practice as the house style, which would carry his
+regressions with it; templates for a shared pipeline or for publishing a chart, which most repositories do
+not have and which would be the vendor's manual once the house pattern is stated; and rules with no defect
+seen behind them — a connection budget summed from client pools, a setting marked immutable after first
+install, chart probes and disruption budgets, and, cut by the review, one deploy at a time per
+environment, checksums on installers, published versions made immutable, all-or-nothing publishing of a
+set, data kept on uninstall, a schema identity apart from the data one, read-only identities for people,
+a pre-release that moves no "current" pointer, blocking only on actionable findings, removing scratch
+files and harmless template defaults — however sound. Where the template carries one of them cheaply,
+such as `resource_group`, it stays as binding with no rule behind it.
+
+Against it: every rule rests on one team's history, mostly a person's mistakes, and no agent has been run
+without them (D207 filter 5 is not met); the templates are untried in a generated repository; the GitLab
+binding carries choices — no merge-request pipelines, a manual deploy that leaves the tag pipeline
+blocked — that another team may make differently.
+**It worked if** a pipeline and a deploy an agent writes from a two-sentence prompt with the plugin
+installed publish only from a tag, validate before applying and write secrets atomically, and one written
+without it does not. **Reverse by:** deleting `plugins/pyhouse-ops/` and restoring the marketplace, the
+`pyhouse` manifest, both indexes, `meta-skill-author`, `.claude/rules/catalogue.md`, `CLAUDE.md`,
+`README.md`, `RELEASING.md` and `kickoff.md` from the parent of the commit that added this entry.

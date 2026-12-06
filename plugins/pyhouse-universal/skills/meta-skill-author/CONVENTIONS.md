@@ -5,7 +5,7 @@ Shared vocabulary, index and skill shapes for the catalogue. The authoritative f
 
 ## Index
 
-The 53 skills currently in the catalogue, grouped by family. Each entry is the skill's `name` plus one
+The 57 skills currently in the catalogue, grouped by family. Each entry is the skill's `name` plus one
 **disambiguating line** — the thing a reader scanning the list needs in order not to pick the skill
 next to it. It is written to agree with that skill's own `description` and body, not copied from
 either, so changing a skill's scope means changing its entry here and its row in `skills/README.md`
@@ -91,9 +91,16 @@ too. The counts in every heading are the number of directories on disk.
 - `delivery-spec` — The spec one change is implemented from, written before any code; contracts only what other code relies on, a fix in a shorter form, behaviour the tests are written from, its statements about today's system and any other it relies on checked before code, a feature's spec read by another before it is ready, what is asked of the person and what the author assumes, and its goal, scope and contracts frozen once the spec is ready, its status set to implemented by the change that implements it; why a design was chosen stays in the project's decision record.
 - `delivery-change-contract` — While a ready spec is implemented, the short list of what is frozen, everything else free, and every edit to what is frozen caught by a diff from a base commit rather than forbidden; the spec's own rules stay `delivery-spec`'s.
 
+### Ops (4)
+
+- `ops-ci-pipeline` — What the pipeline runs on each ref and lets out — only a protected release tag publishes, once every check on its commit has passed — and a shared template consumed at a fixed version through seams; the deploy job is `ops-deploy`, the image's contents the ecosystem's image skill.
+- `ops-deploy` — The job that installs one published release into one environment, validated against the target with that environment's real values before anything is applied, with its secrets written atomically; building the artifact is `ops-ci-pipeline`, writing the package `ops-deploy-package`.
+- `ops-deploy-package` — The package itself — its version apart from the application's, which it requires as an input, a version bump no path to the mainline skips, defaults that describe no environment and a schema that refuses unknown keys; where and how it is installed is `ops-deploy`.
+- `ops-platform-contract` — What the running service owes the platform and its stores — bounds, collected metrics, alerts, restored backups, identities, exposure; it writes no file of its own, and the package's containers are `ops-deploy-package`.
+
 ## Packaging — which plugin a skill ships in
 
-The catalogue is distributed on the Claude Code marketplace as seven plugins under the marketplace name
+The catalogue is distributed on the Claude Code marketplace as eight plugins under the marketplace name
 `pyhouse`. Three of them hold Python house style, and every new Python skill belongs to exactly one of
 those three. The fourth, `pyhouse-git`, ships beside them and holds the `git-*` skills — repository
 workflow rather than Python house style. It depends on nothing and no skill plugin depends on it, so a
@@ -103,7 +110,10 @@ specified and delivered rather than how its code is written, in a repository of 
 review a change goes through before it lands. It depends on nothing: a `delivery-*` skill may name a
 `git-*` or a Python skill only as an example, and must read correctly with it absent. The sixth,
 `pyhouse-secrets`, holds no skill: only the hook that keeps an agent from reading or destroying a file
-of secrets. Like `pyhouse-git` it depends on nothing, and no skill may require it.
+of secrets. Like `pyhouse-git` it depends on nothing, and no skill may require it. The seventh,
+`pyhouse-ops`, holds the `ops-*` skills — how a service is built, published, deployed and run rather
+than how its code is written, in a repository of any language. It depends on nothing: an `ops-*` skill
+may name a Python skill or a `git-*` skill only as an example, and must read correctly with it absent.
 
 | Plugin | Directory | Contains | Depends on |
 |---|---|---|---|
@@ -113,7 +123,8 @@ of secrets. Like `pyhouse-git` it depends on nothing, and no skill may require i
 | `pyhouse-git` | `plugins/pyhouse-git/` | every `git-*` skill (2), `/commit`, `/release`, `/release-notes`, `/pyhouse-git:adopt`, `/install-commit-hook`, the `commit-msg` hook | — |
 | `pyhouse-delivery` | `plugins/pyhouse-delivery/` | every `delivery-*` skill (2), `/pyhouse-delivery:spec` with the `spec-reviewer` subagent behind it, `/pyhouse-delivery:implement` with the `delivery-implementer` subagent behind it, `/pyhouse-delivery:change-review` with the `change-reviewer` subagent behind it | — |
 | `pyhouse-secrets` | `plugins/pyhouse-secrets/` | no skill; the PreToolUse hook that refuses reading or destroying a file of secrets | — |
-| `pyhouse` | `plugins/pyhouse/` | no skill; `/pyhouse:setup`, which runs the other plugins' setup commands in order | the other six |
+| `pyhouse-ops` | `plugins/pyhouse-ops/` | every `ops-*` skill (4) | — |
+| `pyhouse` | `plugins/pyhouse/` | no skill; `/pyhouse:setup`, which runs the other plugins' setup commands in order | the other seven |
 
 **`pyhouse` takes no skill.** It exists so one install brings the whole catalogue, and nothing depends
 on it, so no skill may name it. No prefix maps to it, and a skill is never added to it.
@@ -137,7 +148,7 @@ broken install waiting to happen; one that says "the hexagonal family applies th
 
 The prefix decides the plugin: unprefixed and `meta-*` → `pyhouse-universal`; `hex-*` (including
 `hex-restapi-*` and `hex-test-*`) → `pyhouse-hex`; `flat-*` (including `flat-test-*`) → `pyhouse-flat`;
-`git-*` → `pyhouse-git`; `delivery-*` → `pyhouse-delivery`.
+`git-*` → `pyhouse-git`; `delivery-*` → `pyhouse-delivery`; `ops-*` → `pyhouse-ops`.
 A skill that would need to sit in two plugins is two skills.
 
 **The two family plugins may route to each other, and that reference is expected to dangle.** The

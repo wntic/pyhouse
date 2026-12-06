@@ -1,0 +1,23 @@
+{
+  "name": "pyhouse-ops",
+  "displayName": "pyhouse — ops",
+  "version": "0.1.0",
+  "description": "How a service is built, published, deployed and run, rather than how its code is written, in a repository of any language. Ships four skills. ops-ci-pipeline — a release published only from a protected release tag, branches that check and publish nothing, a release built once and published only after every check on its own commit, a scan gate that tells a finding from a tool failure, and a shared pipeline template consumed at a fixed version through declared seams. ops-deploy — a deploy started deliberately once the release's artifact exists, validated against the target with the environment's real values before anything is applied, waited on and rolled back within the job's deadline, with secrets written atomically from one source. ops-deploy-package — a package version apart from the application's, which is a required input, a version bump no path to the mainline skips, defaults that describe no environment and a strict values schema. ops-platform-contract — bounded growth, metrics that are collected, alerts with a severity, restored backups, identities per service and nothing exposed without a consumer. Depends on nothing and is installed on its own.",
+  "author": {
+    "name": "Yegor Vorobyev"
+  },
+  "homepage": "https://github.com/wntic/pyhouse",
+  "repository": "https://github.com/wntic/pyhouse",
+  "license": "MIT",
+  "keywords": [
+    "ci",
+    "cd",
+    "deploy",
+    "devops",
+    "gitlab-ci",
+    "helm",
+    "kubernetes",
+    "pipeline"
+  ],
+  "skills": "./skills"
+}

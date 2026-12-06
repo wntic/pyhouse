@@ -1,6 +1,6 @@
 # Releasing
 
-The catalogue is subject to `python-versioning` like anything else it ships, and its eight version
+The catalogue is subject to `python-versioning` like anything else it ships, and its nine version
 fields — one per plugin, plus the marketplace — are what that skill calls **members versioning
 independently**: each plugin is installed on its own, so each manifest carries its own number, and
 they are not expected to match. Read the current numbers from the manifests themselves; this file
@@ -35,6 +35,6 @@ the commits since the last tag rather than argued about at release time. `/relea
 call. The type table and the scope vocabulary are in `.claude/commands/commit.md` step 4; they are
 not repeated here.
 
-**Tags are the repository's, not the plugin's.** One artifact ships all seven plugins together, so the
+**Tags are the repository's, not the plugin's.** One artifact ships all eight plugins together, so the
 tag names the marketplace version — `v0.4.0`, with the `v` on the tag and never in a manifest. A tag
 is immutable: a correction is the next number, never a moved tag.

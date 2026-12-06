@@ -1,9 +1,10 @@
 # House-style skills
 
-53 skills: 49 project-neutral Python skills in seven families — Universal (17), Meta (1), Hex core
+57 skills: 49 project-neutral Python skills in seven families — Universal (17), Meta (1), Hex core
 (11), Hex REST API (4), Hex tests (8), Flat core (4), Flat tests (4) — two language-independent
-Git skills, and two Delivery skills for the spec a change is implemented from and what its
-implementation may change.
+Git skills, two Delivery skills for the spec a change is implemented from and what its
+implementation may change, and four language-independent Ops skills for how a service is built,
+deployed and run.
 
 Worked examples use `myapp`, `myschema`, `myrepo`, `foos`/`bars`, and `Foo`/`Bar` (with `Baz` where an example needs a third aggregate, and `Qux` for an external system). The directory names
 in the flat-layered example are roles you rename, not vocabulary you copy — see
@@ -22,7 +23,8 @@ repository:
 | `pyhouse-git` | `plugins/pyhouse-git/` | the 2 `git-*`, the `/commit`, `/release`, `/release-notes`, `/pyhouse-git:adopt` and `/install-commit-hook` commands |
 | `pyhouse-delivery` | `plugins/pyhouse-delivery/` | the 2 `delivery-*`, the `/pyhouse-delivery:spec`, `/pyhouse-delivery:implement` and `/pyhouse-delivery:change-review` commands and the spec reviewer, implementer and change reviewer agents behind them |
 | `pyhouse-secrets` | `plugins/pyhouse-secrets/` | no skill; the hook that keeps an agent from reading or destroying a file of secrets |
-| `pyhouse` | `plugins/pyhouse/` | no skill; `/pyhouse:setup`, and the other six as its dependencies |
+| `pyhouse-ops` | `plugins/pyhouse-ops/` | the 4 `ops-*` |
+| `pyhouse` | `plugins/pyhouse/` | no skill; `/pyhouse:setup`, and the other seven as its dependencies |
 
 Installing `pyhouse-hex` or `pyhouse-flat` brings `pyhouse-universal` with it. To carry a family
 everywhere without the marketplace, copy that plugin's `skills/` **and** `pyhouse-universal/skills/`
@@ -41,14 +43,16 @@ service — and says when neither of them applies — a project too small to nee
 catalogue does not cover. It is itself universal, because it is what you consult before you know
 which family you are in, and the `/choose-architecture` command walks it one question at a time.
 
-**The catalogue ships as seven plugins** on the Claude Code marketplace: `pyhouse-universal` (the
+**The catalogue ships as eight plugins** on the Claude Code marketplace: `pyhouse-universal` (the
 unprefixed skills, `meta-skill-author`, the chooser), `pyhouse-hex` and `pyhouse-flat` for Python house
 style, and `pyhouse-git`, which ships beside them for repository workflow rather than Python house
 style; it depends on nothing, no skill plugin depends on it, and it holds in a repository of any
 language. `pyhouse-delivery` holds how one change is delivered rather than how its code is written — its
 spec, its implementation and its review — in a repository of any language, and depends on nothing.
 `pyhouse-secrets` holds no skill: a hook that keeps an agent from reading or destroying a file of
-secrets, depending on nothing. The seventh, `pyhouse`, holds no skill: it depends on the other six, so
+secrets, depending on nothing. `pyhouse-ops` holds how a service is built, published, deployed and run,
+in a repository of any language, and depends on nothing. The eighth, `pyhouse`, holds no skill: it
+depends on the other seven, so
 one install brings the whole catalogue, and ships `/pyhouse:setup`, which runs their setup commands in
 order. Both family plugins depend on `pyhouse-universal`, which Claude Code enables transitively, so
 installing one family always brings the universal skills with it. `pyhouse-universal` is installable
@@ -202,6 +206,17 @@ In `pyhouse-delivery`, which depends on nothing.
 |---|---|
 | `delivery-spec` | The spec one change is implemented from — its sections and which exist only where the project has them, the short form of a fix, contracts limited to what other code depends on, the sign that one spec is several, behaviour stated as the list the tests are written from, a person's step as the command they run, its statements about today's system and any other it relies on checked before code, a feature's spec read by another before it is ready, what is asked of the person and what the author assumes, and its goal, scope and contracts frozen once the spec is ready, its status set to implemented by the change that implements it |
 | `delivery-change-contract` | What implementing a ready spec may not change without the person — the short frozen list, everything else free, the base commits the change is measured from, and every edit to what is frozen caught by a diff from them rather than forbidden; whether a test edit weakened it is the review's to say |
+
+## Ops (4)
+
+In `pyhouse-ops`, which depends on nothing and holds in a repository of any language.
+
+| Skill | Owns |
+|---|---|
+| `ops-ci-pipeline` | What a pipeline runs and lets out — a release published only from a protected release tag, branches that check and publish nothing, a release built once and published only after every check on its own commit, a gate that tells a finding from a tool failure, no failure hidden, pinned tools, credentials off command lines, history scanned for secrets, checks ported when a pipeline is rewritten, and a shared template consumed at a fixed version through declared seams |
+| `ops-deploy` | The job that installs a release — started deliberately once its artifact exists, rendered with the environment's real values and validated against the target before anything is applied, waited on and reverted within a deadline shorter than the job's, nothing created silently, the target verified, secrets written atomically from one source, exact versions of everything installed, and nothing made by hand |
+| `ops-deploy-package` | The package a service is deployed from — its own version while the deployed software's is a required input, a bump no path to the mainline can skip, one source, defaults that describe no environment, a strict values schema, every process held to one security level and placement, and secrets by name |
+| `ops-platform-contract` | What a running service owes its platform — a bound on every writer that grows, metrics collected rather than only exposed, alerts with a severity and a place, backups counted only once restored, an identity per service, and nothing exposed without a named consumer |
 
 ## Conventions across both sets
 

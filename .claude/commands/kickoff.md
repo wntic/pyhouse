@@ -38,7 +38,9 @@ code, the gate, one review, one round of fixes — whose every edit to what is f
 diff. The review ships there too, for a change with or without a spec; the
 plugin holds in a repository of any language and depends on nothing (D226). `pyhouse-secrets` holds no
 skill: its hook keeps an agent from reading or destroying a file of secrets, in a repository of any
-language, while it may still name, check, load and copy one (D208). One more plugin, `pyhouse`, holds no
+language, while it may still name, check, load and copy one (D208). `pyhouse-ops` holds how a service is
+built, published, deployed and run — its pipeline, its deploy, its deployment package and what it owes
+its platform — in a repository of any language, and depends on nothing (D242). One more plugin, `pyhouse`, holds no
 skill: it installs the others and sets a repository up for them with `/pyhouse:setup`, so adopting the
 catalogue is one install and one command; the command's one step of its own raises the skill-listing
 budget the whole catalogue overruns.

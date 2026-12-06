@@ -4,7 +4,7 @@
     "name": "Yegor Vorobyev"
   },
   "metadata": {
-    "description": "Python house-style skills for writing services: one universal core plus two mutually exclusive architecture families, a language-independent git workflow plugin beside them, a plugin for how one change is specified, implemented and reviewed, a guard that keeps an agent out of files of secrets, and one plugin that installs all six and sets a repository up for them.",
+    "description": "Python house-style skills for writing services: one universal core plus two mutually exclusive architecture families, a language-independent git workflow plugin beside them, a plugin for how one change is specified, implemented and reviewed, a guard that keeps an agent out of files of secrets, a language-independent plugin for how a service is built, deployed and run, and one plugin that installs all seven and sets a repository up for them.",
     "version": "0.47.0"
   },
   "plugins": [
@@ -35,6 +35,10 @@
     {
       "name": "pyhouse-secrets",
       "source": "./plugins/pyhouse-secrets"
+    },
+    {
+      "name": "pyhouse-ops",
+      "source": "./plugins/pyhouse-ops"
     }
   ]
 }

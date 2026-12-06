@@ -30,7 +30,7 @@ claude plugin marketplace add wntic/pyhouse
 claude plugin install pyhouse@pyhouse
 ```
 
-`pyhouse` holds no skills of its own. It depends on the other six plugins, so Claude Code installs
+`pyhouse` holds no skills of its own. It depends on the other seven plugins, so Claude Code installs
 all of them with it, and it ships `/pyhouse:setup`, which sets a repository up for them in one run.
 
 Each plugin installs and works on its own, but the catalogue is written as one piece and the plugins
@@ -44,6 +44,7 @@ flowchart LR
     pyhouse --> git["pyhouse-git"]
     pyhouse --> delivery["pyhouse-delivery"]
     pyhouse --> secrets["pyhouse-secrets"]
+    pyhouse --> ops["pyhouse-ops"]
     hex --> universal
     flat --> universal
     universal <-.-> git
@@ -67,6 +68,8 @@ commands yourself.
   in any language: it depends on nothing.
 - **`pyhouse-secrets` alone.** The guard on files of secrets, for a repository in any language: it
   depends on nothing.
+- **`pyhouse-ops` alone.** CI pipelines, deploys, deployment packages and what a service owes its
+  platform, for a repository in any language: it depends on nothing.
 
 | Plugin | Skills | What it covers |
 |---|---|---|
@@ -76,6 +79,7 @@ commands yourself.
 | `pyhouse-git` | 2 | `git-commit-message`, the Conventional Commits convention an agent follows whenever it writes a commit message. `git-branching`, how a change reaches the mainline: one merge method per repository, short-lived branches, history cleaned before it lands and never rewritten after. A language-independent `/commit`: stages the named files and reviews the staged diff, then writes a Conventional Commits message whose type carries the release the change earns. `/pyhouse-git:adopt` records in the repository's agent instructions how its changes branch, land and are committed, and turns off the agent's own authorship line. `/install-commit-hook` adds a `commit-msg` hook that refuses a malformed message at commit time. `/release` proposes the next version from the commit types since the last tag, per plugin or package, and cuts it only on an explicit yes. `/release-notes` then drafts the release note for the people using the project — what changed for them, what a break asks of them — from the changes themselves rather than the commit subjects. Depends on nothing; install it on its own. |
 | `pyhouse-delivery` | 2 | How one change is delivered rather than how its code is written. `delivery-spec`, the spec a change is implemented from: short enough to review in one sitting, contracts limited to what other code depends on, and the behaviour its tests are written from; what it says about today's system is checked before any code exists, and its goal, scope and contracts are frozen once it is ready. `/pyhouse-delivery:spec` writes it with you, checks those statements and has a feature's spec read by an agent that did not write it before marking it ready. `delivery-change-contract`, what implementing it may not change without you — a short frozen list, every edit to it caught by a diff rather than forbidden. `/pyhouse-delivery:implement` implements a ready spec through one implementer agent that writes the tests from the spec before the code, then the code, and checks its own work by the gate and, where the change shows only in a running process, a live check; then come the change review and one round of fixes, and you get the merge commit's body, with the spec marked implemented on the branch. `/pyhouse-delivery:change-review` reviews any change, with or without a spec, for what it breaks before it lands. Holds in a repository of any language; depends on nothing. |
 | `pyhouse-secrets` | 0 | A guard that keeps an agent from reading a file of secrets — `.env`, `.env.*`, `*.env`, `.envrc`, never a template such as `.env.example` — or destroying one. Its hook reads what a command does to the file rather than whether it names it: a mention, an existence check, a check that prints no value, appending, editing in place, loading into a process and a copy to a new path git ignores are allowed; reading the content, removing it, writing over it, and a `git clean` or worktree removal that would take it are refused. It runs while the plugin is enabled, with no setup step. It refuses by default; set its `mode` option to `log` in `/plugin` to have it only record what it would refuse, in `decisions.jsonl` in the plugin's data directory. Needs `python3`; depends on nothing. |
+| `pyhouse-ops` | 4 | How a service is built, published, deployed and run rather than how its code is written. `ops-ci-pipeline`, what a pipeline runs and lets out: only a protected release tag publishes, branches check and publish nothing, a release is built once and published only after every check on its own commit, a scan gate tells a finding from a tool failure, and a shared template is consumed at a fixed version through declared seams. `ops-deploy`, the job that installs a release: started deliberately once the artifact exists, validated against the target with the environment's real values before anything is applied, waited on and rolled back within the job's deadline, its secrets written atomically from one source. `ops-deploy-package`, the chart or package itself: its own version, the application's version as a required input, a version bump no path to the mainline skips, defaults that describe no environment, a schema that refuses unknown keys. `ops-platform-contract`, what a running service owes its platform: bounded growth, metrics that are collected, alerts with a severity, backups counted only once restored, identities per service, nothing exposed without a consumer. Holds in a repository of any language; depends on nothing. |
 | `pyhouse-flat` | 8 | Package-by-technical-role for workers, pipelines and ETL: the package layout and its import contract, the one-time project setup, one package per store owning a service's data access, trigger choice from loop to durable execution, four test families. |
 
 ## Setting up a repository

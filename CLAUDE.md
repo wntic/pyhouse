@@ -5,13 +5,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repository is
 
 `pyhouse` is a **Claude Code plugin marketplace**, not a Python project. It has no build system and no
-runtime dependencies — only Markdown skills, seven plugin manifests, two hook scripts (`pyhouse-git`'s
+runtime dependencies — only Markdown skills, eight plugin manifests, two hook scripts (`pyhouse-git`'s
 `commit-msg` and `pyhouse-secrets`' guard, which has the repository's one test file), and three
 maintainer scripts — one checks templates' imports, one measures which skills an agent loads, one counts
 how the catalogue was used.
-The "code" is 53 `SKILL.md` files — 49 that tell an agent
-how to write Python services, two that tell it how to commit and branch, and two that tell it how to write the spec a
-change is implemented from and what implementing it may change. The Python in them is template content, not executed as part of
+The "code" is 57 `SKILL.md` files — 49 that tell an agent
+how to write Python services, two that tell it how to commit and branch, two that tell it how to write the spec a
+change is implemented from and what implementing it may change, and four that tell it how a service is built,
+deployed and run. The Python in them is template content, not executed as part of
 anything here.
 
 Most of the contracts here can only be checked by reading, and they are broken silently. One cannot:
@@ -55,7 +56,7 @@ scenario or, in a spec, on two statements that disagree. A project's own checks,
 
 ```bash
 claude plugin marketplace add wntic/pyhouse        # or `add .` to test this checkout locally
-claude plugin install pyhouse@pyhouse              # all six, or one: pyhouse-hex, pyhouse-flat, …
+claude plugin install pyhouse@pyhouse              # all seven, or one: pyhouse-hex, pyhouse-flat, …
 ```
 
 `/commit` (in `.claude/commands/`) is the repository's own commit flow, and its subject is **this
@@ -143,7 +144,7 @@ Recorded once here, as `git-branching` rule 2 asks of any repository.
 ## Layout
 
 ```
-.claude-plugin/marketplace.json          lists the seven plugins
+.claude-plugin/marketplace.json          lists the eight plugins
 DECISIONS.md                             why things are the way they are, and how to reverse each
 RELEASING.md                             what moves each plugin's version and what a tag names
 CHANGELOG.md                             what each release changed for the plugins' users, drafted by
@@ -166,7 +167,7 @@ tools/usage_stats.py                     counts a period's sessions from the tra
 .claude/commands/                        /kickoff, /commit, /review-skills and /retro, this
                                          repository's own
 .claude/backlog.md                       catalogue edits agreed or proposed, not yet made
-plugins/pyhouse/                         no skills: depends on the other six and ships /pyhouse:setup,
+plugins/pyhouse/                         no skills: depends on the other seven and ships /pyhouse:setup,
                                          which runs their setup commands in order
 plugins/pyhouse-universal/               18 skills (17 universal + meta-skill-author),
                                          /choose-architecture, /pyhouse-universal:adopt
@@ -180,6 +181,8 @@ plugins/pyhouse-delivery/                2 delivery-* skills, /pyhouse-delivery:
                                          /change-review and agents/change-reviewer — no dependency
 plugins/pyhouse-secrets/                 no skills: the PreToolUse hook that keeps an agent from
                                          reading or destroying a file of secrets — no dependency
+plugins/pyhouse-ops/                     4 ops-* skills: the CI pipeline, the deploy, the
+                                         deployment package, the platform contract — no dependency
 ```
 
 Each plugin's manifest is the single file `plugins/<plugin>/.claude-plugin/plugin.json`; `skills/` and
