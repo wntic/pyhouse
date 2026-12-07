@@ -637,6 +637,7 @@ gets deleted rather than fixed.
 Verified against 27 cases before shipping, accept and reject, including the 72/73-character boundary.
 
 ### D66 — Installing shared is recommended, with the catch stated rather than buried
+**That every contributor runs the command by hand, and that the command only asks for it in a setup script, superseded by D243.**
 `.githooks/` plus `core.hooksPath` puts the hook under review and gives everyone the same one, which
 is why it is the recommendation. But `core.hooksPath` is per-clone configuration: every contributor
 runs one command, or the hook protects nobody. The command says that out loud and asks to be added to
@@ -4823,3 +4824,30 @@ service adds a test per member. **Reverse by:** restoring `persistence`, `hex-pe
 `REVISION.md`, `hex-test-repository-contract`, `flat-persistence`'s `SETUP.md`, `flat-test-persistence` and
 item 143 of `.claude/backlog.md` from the parent of the
 commit that added this entry.
+
+### D243 — A shared hook is enabled in every clone by a session hook and a README line
+Taken by the maintainer (2026-12-07). D66 had `/install-commit-hook` say that `core.hooksPath` is per-clone
+and ask that the command go into the repository's setup script. A repository set up by `/pyhouse:setup` is
+often new and has none yet, so the line went nowhere and a colleague's clone committed unchecked; nothing
+reminded whoever wrote a task runner later. Installed shared, the command now writes, in its step 3, a
+`SessionStart` hook into the project's `.claude/settings.json` that sets `core.hooksPath` in the clone a
+session opens, only where nothing has set it and the clone holds no hooks of its own, and otherwise prints
+why it did not, and puts the one-line command where a contributor reads how to start,
+in `README.md` or `CONTRIBUTING.md`, and in a setup target where one exists. A hook already installed no
+longer ends the run, so running it again in a repository set up before this adds what is missing, and
+`/pyhouse-git:adopt` offers it there too. A hook manager keeps its own install command, and no session hook
+is written.
+
+Evidence: of four repositories of one team with the tracked hook, three enable it from a Makefile target
+someone added by hand, and in the fourth nothing enables it in a second clone (2026-12-07). The maintainer
+raised it: at setup a repository may have no Makefile.
+
+Decided against: a CI job checking every commit message of a request, which alone covers a clone that
+never enabled the hook and a commit made with `--no-verify`. The maintainer judged it not needed.
+
+Against it: a contributor who commits before opening a Claude Code session in the clone, or works without
+it, still depends on reading the README; the session hook runs a command in every session of the project,
+which a person trusts the project's settings to do.
+**It worked if** a second clone of a repository set up after this refuses a malformed message without its
+owner having run anything. **Reverse by:** restoring `/pyhouse-git:install-commit-hook`,
+`/pyhouse-git:adopt`, `/pyhouse:setup` and `README.md` from the parent of the commit that added this entry.
