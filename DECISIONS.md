@@ -4851,3 +4851,42 @@ which a person trusts the project's settings to do.
 **It worked if** a second clone of a repository set up after this refuses a malformed message without its
 owner having run anything. **Reverse by:** restoring `/pyhouse-git:install-commit-hook`,
 `/pyhouse-git:adopt`, `/pyhouse:setup` and `README.md` from the parent of the commit that added this entry.
+
+### D244 — A question only someone else can answer gets no place of its own in the spec: backlog 134 closed unbuilt
+Taken by the maintainer (2026-12-08). Item 134 proposed that `delivery-spec` rule 14 word a question only a third
+party can answer so the person can send it as it stands, and mark the statements resting on it as awaiting that
+answer. It was to close unbuilt if the next specs that met such a question had it sent, and what was taken
+meanwhile traced, without the rule.
+
+They did. About thirty specs were written in one team's repositories between 2026-12-01 and 2026-12-06: ten in
+one session on this machine for one feature across seven repositories, the rest by another member, seen here as
+files only. Two questions for the team's devops engineer came up, both while that feature was deployed: whether
+file uploads had a limit, and whether a model's context size had been raised. The agent wrote them into its
+deploy notes, the person asked, and the answers came back the same day. In the other member's specs, each piece
+of work that waits on devops — a grant on a view, a theme installed — is written as a step for devops, with what
+the service does until it is taken, such as answering 503. That is what the rule asked for, written without it.
+
+One assumption about another system went unasked, and the rule would not have reached it. A spec of that
+feature had a release take all eight of a client's proxy settings from CI variables; the CI masks a variable
+only from eight characters, a port is five, so the ports could not go there. It was found while deploying and
+cost a patch release that moved them into the chart's values. No one had seen it as a question, so there was
+nothing to word or mark. It is a claim about another system that `delivery-spec` already has checked before any
+code is written; one case is no evidence that the check needs changing.
+
+**Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a spec is
+implemented on a statement that waited on someone else's answer, and nothing in it said so.
+
+### D245 — Nothing asks that a breaking change to a published contract fail a check: backlog 144 closed unbuilt
+Taken by the maintainer (2026-12-08). Item 144 proposed that, where a service's published document has consumers
+outside its repository, a breaking change to it fail the gate. Its evidence was one team's two services, with no
+breaking change that shipped unnoticed, and D232 asks of a rule a change adds a defect seen or a run of an agent
+without it.
+
+None was seen in the four days since, and no new service was built from the skills. Both services keep a
+committed snapshot of the published document, compared by equality. A breaking-looking change came and went
+within one release: a field of a response was first committed as a string and made an object before the tag. The
+one change the snapshot did catch was nobody's break: a library upgrade stopped publishing a pattern on a decimal
+field, the snapshot went red, and it was regenerated, which is the cost the item named.
+
+**Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a breaking change
+to a published document reaches a consumer outside the repository and no check of the service went red on it.
