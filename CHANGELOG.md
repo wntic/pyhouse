@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.48.0 — 2026-12-07
+
+Plugin versions in this release: `pyhouse-git` 0.14.0 (from 0.13.0) and `pyhouse` 0.5.0 (from 0.4.0);
+`pyhouse-universal` 0.32.0, `pyhouse-hex` 0.18.0, `pyhouse-flat` 0.15.0, `pyhouse-delivery` 0.13.0 and
+`pyhouse-secrets` 0.2.0 are unchanged.
+
+### Changed
+
+- **A shared commit-msg hook is now enabled in your colleagues' clones too, not only in yours**
+  (`/pyhouse-git:install-commit-hook shared`, and so `/pyhouse:setup`). `core.hooksPath` is set per
+  clone, and the command used to only ask you to add it to a setup script, which a new repository
+  usually does not have yet. It now also writes two things to commit with the hook:
+  - a `SessionStart` hook in `.claude/settings.json`, which sets `core.hooksPath` in every clone where
+    a Claude Code session opens. It does this only where nothing has set the path yet and the clone
+    has no hooks of its own. Otherwise it changes nothing and prints one line saying why the hook does
+    not run in that clone, so the session can tell the person;
+  - the one-line `git config` command where a contributor reads how to start, in `README.md` or
+    `CONTRIBUTING.md`. It also goes into a setup target, if the repository already has one.
+
+  If a hook manager such as pre-commit or husky runs the hook, no session hook is written, and the line
+  names the manager's own install command. To undo it, delete the hook file, the `SessionStart` entry
+  and the line.
+- **Running the command again in a repository that already has the hook no longer stops at once.** It
+  enables the hook in your clone if it is not enabled, and adds whatever of the above is missing.
+  `/pyhouse-git:adopt` now offers it in that case too. To upgrade a repository set up before this
+  release, run `/pyhouse-git:install-commit-hook shared` there once and commit what it writes.
+
 ## 0.47.0 — 2026-12-04
 
 Plugin versions in this release: `pyhouse-universal` 0.32.0 (from 0.31.0), `pyhouse-hex` 0.18.0 (from
