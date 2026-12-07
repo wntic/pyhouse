@@ -54,7 +54,8 @@ Its last step offers the hook; that is step 5, so do not ask twice.
 ## 5. Install the commit-msg hook
 
 Run `/pyhouse-git:install-commit-hook`, passing `shared` unless the person asked for `local`. It
-checks for hooks and a `core.hooksPath` already in place and asks before touching either.
+checks for hooks and a `core.hooksPath` already in place and asks before touching either, and, shared,
+enables the hook in every other clone.
 
 ## 6. Raise the skill-listing budget
 
@@ -68,8 +69,8 @@ so set the share in the project's `.claude/settings.json`:
 }
 ```
 
-Merge it into the file step 4 wrote, or create the file where step 4 was skipped, keeping every other
-key. A value already there of 0.03 or more stays as it is. A `.claude/settings.local.json` that sets a
+Merge it into the file steps 4 and 5 wrote, or create the file where neither wrote it, keeping every
+other key. A value already there of 0.03 or more stays as it is. A `.claude/settings.local.json` that sets a
 lower value overrides this file — name it, without editing it.
 
 ## 7. Report

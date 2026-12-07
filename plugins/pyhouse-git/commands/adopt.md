@@ -89,8 +89,9 @@ disclosure (step 3).
 
 ## 5. Offer the hook, then report
 
-Where no `commit-msg` hook checks messages yet, offer `/pyhouse-git:install-commit-hook`: the section
-asks an agent, the hook refuses a malformed message whoever writes it. Then say which files were
+Where no `commit-msg` hook checks messages yet, or this plugin's hook is tracked and nothing enables it
+in other clones (`/pyhouse-git:install-commit-hook` step 3 says what does), offer
+`/pyhouse-git:install-commit-hook`: the section asks an agent, the hook refuses a malformed message whoever writes it. Then say which files were
 written, each value recorded and where it came from, and whether the setting changed. Leave them
 uncommitted. Where the person asks for the commit, it is one change of its own, on a branch named by the
 recorded pattern — or the first commit, in a repository that has none.

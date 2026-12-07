@@ -106,15 +106,19 @@ copy; the last step is its own:
    its own authorship line.
 5. **`/pyhouse-git:install-commit-hook shared`** puts a `commit-msg` hook in `.githooks/` and points
    `core.hooksPath` at it, so a malformed message is refused whoever writes it. `core.hooksPath` is
-   per-clone: every contributor runs `git config core.hooksPath .githooks` once, so put it in the
-   repository's setup script if it has one. Pass `local` instead to try the hook in your clone only.
+   per-clone, so it also writes a `SessionStart` hook into `.claude/settings.json` that sets it, where
+   nothing else has and no hook of the clone would be silenced, in each clone a Claude Code session
+   opens, and the one-line command where a contributor reads how to start (`README.md` or
+   `CONTRIBUTING.md`) — and into the setup script or task-runner target, if the repository has one.
+   Pass `local` instead to try the hook in your clone only.
 6. **The skill-listing budget.** The catalogue overruns Claude Code's default skill-listing budget, past
    which some skills are listed by name alone, without their description. The command sets
    `"skillListingBudgetFraction": 0.03` in `.claude/settings.json`, which lists every description with
    room for other plugins' skills. Which skill an agent loads was measured not to change with it — the
    names carry the routing — but on a 1M-token window the whole listing costs 3%.
 
-Then **commit the result** — `CLAUDE.md`, `.claude/settings.json` and `.githooks/` — as one change of
+Then **commit the result** — `CLAUDE.md`, `.claude/settings.json`, `.githooks/` and the line the hook
+step added to the README, `CONTRIBUTING.md` or the setup target — as one change of
 its own, by the branching you just recorded. Check that `.claude/` is not ignored by git: otherwise the
 settings reach no one else.
 
