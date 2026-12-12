@@ -4890,3 +4890,28 @@ field, the snapshot went red, and it was regenerated, which is the cost the item
 
 **Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a breaking change
 to a published document reaches a consumer outside the repository and no check of the service went red on it.
+
+### D246 — No `pyhouse-ops` for now: a team's CI and deploy rules live in its own repository
+Taken by the maintainer (2026-12-12). The plugin D242 describes, on the unmerged branch `feat/ops-plugin`, was held
+until the team whose history it was written from had answered its devops engineer's open questions. He has, and his
+own CI and deploy skill, refined, now goes into that team's meta-repository as project skills: which template it
+includes, where its charts live, which decisions the team took.
+
+Installed beside it, the plugin would contradict the team in four places. `ops-deploy` asks that the deploy verify
+the cluster's certificate, where the team skips it for a self-signed one; that every secret's value be checked
+before it is written, where the team refused such checks as load on a shared runner; and that the package be
+validated against the server before it is applied, where the team adds no step to the deploy. `ops-ci-pipeline`
+asks that a release tag's pipeline enforce the checks itself, where the team runs none on a tag and keeps the rule
+for people instead. An agent would then hold two instructions that disagree, and a review citing the plugin would
+report the team's decisions as defects. A project skill could exempt itself only by naming the plugin's rule
+numbers, which tie it to text it does not own. And D242's own case against it stands: no agent has been run without
+its rules, and the one team it serves is covered by its own skills.
+
+The branch is kept, not deleted. Its entry is numbered D242, a number `main` skipped; it keeps that number if it
+lands.
+
+**Reverse by:** merging `feat/ops-plugin` once an agent with no team skill of this kind writes a pipeline or a deploy
+that repeats a defect D242 lists, or a second team asks for one. Take then only the obligations no such team
+decision contradicts — publishing only from a tag, one build for every registry, a secret written in one operation,
+exact versions, a required image tag, defaults that describe no environment, one source per chart — and leave the
+rest out.
