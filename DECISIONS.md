@@ -5017,3 +5017,22 @@ the entity it mirrors, as `hex-restapi-schema` writes it, stays one.
 
 **Reverse by:** restoring `coupling` and the one line of `architecture-choice` from the parent of the commit that
 added this entry.
+
+### D253 — Nothing that designs loads `coupling`; it waits on the design approach: backlog 161 closed
+Taken by the maintainer (2026-12-13). Item 161 asked whether `coupling` is loaded and whether it changes a decision.
+This machine's transcripts from 2026-10-12 to 2026-12-12, counted without a model, hold 198 sessions in projects.
+`coupling` was loaded seven times, each by an implementer in one repository, inside a batch of ten to fifteen
+skills its instructions load before any code ("every skill whose description matches"); none of the seven
+agents used its terms afterwards in what it wrote or edited. No person's session loaded it. Thirteen sessions
+asked about a boundary, almost all in a meta-repository that loads no Python skill; three decided one, and none
+loaded it. One of them is the skill's own question: a proxy gateway proposed as a separate service, with no
+skill loaded, and withdrawn the next day for settings in each service and a table in the host. Whether
+`coupling` would have changed it is not known without a run. The loading measurement's prompts ask no boundary
+question, so it could not have shown this either.
+
+The skill is not the defect: what decides boundaries never reaches it, because nothing in the catalogue
+designs. It stays as it is, and item 154, an approach to designing a system, takes it in: a skill or an agent
+that designs loads `coupling`, and the proxy gateway is the first session it replays.
+
+**Reverse by:** taking item 161 from its text as of the parent of this entry's commit, and removing the
+paragraph on `coupling` from item 154.
