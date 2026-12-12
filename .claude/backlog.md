@@ -145,6 +145,14 @@ sits relative to `/pyhouse-delivery:spec` and `architecture-choice`. How would a
 machine reach the wiki, given that `qmd` runs on this one? And which design sessions on record would it have
 changed?
 
+`coupling` waits on this item (D253). It answers the question a design asks — one service or two, a module or
+a package, a contract or a shared model — but nothing that designs loads it: design happens in a
+meta-repository's sessions, which load no Python skill, and the one load on record came in a batch an
+implementer took before writing code. Where this item produces a skill or an agent that designs, it loads
+`coupling` and works its three dimensions through each boundary it proposes. The proxy gateway of
+2026-12-02, a separate service proposed with no skill loaded and withdrawn the next day, is the first
+session to replay with it.
+
 ### 155. Which diagrams help a reader, and where do they render?
 **Proposed** (2026-12-12, research before any edit). What an agent explains is often hard to follow, and a
 diagram could help, both in explanations and to show architectural components. To research: which kinds of
@@ -218,23 +226,8 @@ and a collision found before the merge renumbers the later spec". Otherwise it i
 
 **Close unbuilt if** the one collision on record cost nothing a session shows.
 
-### 161. Is `coupling` loaded at all, and does it change a decision?
-**Proposed** (2026-12-13, by the maintainer). `coupling` was rewritten from the books (D252), but nothing on
-record shows that an agent loads it while working with the catalogue. Its description fires on a question —
-one module or two, a contract or a shared model — which a short prompt for a service may never ask.
-
-To answer, from this machine's Claude Code transcripts: how often `coupling` is loaded, in which repositories and
-on what prompts, and in how many sessions that split, merged or placed a boundary it was not loaded. Where it was
-loaded, read what the agent decided next and whether the skill's terms or rules show in it — a boundary moved, a
-contract added or refused, a split argued against. `tools/usage_stats.py` counts skill loads without a model;
-reading the sessions with agents spends the usage window, so each batch is the maintainer's call (D211).
-
-**Close unbuilt if** it is loaded where boundaries are decided and the decisions show it. **Otherwise** the
-finding is its description or its place — what would make it fire, or whether its judgement belongs in the
-skills that are loaded (`architecture-choice`, the family layouts).
-
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249, D250, D251, D252).
+D247, D248, D249, D250, D251, D252, D253).
