@@ -4998,3 +4998,22 @@ permission stays the maintainer's to send or not, and blocks nothing.
 
 **Reverse by:** changing `LICENSE`, the `license` field of every plugin manifest and the README's licence section
 in the release that first ships under another licence, when something 152 or 154 produce is worth protecting.
+
+### D252 — `coupling` rewritten from the books in the engineering wiki: backlog 160 done
+Taken by the maintainer (2026-12-13). `coupling` was first written from one repository of Khononov's skills,
+licensed CC BY-NC-SA 4.0 (D3, D27, D251). It is now written from the maintainer's engineering wiki: his book, with
+Constantine and Yourdon's module coupling and connascence placed against it. The section order, the nine rules and
+the hard stops stay; the wording is new throughout, and on 2026-12-13 it shared no run of eight words with that
+repository's skills or with the wiki's pages. The model stays his, credited to the book and his site.
+
+Where the old text disagreed with the book, the book's reading was taken, each a correction of a rule already there
+and not a rule added (`meta-skill-author` rule 17): the unbalanced corners are local and global complexity;
+unrelated code kept close is moved apart, where the old text said merge or split; a queue loosens runtime coupling
+and leaves the knowledge as strong; a commit log misreads in two ways, churn from fixes and a core too tangled to
+touch; knowledge flows from the side depended on, not from the side called. One point the book makes, that a
+component takes on the volatility of what it is coupled to, was drafted and taken out again: no session shows an
+agent getting it wrong. A contract is a type declared for the integration, so a response schema declared apart from
+the entity it mirrors, as `hex-restapi-schema` writes it, stays one.
+
+**Reverse by:** restoring `coupling` and the one line of `architecture-choice` from the parent of the commit that
+added this entry.

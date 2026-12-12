@@ -100,7 +100,7 @@ family: a hexagonal service defines ports by default and does not need this answ
 business reshapes on purpose, is where the indirection earns its keep. A supporting or generic
 workflow — internal glue, undifferentiated ETL — changes little, so an imbalance there costs nothing
 and structure spent on it is taken from somewhere it would have paid. `coupling` owns this judgement
-and the budget it turns into.
+and which imbalances it says are worth fixing.
 
 **Who calls it?** — the weakest signal, and never decisive on its own. A synchronous caller expecting
 a response and an error contract correlates with hexagonal; a schedule, a queue or a stream correlates

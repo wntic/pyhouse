@@ -218,23 +218,23 @@ and a collision found before the merge renumbers the later spec". Otherwise it i
 
 **Close unbuilt if** the one collision on record cost nothing a session shows.
 
-### 160. Rewrite `coupling` from the engineering wiki
-**Proposed** (2026-12-13, by the maintainer). `coupling` restates Khononov's Balanced Coupling model and was first
-written from one repository of his skills, licensed CC BY-NC-SA 4.0 (D3, D27, D251). The maintainer's engineering
-wiki holds his book and other authors on the same subject (module coupling, connascence, the architecture quantum,
-cohesion), searched through `qmd`, read-only. Rewritten from those, the skill rests on the books rather than on that
-repository, and may weigh one author against another where they differ (*check which books the wiki holds on
-coupling before starting*). The model stays Khononov's and keeps its credit.
+### 161. Is `coupling` loaded at all, and does it change a decision?
+**Proposed** (2026-12-13, by the maintainer). `coupling` was rewritten from the books (D252), but nothing on
+record shows that an agent loads it while working with the catalogue. Its description fires on a question —
+one module or two, a contract or a shared model — which a short prompt for a service may never ask.
 
-D207 governs what may come in: a book is a lens and never ships, and a point reaches the skill only when an agent
-without it is seen to get it wrong; `meta-skill-author` rule 17 asks the same of each rule the rewrite adds. Can go
-first in 151, which reads the universal skills against the wiki.
+To answer, from this machine's Claude Code transcripts: how often `coupling` is loaded, in which repositories and
+on what prompts, and in how many sessions that split, merged or placed a boundary it was not loaded. Where it was
+loaded, read what the agent decided next and whether the skill's terms or rules show in it — a boundary moved, a
+contract added or refused, a split argued against. `tools/usage_stats.py` counts skill loads without a model;
+reading the sessions with agents spends the usage window, so each batch is the maintainer's call (D211).
 
-**It worked if** the rewritten skill shares no passage with that repository and an agent's answer to a boundary
-question is no worse with it than with today's.
+**Close unbuilt if** it is loaded where boundaries are decided and the decisions show it. **Otherwise** the
+finding is its description or its place — what would make it fire, or whether its judgement belongs in the
+skills that are loaded (`architecture-choice`, the family layouts).
 
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249, D250, D251).
+D247, D248, D249, D250, D251, D252).
