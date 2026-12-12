@@ -4926,3 +4926,24 @@ relies on.
 
 **Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a second reviewer's
 search prints a secret from a file the hook does not know.
+
+### D248 — The flat family keeps its name, and its skills name the layered architecture: backlog 125 closed unbuilt
+Taken by the maintainer (2026-12-12). Item 125, agreed on 2026-11-23, renamed `pyhouse-flat` to `pyhouse-layered`
+and every `flat-*` skill to `layered-*`, because "flat" names no architecture outside this catalogue. The maintainer's
+engineering wiki confirmed the name was right: the style is the layered architecture of Richards and Ford, and the
+literature sets it against the hexagonal by the direction of the dependency on the data access. `hex` stays right as
+well: the family's application layer holds no business rules and nothing restricts what crosses the inner boundary,
+which is the hexagonal architecture and not Martin's clean one.
+
+The rename was dropped for its cost. An agent picks a skill by its description and a family by `architecture-choice`'s
+question, neither by the name, so the rename changes nothing an agent builds. It would break every project that
+carries the catalogue: one team's ten repositories name `pyhouse-flat` in their settings and the hook that checks the
+installed plugins, and six files of their instructions name `flat-*` skills. The marketplace's `renames` map would
+move the settings but not the hook or the instructions, and what Claude Code does with a delisted plugin left
+installed is not documented. A reader still needs the term to look up, so `flat-layered` and `architecture-choice`
+now name the layered architecture beside package by layer and transaction scripts, and say what tells it from the
+hexagonal. D1 stands.
+
+**Reverse by:** taking item 125 from its text as of the parent of this entry's commit, with a `renames` entry from
+`pyhouse-flat` to `pyhouse-layered` in `marketplace.json`, when a person or an agent is seen to misread the family
+because of its name.
