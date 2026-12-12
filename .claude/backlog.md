@@ -131,14 +131,6 @@ found after the merge.
 
 **Close unbuilt if** nothing found is missing from the current approach at a cost a session shows.
 
-### 153. Should the catalogue stay MIT if it grows into something larger?
-**Proposed** (2026-12-12, a question for the maintainer, researched first). If the work in 152 or 154 grows
-into something substantial, is MIT still the right licence? To research: what MIT permits a third party
-(taking it into a commercial product without giving anything back), what the usual alternatives change
-(Apache-2.0's patent grant, a copyleft licence, a source-available licence), what a change does to versions
-already released under MIT, and the open upstream question D3 left about `coupling`'s source. The decision
-is the maintainer's. The research only sets out what each choice changes.
-
 ### 154. An approach for designing applications and systems, backed by the wiki
 **Proposed** (2026-12-12, by the maintainer). The maintainer wants an agreed approach to designing an
 application or a system before its specs: agents or skills that work through a design with the person,
@@ -226,8 +218,23 @@ and a collision found before the merge renumbers the later spec". Otherwise it i
 
 **Close unbuilt if** the one collision on record cost nothing a session shows.
 
+### 160. Rewrite `coupling` from the engineering wiki
+**Proposed** (2026-12-13, by the maintainer). `coupling` restates Khononov's Balanced Coupling model and was first
+written from one repository of his skills, licensed CC BY-NC-SA 4.0 (D3, D27, D251). The maintainer's engineering
+wiki holds his book and other authors on the same subject (module coupling, connascence, the architecture quantum,
+cohesion), searched through `qmd`, read-only. Rewritten from those, the skill rests on the books rather than on that
+repository, and may weigh one author against another where they differ (*check which books the wiki holds on
+coupling before starting*). The model stays Khononov's and keeps its credit.
+
+D207 governs what may come in: a book is a lens and never ships, and a point reaches the skill only when an agent
+without it is seen to get it wrong; `meta-skill-author` rule 17 asks the same of each rule the rewrite adds. Can go
+first in 151, which reads the universal skills against the wiki.
+
+**It worked if** the rewritten skill shares no passage with that repository and an agent's answer to a boundary
+question is no worse with it than with today's.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249, D250).
+D247, D248, D249, D250, D251).
