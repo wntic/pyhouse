@@ -220,6 +220,28 @@ which part `tools/` goes with, and moving the plugins already installed.
 **Close unbuilt if** the frontend defects on record are ones the language-free plugins and a project's
 own instructions already catch.
 
+### 158. Research how a service's documentation is organised so it stays true
+**Proposed** (2026-12-13, research before any edit). The documentation of the team's services is in
+disorder: it is hard to maintain and goes stale fast. Some of this is already known. The team's
+meta-repository has a convention on where each kind of text lives, and it forbids a file to state what
+changes without anyone editing that file (*check its current text before using it*). The lab's discussion of
+2026-11-16 kept as a candidate a second kind of document, "how it works now", which is edited by the change
+that alters what it describes and which a spec checks its claims against. It waits until implementations
+are seen to forget to update such a description. The meta-repository study of 2026-11-29 found the same
+state held in several files at once, and an epic's README that grew to ~50 thousand tokens because its log
+lived inside it.
+
+The research: established approaches to technical documentation (kinds of document and which reader each
+serves, documentation beside the code, decision records, architecture descriptions, generated reference)
+and what keeps each one true: who edits it, in which change, and what check notices it has gone stale.
+Record the sources in `.lab/external`. Then hold the findings against the team's repositories: which
+documents exist, which have gone stale and how that was noticed. Say for each finding where it belongs:
+`delivery` (a change updates what it makes untrue), a skill, the meta-repository's convention, or a
+separate plugin (see 152, 154).
+
+**Close unbuilt if** the staleness on record is already forbidden by a rule the team has and was not
+followed, rather than allowed by a missing one.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
