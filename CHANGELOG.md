@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.48.1 — 2026-12-12
+
+Plugin versions in this release: `pyhouse-universal` 0.32.1 (from 0.32.0) and `pyhouse-flat` 0.15.1 (from
+0.15.0); `pyhouse-hex` 0.18.0, `pyhouse-delivery` 0.13.0, `pyhouse-git` 0.14.0, `pyhouse-secrets` 0.2.0 and
+`pyhouse` 0.5.0 are unchanged.
+
+### Changed
+
+- **The flat family now says what the literature calls it** (`flat-layered`, `architecture-choice`). It is the
+  layered architecture, as Richards and Ford call it, beside package by layer and transaction scripts, which
+  were already named. It differs from the hexagonal family in the direction of its dependencies: they run down
+  to the data access, where a hexagonal service's run in to its domain. `flat-layered` no longer says that a
+  flat service's dependencies "point wherever they need to", which contradicted that. They point at concrete
+  implementations. No rule changed, and the family and its skills keep their names, so nothing needs
+  updating in a project that uses them.
+
 ## 0.48.0 — 2026-12-07
 
 Plugin versions in this release: `pyhouse-git` 0.14.0 (from 0.13.0) and `pyhouse` 0.5.0 (from 0.4.0);
