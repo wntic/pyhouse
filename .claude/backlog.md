@@ -202,6 +202,24 @@ without a model. Reading them with agents spends the usage window, so each batch
 
 **Close unbuilt if** nothing in the transcripts predicts duration better than the agents' own estimates.
 
+### 157. A catalogue for frontend work, and whether the language-free plugins move out
+**Proposed** (2026-12-12, by the maintainer). The team has no frontend developer, yet it writes frontends,
+and the maintainer wants a catalogue for that work like pyhouse is for Python. Frontend repositories
+already install `pyhouse-delivery`, `pyhouse-git` and `pyhouse-secrets`, which hold in any language. A
+frontend catalogue would be the first skills for a second language, and that is the condition D230 set for
+reopening the split it closed: the language-free plugins in a marketplace of their own, the Python
+skills in another and the frontend skills in a third, each with a name that does not say Python.
+
+To answer, in this order. First: what agents get wrong in the team's frontend code, read from its
+repositories and sessions as the Python catalogue was, with the same lessons (generic over sample, a
+defect becomes a rule, templates are copied verbatim). Second: which stack the skills bind, and whether
+`meta-skill-author` and `QUESTIONS.md` hold for them as written. Third: where the skills live. D230's costs
+are the list to settle: the four rules stated for git and Python both, `/pyhouse:setup`'s dependency list,
+which part `tools/` goes with, and moving the plugins already installed.
+
+**Close unbuilt if** the frontend defects on record are ones the language-free plugins and a project's
+own instructions already catch.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
