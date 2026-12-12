@@ -4915,3 +4915,14 @@ that repeats a defect D242 lists, or a second team asks for one. Take then only 
 decision contradicts — publishing only from a tag, one build for every registry, a secret written in one operation,
 exact versions, a required image tag, defaults that describe no environment, one source per chart — and leave the
 rest out.
+
+### D247 — A reviewer's search is left as it is: backlog 146 closed unbuilt
+Taken by the maintainer (2026-12-12). Item 146 proposed that `change-reviewer` and `spec-reviewer` search with
+`git grep`, which skips ignored files, and reach for a recursive search only on files they name. Its evidence was one
+session: a reviewer's `grep -r` over a directory of a neighbouring repository printed a git-ignored file of keys whose
+name `pyhouse-secrets` does not know, and the key was replaced. One leak, in one project, is not enough for a rule
+D232 would accept, and the rule would cost every review a step to name a generated or untracked file the change
+relies on.
+
+**Reverse by:** reopening the item from its text as of the parent of this entry's commit, when a second reviewer's
+search prints a secret from a file the hook does not know.

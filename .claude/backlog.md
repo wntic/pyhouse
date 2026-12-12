@@ -61,40 +61,11 @@ control run. The term may be a buzzword for practice this catalogue already has.
 session something. **It worked if** a change it leads to shortens a session or catches a defect the
 current loop let through, counted by `/retro`.
 
-### 146. A reviewer searches only what git tracks, and never prints a file of secrets
-**Proposed** (2026-12-08, from one session's transcript). On 2026-12-03 a `change-reviewer` in find mode,
-run by `/pyhouse-delivery:implement`, wanted to know how a new key reached the test environment. It ran
-`grep -rn <KEY_NAME> <the environment's directory>` in a repository next to the one under review. The
-directory held a git-ignored file of `KEY=VALUE` lines, which that repository's README says an agent never
-reads. The grep printed the key's line with its value into the session's transcript, and the person was
-asked to revoke and replace the key. The orchestrating session forbade the search in its prompts to the
-agents that came after, so the rule existed only in that session's context.
-
-Two guards missed it:
-- `pyhouse-secrets` knows a file of secrets by a dotenv-like name (D208). The file was named `keys`, so the
-  hook had nothing to refuse.
-- `spec-reviewer` says "never print a file of secrets" (`agents/spec-reviewer.md`); `change-reviewer` has no
-  such line. The line alone would not have stopped this case: the agent did not know the grep would reach
-  the file.
-
-The proposal is in `change-reviewer`, and in `spec-reviewer` for the same reason. Search with `git grep`,
-which skips untracked and ignored files, where a file of secrets lives. Use `grep -r`, `rg` or the Grep tool
-on a directory only where `git grep` cannot reach the files: then name the files, never the directory. Keep
-"never print a file of secrets" in both. `delivery-implementer` needs no line: it edits such a file without
-reading it (D209), and its searches serve its own change.
-
-Against: one incident, in one project. `git grep` misses a generated or untracked file the change relies on,
-and the reviewer then has to name that file. Widening the hook to any file under a directory named
-`secrets` was considered instead. It would replace D208's name rule with guesses about layout, and it would
-still miss `keys` stored anywhere else.
-
-**Close unbuilt if** the maintainer judges one leak in a neighbouring repository not worth a rule. **It
-worked if** no reviewer's search reaches an ignored file in the transcripts `/retro` reads after the change.
-
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
-D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245).
+D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
+D247).
 
 ### 125. The flat family is renamed `layered`
 **Agreed** (maintainer, 2026-11-23). "Flat" names no architecture anywhere outside this catalogue, so a
