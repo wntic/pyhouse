@@ -23,7 +23,8 @@ loaded automatically; the sibling is not, so open it rather than working from th
 ## When to use vs. neighbours
 
 - Adding a brand-new skill → this skill.
-- Editing an existing skill to fix a rule or a template → not this skill; edit the file directly.
+- Editing an existing skill to fix a rule or a template → not this skill; edit the file directly; a
+  rule added or widened there still answers rule 17.
 - Sweeping cross-references after a rename → not this skill; that is an audit task.
 - Deciding which plugin a skill ships in → the packaging table in the sibling `CONVENTIONS.md`.
 - Documenting a process rather than an artifact → still this skill; the format adapts (no `Template(s)`
@@ -345,6 +346,13 @@ delivery-<artifact>      delivery-spec
 16. **A skeleton carries only lines most services of its family have.** A reader copies every line of
     it, so a variant is either one line marked with the condition that earns it, or one sentence of
     prose — never an unmarked line.
+17. **A rule is added only for a mistake seen.** Before a rule goes in, or an existing one is widened,
+    name what shows it is needed: a defect in what an agent produced, a run of an agent without the rule
+    getting it wrong, or a decision the project or the person took against the common default, which an
+    agent without the rule would not know. A rule an agent already follows unprompted, or one stating
+    what it finds for itself in the files it works on, costs every reader a line and changes nothing an
+    agent writes; it waits for its evidence. The question is not asked of a rule already there, moved
+    from another skill or reworded.
 
 ## Ownership — reference, never restate
 

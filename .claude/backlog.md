@@ -97,21 +97,6 @@ point reaches a skill only past D207's filters, the last of them an agent seen t
 **It worked if** a project's suite, generated again or pruned by the new rules, runs in less time on the
 runner and catches what the old one caught.
 
-### 150. Does `meta-skill-author` keep a skill written outside the catalogue general?
-**Proposed** (2026-12-12, by the maintainer). Two skills written recently were poor: the draft
-`pyhouse-ops` skills (held, D246) and a team devops engineer's CI skill that the maintainer rewrote almost
-completely. They did not always state the obligation, and they bound to specific tools and to one
-project's setup. Both are skills for one team's repository, not catalogue skills.
-
-To answer first: was `meta-skill-author` loaded while they were written, and do their defects break a rule it
-already states (obligation before mechanism, one binding under a named heading, the placeholder vocabulary)
-or one it lacks? Then: does a team's own skill need a shorter version of the same contract, which
-`meta-skill-author` could state or a separate skill could hold, outside `pyhouse-universal` if that is where
-it fits?
-
-**Close unbuilt if** each defect breaks a rule `meta-skill-author` already states and the skill was
-simply not loaded or not followed.
-
 ### 151. Review the catalogue's skills against the engineering wiki
 **Proposed** (2026-12-12, by the maintainer). The maintainer's engineering wiki (books on architecture, data
 and testing, still growing, read-only, searched through `qmd`) is now available. Read it beside each skill,
@@ -245,4 +230,4 @@ and a collision found before the merge renumbers the later spec". Otherwise it i
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249).
+D247, D248, D249, D250).
