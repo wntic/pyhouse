@@ -56,7 +56,8 @@ Code's, and nothing is added to serve another agent.
   template; everything else is one sentence of prose or nothing.
 - **A defect becomes a rule, not a template.** A failure seen in one generated service is stated as an
   obligation without the mechanism. Reviews only ever added until deletion became a finding. A rule a
-  change adds names the defect seen, or the run of an agent without it, that shows it is needed (D232).
+  change adds names the defect seen, the run of an agent without it, or the decision taken against the
+  common default, that shows it is needed (D232, `meta-skill-author` rule 17, D250).
 - **Language-level concerns live in universal skills**; a family skill uses them and defines no
   family-wide instance. What is optional is shown as optional.
 - **Judge by outcome.** The real test is what an agent builds from a short prompt with the skills

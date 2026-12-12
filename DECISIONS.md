@@ -4960,3 +4960,21 @@ item 159.
 
 **Reverse by:** taking item 147 from its text as of the parent of this entry's commit, when a second project is seen
 to stumble on the width.
+
+### D250 — A skill's author asks what shows a rule is needed: backlog 150 closed by `meta-skill-author` rule 17
+Taken by the maintainer (2026-12-13). Item 150 asked whether `meta-skill-author` keeps a skill written outside the
+catalogue general. It was loaded both times: the session that drafted `pyhouse-ops` read it four minutes before its
+first skill file (2026-12-06), and the subagent that drafted a team's CI, deploy and chart skills read it before
+writing (2026-12-09), though its brief asked it to take the form only. Most of what the reviews cut breaks a rule it
+already states: a rule said twice, a hard stop repeating a rule, a path only some repositories have. What it did not
+ask is the question D232 asks only at review. The rule review of the team draft cut rules no agent needed: a
+chart layout that is the tool's own, a chart name equal to its directory by the tool's default, a deploy switch no
+commit ever used, a check the server already makes, and what an agent finds in the template it includes. Rule 17
+asks the author before writing, as `QUESTIONS.md` asks the reviewer: a defect seen in what an agent produced, a run
+of an agent without the rule, or a decision the project or the person took against the common default, which an
+agent cannot find in the files. The last ground is new, and `QUESTIONS.md` takes it too: a team's own skill exists
+mostly to carry such decisions, and D246 shows what an agent does without them. A rule moved or reworded is not
+added, and an edit to an existing skill that adds or widens a rule still answers the rule.
+
+**Reverse by:** from the parent of the commit that added this entry, restoring `meta-skill-author`, `QUESTIONS.md`
+and the sentence in `kickoff.md`, and item 150 from its text there.
