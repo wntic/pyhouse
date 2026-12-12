@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.49.0 — 2026-12-13
+
+Plugin versions in this release: `pyhouse-universal` 0.33.0 (from 0.32.1); `pyhouse-hex` 0.18.0,
+`pyhouse-flat` 0.15.1, `pyhouse-delivery` 0.13.0, `pyhouse-git` 0.14.0, `pyhouse-secrets` 0.2.0 and `pyhouse`
+0.5.0 are unchanged.
+
+### Added
+
+- **A skill's author is asked what shows a new rule is needed** (`meta-skill-author`, rule 17). Before a rule
+  goes into a skill, or an existing one is widened, the author names what shows it is needed: a defect in
+  what an agent wrote, a run of an agent without the rule getting it wrong, or a decision the project took
+  against the common default that an agent cannot find in its files. A rule an agent already follows, or
+  one stating what it finds for itself, is left out. It holds for a team's own skills as much as for the
+  catalogue's, so an agent writing one with `meta-skill-author` loaded writes fewer rules, and keeps the
+  team's own decisions. Rules already in a skill, or moved and reworded, are not asked for evidence.
+
+### Changed
+
+- **`coupling` now gives the answers its source book gives** where it used to differ. Unrelated code kept
+  together is moved apart, where the skill used to say merge or split. A queue between two components loosens
+  how their failures and releases are bound but leaves what they know of each other as strong as before. A
+  commit log is evidence of how often something changes, not the measure: churn from fixes reads high, and a
+  core area too tangled to touch reads low. Knowledge flows from the side that is depended on, so a message's
+  schema is its producer's. A response type declared for an endpoint is a contract even when its fields
+  mirror the model. The skill is reworded throughout, with the same rules and the same triggers, so nothing
+  needs changing in a project that uses it.
+
 ## 0.48.1 — 2026-12-12
 
 Plugin versions in this release: `pyhouse-universal` 0.32.1 (from 0.32.0) and `pyhouse-flat` 0.15.1 (from
