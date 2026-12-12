@@ -7,7 +7,7 @@ description: Use when structuring a worker, crawler, pipeline, ETL job or integr
 
 Covers project layout for services where the ports-and-adapters split (domain/application/
 infrastructure/entrypoints, `Protocol` ports, DIP) would add indirection with nothing to protect. The
-code groups by **technical role**, dependencies point wherever they need to, and an interface is
+code groups by **technical role**, dependencies point at concrete implementations, and an interface is
 introduced only when a second real implementation is about to exist — not in anticipation of one.
 This skill assumes the family is already chosen; `architecture-choice` chooses it.
 
@@ -20,8 +20,10 @@ same four roles and leaves empty the ones it has no use for. A role with nothing
 A service that shares a repository with siblings is the same service under the same rules with a
 workspace root above it, and that root is a separate skill. Nothing below requires one.
 
-The style has established names: what the literature calls **package by layer**, after Simon Brown, with
-what Fowler calls **transaction scripts** above it.
+The style has established names: the **layered architecture**, as Richards and Ford call it, packaged
+**by layer** after Simon Brown, with what Fowler calls **transaction scripts** above it. What sets it apart
+from a hexagonal service is the direction of its dependencies: they run down to the data access, where a
+hexagonal service's run in to its domain.
 
 ## When to use vs. neighbours
 

@@ -62,10 +62,11 @@ and moves on has enforced nothing of its own; it has checked that someone else k
   database, a queue or a framework.
 - **No — the service orchestrates external systems, and its correctness is whether the data moved;
   or it serves requests over data it stores without rules of its own.** Flat-layered — what the
-  literature calls package by layer, after Simon Brown, with what Fowler calls transaction scripts
-  above it. There is nothing to protect, so the protection would be cost with no buyer, and choosing
-  flat is not a compromise. A service of the second kind answers HTTP through `flat-entrypoint`'s
-  HTTP shape, in the `pyhouse-flat` plugin.
+  literature calls the layered architecture, packaged by layer after Simon Brown, with what Fowler
+  calls transaction scripts above it; its dependencies run down to the data access, where a hexagonal
+  service's run in to its domain. There is nothing to protect, so the protection would be cost with no
+  buyer, and choosing flat is not a compromise. A service of the second kind answers HTTP through
+  `flat-entrypoint`'s HTTP shape, in the `pyhouse-flat` plugin.
 
 Answer this first. It settles most services on its own. Everything below either confirms that answer
 or flips a genuinely borderline one; nothing below outweighs it.
