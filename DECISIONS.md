@@ -4947,3 +4947,16 @@ hexagonal. D1 stands.
 **Reverse by:** taking item 125 from its text as of the parent of this entry's commit, with a `renames` entry from
 `pyhouse-flat` to `pyhouse-layered` in `marketplace.json`, when a person or an agent is seen to misread the family
 because of its name.
+
+### D249 — How wide a spec number is stays the project's: backlog 147 closed unbuilt
+Taken by the maintainer (2026-12-13). Item 147 asked whether three digits are enough for a spec number. One project
+reached spec 165 on 2026-12-12, about twenty a week since 2026-10-19, and at that rate reaches 999 in the autumn of
+2027; past it, a four-digit file sorts by name between `100-` and `101-`. The catalogue sets no width:
+`/pyhouse-delivery:spec` takes the numbering from the specs a repository already holds, so the width, and whether
+the old files are renamed when it grows, are the project's convention, written where it records how its specs are
+named. A sentence in `delivery-spec` would serve one project's count and pass no test of generality. Checking the
+figures found a defect the item had not named, two specs taking the same number on parallel branches, which is
+item 159.
+
+**Reverse by:** taking item 147 from its text as of the parent of this entry's commit, when a second project is seen
+to stumble on the width.
