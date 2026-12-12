@@ -61,6 +61,147 @@ control run. The term may be a buzzword for practice this catalogue already has.
 session something. **It worked if** a change it leads to shortens a session or catches a defect the
 current loop let through, counted by `/retro`.
 
+### 147. Will three digits be enough for a spec number?
+**Proposed** (2026-12-12, a question before any edit). The catalogue sets no width for a spec number.
+`/pyhouse-delivery:spec` reads the specs a repository already has for their numbering, so the width is the
+project's convention. The meta-repository the team works from writes it as `NNN-<change>.md`. One project
+has reached spec 162 since 2026-10-19, about twenty a week (*check both figures before using them*), and at
+that rate it reaches 999 within a year. Past 999, the files no longer sort by name in number order, and
+nothing says yet whether the old files are renamed when the width grows.
+
+To answer: whether a project should simply move to a fourth digit when it needs one, what that does to a
+repository that already has specs (renames, links to them from other specs and decision records, branch and
+commit text that cite a number), and whether any of that is the catalogue's to say. If it is, at most one
+sentence in `/pyhouse-delivery:spec` or `delivery-spec`, such as "a number is never reused, and widening the
+number renames nothing". Otherwise it belongs to the meta-repository's convention.
+
+**Close unbuilt if** the answer is the project's convention and the catalogue needs no line.
+
+### 148. Agents write long comments in every kind of file, not only in Python
+**Proposed** (2026-12-12, by the maintainer). Agents write a block of explanation for the smallest change.
+In one team's infrastructure repository, a one-line SQL `GRANT SELECT` carries three lines of explanation,
+and across its infrastructure files every working line has three or four lines of comment. In the team's
+Python projects the maintainer has stopped this with an architecture test that fails on a comment of more
+than one line (*check where that test lives and what exactly it matches*).
+
+What exists: `python-style` *Comments* already holds every hand-written file a project writes to one short
+line of why: source, migrations, `pyproject.toml`, the `Dockerfile`, CI and scripts. But it ships in
+`pyhouse-universal` and fires on Python work. In a repository with no Python, such as SQL migrations,
+infrastructure, CI or Helm, nothing loads it. "Everywhere" also covers the prose agents write: specs,
+commit bodies and decision records.
+
+To answer: which of these places the existing rule fails to reach, and why: whether the skill was not
+loaded, or was loaded and not followed. Is a check (the architecture test, or a hook) what actually works,
+and if so, is it the catalogue's (`test-architecture-rule`, or a plugin outside the Python graph such as
+`pyhouse-git` or `pyhouse-delivery`) or the project's own? Under the catalogue's rule that a defect becomes a
+rule, the evidence needed is a run that shows the skill loaded and the comment written anyway.
+
+**Close unbuilt if** the rule is already where the agent reads it and only a project-side check is missing.
+
+### 149. Rework the test skills from the test audits and the testing books
+**Proposed** (2026-12-12, by the maintainer). The maintainer regularly reviews the unit and integration tests
+agents write with the catalogue and deletes what is not needed, and the results are in the lab's study of
+test suites (2026-12-01) and its follow-ups. D235–D240 came out of the first pass. Two problems are left.
+The maintainer cannot judge by hand which tests are right, and there are too many to read. And the suites
+the agents write are heavy: they load the CI runners and the test machines.
+
+The work: take the audits' findings, read the testing books in the engineering wiki (searched through
+`qmd`, read-only) beside `test-principles` and the family test skills, and propose what changes. Cost is the
+measure: how long a suite runs and how much load it puts on a runner, as well as what it catches. A book's
+point reaches a skill only past D207's filters, the last of them an agent seen to get it wrong without it.
+
+**It worked if** a project's suite, generated again or pruned by the new rules, runs in less time on the
+runner and catches what the old one caught.
+
+### 150. Does `meta-skill-author` keep a skill written outside the catalogue general?
+**Proposed** (2026-12-12, by the maintainer). Two skills written recently were poor: the draft
+`pyhouse-ops` skills (held, D246) and a team devops engineer's CI skill that the maintainer rewrote almost
+completely. They did not always state the obligation, and they bound to specific tools and to one
+project's setup. Both are skills for one team's repository, not catalogue skills.
+
+To answer first: was `meta-skill-author` loaded while they were written, and do their defects break a rule it
+already states (obligation before mechanism, one binding under a named heading, the placeholder vocabulary)
+or one it lacks? Then: does a team's own skill need a shorter version of the same contract, which
+`meta-skill-author` could state or a separate skill could hold, outside `pyhouse-universal` if that is where
+it fits?
+
+**Close unbuilt if** each defect breaks a rule `meta-skill-author` already states and the skill was
+simply not loaded or not followed.
+
+### 151. Review the catalogue's skills against the engineering wiki
+**Proposed** (2026-12-12, by the maintainer). The maintainer's engineering wiki (books on architecture, data
+and testing, still growing, read-only, searched through `qmd`) is now available. Read it beside each skill,
+owner first, for an obligation a book states and the skill lacks, or for a rule a book contradicts. D207
+governs what may come in: a book is a lens on the owning skill and never ships, and a point passes its five
+filters only when an agent without it is seen to get it wrong. Test skills are 149's. The rest can go a
+family at a time, the universal skills first. Every point considered gets a line in the lab, taken or
+not.
+
+**It worked if** a change it leads to catches something in generated code that the catalogue let
+through before.
+
+### 152. Research how teams now build software with autonomous agents
+**Proposed** (2026-12-12, research before any edit; widens 145, which becomes one of its parts). The team
+starts every task in a meta-repository, whatever its size: discussion, design, specs, implementation,
+across one service or several. The maintainer wants to go further, towards an approach that runs on its
+own and interrupts them only for serious questions, so they can do other work. The sources to look for
+are the newest practices in agent-driven development. Names heard so far: "software factories", and Linear,
+an issue tracker the team lead mentioned, for its ideas on agents. Find out what each one actually is.
+
+Earlier decisions do not settle the question. A plugin for the meta-repository was put off on 2026-11-29,
+not refused, until a second meta-repository exists (the lab's study and discussion of that date). The
+maintainer has since said that the result need not live in pyhouse. A separate marketplace, or the
+meta-repository itself, is acceptable where that is where it helps. That reopens the question of
+describing the meta-repository approach in writing.
+
+The research: record every source in `.lab/external` with its README row. For each practice say what it
+does, whether the team's approach already has it, and where it would go: delivery, the meta-repository, a
+separate plugin or nowhere. The evidence is the sessions on record, the 53-spec run in 145 first. The
+measure is fewer and later interruptions to the person: messages per landed spec, hours run alone, defects
+found after the merge.
+
+**Close unbuilt if** nothing found is missing from the current approach at a cost a session shows.
+
+### 153. Should the catalogue stay MIT if it grows into something larger?
+**Proposed** (2026-12-12, a question for the maintainer, researched first). If the work in 152 or 154 grows
+into something substantial, is MIT still the right licence? To research: what MIT permits a third party
+(taking it into a commercial product without giving anything back), what the usual alternatives change
+(Apache-2.0's patent grant, a copyleft licence, a source-available licence), what a change does to versions
+already released under MIT, and the open upstream question D3 left about `coupling`'s source. The decision
+is the maintainer's. The research only sets out what each choice changes.
+
+### 154. An approach for designing applications and systems, backed by the wiki
+**Proposed** (2026-12-12, by the maintainer). The maintainer wants an agreed approach to designing an
+application or a system before its specs: agents or skills that work through a design with the person,
+and that can query the engineering wiki once it is complete so architectural choices rest on the books
+rather than on the model's defaults. An earlier idea of architecture agents or skills was turned down in
+pyhouse (*find that record and its reasons first: a quick search of `DECISIONS.md` and `.lab/external`
+found none*). The maintainer has since allowed the result to live outside pyhouse: a separate marketplace or
+plugin, as long as it is useful.
+
+To answer: what such an approach produces (a design record, contracts, a diagram, see 155) and where it
+sits relative to `/pyhouse-delivery:spec` and `architecture-choice`. How would an agent on a team member's
+machine reach the wiki, given that `qmd` runs on this one? And which design sessions on record would it have
+changed?
+
+### 155. Which diagrams help a reader, and where do they render?
+**Proposed** (2026-12-12, research before any edit). What an agent explains is often hard to follow, and a
+diagram could help, both in explanations and to show architectural components. To research: which kinds of
+diagram serve which purpose (structure, sequence, state, data flow, deployment); which notations render
+without extra work wherever the team reads (a terminal, VS Code, GitHub and GitLab, a published page);
+and how readable each stays at the size an agent draws it. The outcome may be a rule on when an agent
+draws one and in which notation, owned by delivery (a spec, a review) or by the design approach in 154.
+
+### 156. Can an agent learn to estimate how long a task takes?
+**Proposed** (2026-12-12, an experiment the maintainer expects may fail). Asked for an estimate, an agent
+says two days and finishes in an hour. The idea is to read this machine's Claude Code transcripts for the
+last two months and pair each task's size and kind with the time it actually took, to see whether
+anything predicts the duration well enough to teach an agent. `tools/usage_stats.py` already counts sessions
+without a model. Reading them with agents spends the usage window, so each batch is the maintainer's call
+(D211).
+
+**Close unbuilt if** nothing in the transcripts predicts duration better than the agents' own estimates.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
