@@ -4978,3 +4978,23 @@ added, and an edit to an existing skill that adds or widens a rule still answers
 
 **Reverse by:** from the parent of the commit that added this entry, restoring `meta-skill-author`, `QUESTIONS.md`
 and the sentence in `kickoff.md`, and item 150 from its text there.
+
+### D251 — The catalogue stays MIT, and D3's upstream question is settled by D27: backlog 153 closed unbuilt
+Taken by the maintainer (2026-12-13). Item 153 asked whether MIT stays right if the work in 152 or 154 grows into
+something larger. MIT lets anyone take the catalogue into a closed product and give nothing back. Apache-2.0 adds a
+patent grant that means little for skills written as text. A copyleft licence leaves unclear whether a project an
+agent writes from a skill is derived from it, and companies' lawyers tend to refuse it. A source-available or
+non-commercial licence stops being open source and could bar the teams the catalogue is written for. Nothing it
+holds yet is worth that cost. The copyright holder can relicense later versions alone, but every version released
+under MIT stays MIT, so the question is asked again before the first release of anything 152 or 154 produce, not
+after it.
+
+D3 left open that `coupling` came from `vladikk/modularity`, which is CC BY-NC-SA 4.0. D27 answered it: the skill
+restates the Balanced Coupling model in its own words, credits the book, and copyright reaches a text, not a model.
+A comparison on this date bears that out. Against that repository's four skills as they stand now, `coupling` as
+first committed and as it is today share 2 runs of eight words out of about 2,800, both of them the model's own
+terms. The earlier upstream text was not available to compare. D27's suggested note to the author asking
+permission stays the maintainer's to send or not, and blocks nothing.
+
+**Reverse by:** changing `LICENSE`, the `license` field of every plugin manifest and the README's licence section
+in the release that first ships under another licence, when something 152 or 154 produce is worth protecting.
