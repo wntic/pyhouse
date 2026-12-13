@@ -110,4 +110,4 @@ ideas to take further. Write the answer into «Оценка мейнтейнер
 - one they take for themselves stays in the report; one they refuse is marked refused, with the reason.
 
 Commit the `LAB` paths of this report alone — other sessions work there — once the maintainer has seen it:
-`docs(retro): <period>`. Do not push.
+`docs(retro): <period>`, and push it; that needs no question.
