@@ -157,6 +157,12 @@ Three layers, each judged by the test this repository applies to a template: wou
   development and operations (in a schema it becomes «who lands this repository's changes», with values the
   project sets), the deploy order, the local runtime, any product's design.
 
+The skeleton holds in both layouts a new project may take: the root of a monorepo whose services build, tag and
+deploy apart, or a repository of its own over one repository per service. Only the manifest differs: in a monorepo
+it lists the repositories outside it, such as the operations team's; over many it lists them all. Which layout a
+new project takes is the team's choice, not the base's; the lab's discussion of 2026-12-13 leans to the monorepo
+for one team's new project and says when the choice flips.
+
 Item 154 is the design part of the same base: how an epic goes from a brief to decisions, contracts and specs.
 
 The draft is checked twice before it ships. First, back onto the team's meta-repository: every line finds what in
