@@ -61,27 +61,6 @@ control run. The term may be a buzzword for practice this catalogue already has.
 session something. **It worked if** a change it leads to shortens a session or catches a defect the
 current loop let through, counted by `/retro`.
 
-### 148. Agents write long comments in every kind of file, not only in Python
-**Proposed** (2026-12-12, by the maintainer). Agents write a block of explanation for the smallest change.
-In one team's infrastructure repository, a one-line SQL `GRANT SELECT` carries three lines of explanation,
-and across its infrastructure files every working line has three or four lines of comment. In the team's
-Python projects the maintainer has stopped this with an architecture test that fails on a comment of more
-than one line (*check where that test lives and what exactly it matches*).
-
-What exists: `python-style` *Comments* already holds every hand-written file a project writes to one short
-line of why: source, migrations, `pyproject.toml`, the `Dockerfile`, CI and scripts. But it ships in
-`pyhouse-universal` and fires on Python work. In a repository with no Python, such as SQL migrations,
-infrastructure, CI or Helm, nothing loads it. "Everywhere" also covers the prose agents write: specs,
-commit bodies and decision records.
-
-To answer: which of these places the existing rule fails to reach, and why: whether the skill was not
-loaded, or was loaded and not followed. Is a check (the architecture test, or a hook) what actually works,
-and if so, is it the catalogue's (`test-architecture-rule`, or a plugin outside the Python graph such as
-`pyhouse-git` or `pyhouse-delivery`) or the project's own? Under the catalogue's rule that a defect becomes a
-rule, the evidence needed is a run that shows the skill loaded and the comment written anyway.
-
-**Close unbuilt if** the rule is already where the agent reads it and only a project-side check is missing.
-
 ### 149. Rework the test skills from the test audits and the testing books
 **Proposed** (2026-12-12, by the maintainer). The maintainer regularly reviews the unit and integration tests
 agents write with the catalogue and deletes what is not needed, and the results are in the lab's study of
@@ -96,6 +75,11 @@ point reaches a skill only past D207's filters, the last of them an agent seen t
 
 **It worked if** a project's suite, generated again or pruned by the new rules, runs in less time on the
 runner and catches what the old one caught.
+
+Item 148's count (D255) adds one point for this item. The 18 blocks of comment Python tests took from agents with
+`python-style` loaded, from 2026-10-12 to 2026-12-13, are all section banners, and many retell what the tests below
+them do, which the banner allowance excludes; its withdrawal condition names only a banner found lying or out of
+date. Whether the allowance holds is a question for this rework.
 
 ### 151. Review the catalogue's skills against the engineering wiki
 **Proposed** (2026-12-12, by the maintainer). The maintainer's engineering wiki (books on architecture, data
@@ -186,6 +170,9 @@ defect becomes a rule, templates are copied verbatim). Second: which stack the s
 are the list to settle: the four rules stated for git and Python both, `/pyhouse:setup`'s dependency list,
 which part `tools/` goes with, and moving the plugins already installed.
 
+Item 148's count (D255) is evidence for the first question: from 2026-10-12 to 2026-12-13 agents wrote 154 blocks
+of three or more comment lines in TypeScript files, with no skill on comments loaded.
+
 **Close unbuilt if** the frontend defects on record are ones the language-free plugins and a project's
 own instructions already catch.
 
@@ -215,4 +202,4 @@ followed, rather than allowed by a missing one.
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249, D250, D251, D252, D253, D254).
+D247, D248, D249, D250, D251, D252, D253, D254, D255).

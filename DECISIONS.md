@@ -5061,3 +5061,28 @@ pushed it past the 1,536 characters at which it is cut.
 
 **Reverse by:** deleting the key's clause from the bold lead of `delivery-spec` rule 11 and its last two
 sentences, and taking item 159 from its text as of the parent of this entry's commit.
+
+### D255 — A comment in a file no Python skill reaches is the project's to govern: backlog 148 closed unbuilt
+Taken by the maintainer (2026-12-13). Item 148 asked why agents write blocks of comment in every kind of file, and
+whether the catalogue can reach them. The transcripts from 2026-10-12, counted without a model, hold every write or
+edit an agent made with three or more lines of comment in a row, and whether `python-style` was loaded before it in
+that session or its parent; an edit's text may carry lines that were already there, so the counts are an upper bound.
+Infrastructure and other non-Python files (shell, YAML, SQL, protobuf, a makefile) took 75 such blocks, three of them
+with the skill loaded: two scripts in a scratch directory, and one header of three lines in a chart's values in a
+Python repository. Python took 40: the 18 written with the skill loaded are all section banners in tests, which
+`python-style` *Comments* allows, and the 22 others are scripts in repositories that load no Python skill. No block
+in Python source was written with the skill loaded. Frontend code took 154, with no Python skill anywhere near it,
+and is item 157's evidence. The case the item quotes, a grant in a database's chart values with three lines of
+comment, was written from a meta-repository's sessions, which load no Python skill.
+
+The rule is not the defect: `python-style` already holds every file a project writes by hand to one short line of
+why, and an agent that loaded it kept to it. What is missing is the rule where those sessions read. A skill fires on
+the work its description names, not on any file written, and no language-free plugin owns how a file is commented; a
+rule meant for every file written belongs in what every session loads, the project's own `CLAUDE.md`. That line is
+the project's to add. The architecture test one project kept against a block of comment checked Python files only,
+and was deleted on 2026-12-02 as a style check; with the skill loaded no source block followed, so nothing argues for
+restoring it. Whether a language-free plugin should own the rule waits on item 157, which reopens the split of the
+language-free plugins.
+
+**Reverse by:** taking item 148 from its text as of the parent of this entry's commit, when a session with the
+project's line in its `CLAUDE.md` still writes the block, or when 157 settles where a rule for every language lives.
