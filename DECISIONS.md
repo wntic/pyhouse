@@ -5098,3 +5098,49 @@ expected the experiment might fail, judged it not worth building on that.
 
 **Reverse by:** taking item 156 from its text as of the parent of this entry's commit, once `cleanupPeriodDays` keeps
 long enough a period, or once estimates are asked for often enough that their outcomes can be counted.
+
+### D257 — Loop engineering adds nothing delivery lacks: backlog 145 closed unbuilt
+Taken by the maintainer (2026-12-13). Item 145 asked what "loop engineering", the recent name for designing the loop
+that runs an agent again and again toward a goal, would add to delivery's loop. The sources were read: the coining
+blog post and its follow-up, a vendor overview, a short course, the one paper on it and the technique it grew from;
+the lab's review of 2026-12-13 holds them. They agree on the five properties the item listed and measured none of
+their benefit: the paper counts how often such loops appear in public repositories and says itself that systematic
+evidence of benefit is missing.
+
+Delivery has three of the five within one spec: a stop a machine checks (a full gate run at most three times, one
+review, one recheck), a check by an agent that wrote none of the work, and a cap on cost (D192). Two outside
+accounts hold the same caps: two rounds of CI and then a person, and three rounds of a failing check and then a
+person. It lacks the other two, a trigger and state kept outside the context, and their absence cost nothing
+within a spec: a spec is started by a person, and its state is its file, its status and its commits. What the
+run of 53 specs on record paid for lay around delivery, not in it: the whole system was not checked end to end
+before the major tag, and half the orchestrating session's rules lived only in its context. Both belong to the
+orchestration a project keeps for itself (D258). Running several
+implementations at once, which D192 dropped until one at a time proves too slow, is not reopened: that run went in
+three lanes over `/implement` unchanged, and what serialised them was the project's chain of migrations, not
+delivery.
+
+**Reverse by:** taking item 145 from its text as of the parent of this entry's commit, when a session on record
+shows one of the five properties missing within a single spec and what that cost.
+
+### D258 — Autonomous practice belongs to the project's orchestration, not the catalogue: backlog 152 closed
+Taken by the maintainer (2026-12-13). Item 152 asked how teams now build software with autonomous agents, so that
+work runs on its own and interrupts the person only for serious questions. The sources read are in the lab's review
+of 2026-12-13: software factories, an issue tracker's design for agents, long autonomous runs reported by several
+companies, and the blog of the Claude Code team. None measures messages to the person per task or defects after the
+merge; the strongest numbers are one company's reverts and one vendor's count of interruptions across its sessions.
+
+Four practices are missing from the team's approach at a cost a session shows: an end-to-end check of the whole
+system every few specs and always before a major tag; the orchestrating session's standing rules in a file rather
+than its context; consents, access and known breakages written down before the start; and state derived from git
+and the specs' status rather than written by hand. A fifth, following each push's pipeline to its end, the team
+adopted on 2026-12-09. All four are orchestration across specs and repositories, which lives in the project's own
+meta-repository; none is a rule for writing Python or for delivering one change. Practices with no cost on record
+are not taken: scenarios hidden from the writing agent, twins of outside services, scheduled clean-up, merging
+without a person, and a classifier that decides which change needs one.
+
+The maintainer wants the approach described so that a new project can start from it. A plugin or a template for the
+meta-repository still waits on a second one (the lab's study of 2026-11-29): with one, it would copy one
+application's layout. How applications and systems are designed is item 154.
+
+**Reverse by:** taking item 152 from its text as of the parent of this entry's commit, when a second project starts
+from the approach, or when a session shows a practice above costing work inside the catalogue's scope.

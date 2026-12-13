@@ -5,62 +5,6 @@ Remove an entry in the change that does it; record the decision in `DECISIONS.md
 
 ## Proposed
 
-### 145. Research what "loop engineering" would add to delivery's loop
-**Proposed** (2026-12-05, research before any edit; the evidence of one run added the same day). "Loop
-engineering" is a recent name for designing the loop that runs an agent again and again toward a goal with
-little human involvement. As its sources describe it, such a loop is started on a schedule or an event, stops
-on a condition a machine checks, keeps its state between runs, has its result verified by something other
-than the agent that produced it, and caps its cost. Sources to start from, none yet read in full: IBM's
-overview (ibm.com/think/topics/loop-engineering), the paper "Loop Engineering: Building Blocks, Adoption,
-and Impact" (arXiv 2608.21884), and DeepLearning.AI's course on it. The term is young and its definitions
-differ between authors, so check each claim against the source before using it.
-
-`pyhouse-delivery` already runs a bounded loop. The implementer runs the gate itself, a reviewer that wrote
-none of the code reads the diff, and one round of fixes is rechecked once before the person decides. D192
-set that cap because a review loop without one does not converge.
-
-One run on record built a loop around it. In one team's rewrite of a system of several repositories, an
-orchestrating session wrote no code. It worked a queue of 53 ready specs in three lanes, ran each through
-`/pyhouse-delivery:implement`, and kept its state in the queue file, a log and commits. It was given in
-advance a check of each spec's readiness and dependencies, the team's caps (three full gate runs a step, one
-review, one fix round, one recheck), a list of stops and a list of what it must never do. It landed the 53
-specs in 30.5 hours, with monitors on CI and scheduled jobs that reported progress. Against the five
-properties:
-- it was started by hand, once, not by a schedule or an event;
-- each spec stopped on the gate and one recheck, the whole run on an empty queue;
-- part of its rules lived only in its context, which grew to about 970 thousand tokens across two
-  compactions; following the mainline's CI was not a step of the queue, and a red pipeline went unnoticed
-  for about four hours;
-- the review caught 22 important findings and the recheck three incomplete fixes, but live checks were
-  turned off for speed and nothing ran the system end to end before the major release tag; the two
-  end-to-end runs that followed found 13 problems, 12 of them defects, and no gate or review had caught
-  any of them whole before its merge;
-- the person sent 71 messages in those 30.5 hours, and the loop ran alone only for one night of about eight
-  hours. The messages were status questions, permissions and access, knowledge only the person had, and
-  product answers. The lab's study of that week judged the first three removable by a file written before
-  the start.
-
-Most of what that run lacked is orchestration rather than delivery: a check of the whole system every few
-specs, consents and knowledge filed before the start, and a step that follows each push's pipeline to its
-end. The orchestration lives in the project's own repository, which the catalogue left outside itself on
-2026-11-16 until a condition in the lab's discussion of that date is met. D192 also dropped running several
-implementations at once, to return only if one at a time proves too slow, and this run's three lanes are
-evidence on that condition.
-
-The research: read the sources and record them in `.lab/external` with their README row, whatever the
-verdict. Compare each of the five properties with delivery and with that run, and say for each finding
-whether it belongs to delivery, to orchestration outside the catalogue, or to neither. Name a property for
-delivery only if delivery lacks it and a session on record shows what its absence cost. Say whether the run
-meets either condition above.
-
-Against: D192 removed steps that served a longer loop. After reading the study of that week, the maintainer
-judged that the bottleneck was questions to the person, not the loop. The run is one project's, with no
-control run. The term may be a buzzword for practice this catalogue already has.
-
-**Close unbuilt if** the reading names no property that delivery lacks and whose absence cost a recorded
-session something. **It worked if** a change it leads to shortens a session or catches a defect the
-current loop let through, counted by `/retro`.
-
 ### 149. Rework the test skills from the test audits and the testing books
 **Proposed** (2026-12-12, by the maintainer). The maintainer regularly reviews the unit and integration tests
 agents write with the catalogue and deletes what is not needed, and the results are in the lab's study of
@@ -112,28 +56,6 @@ design books they are read against are in. `fluent-python-2nd-edition` and
 `enterprise-integration-patterns-designing-building-and-deploying-messaging-solutions`, `streaming-systems`
 and `fundamentals-of-data-engineering`. *On 2026-12-13 none of the three was started; check again before
 starting.*
-
-### 152. Research how teams now build software with autonomous agents
-**Proposed** (2026-12-12, research before any edit; widens 145, which becomes one of its parts). The team
-starts every task in a meta-repository, whatever its size: discussion, design, specs, implementation,
-across one service or several. The maintainer wants to go further, towards an approach that runs on its
-own and interrupts them only for serious questions, so they can do other work. The sources to look for
-are the newest practices in agent-driven development. Names heard so far: "software factories", and Linear,
-an issue tracker the team lead mentioned, for its ideas on agents. Find out what each one actually is.
-
-Earlier decisions do not settle the question. A plugin for the meta-repository was put off on 2026-11-29,
-not refused, until a second meta-repository exists (the lab's study and discussion of that date). The
-maintainer has since said that the result need not live in pyhouse. A separate marketplace, or the
-meta-repository itself, is acceptable where that is where it helps. That reopens the question of
-describing the meta-repository approach in writing.
-
-The research: record every source in `.lab/external` with its README row. For each practice say what it
-does, whether the team's approach already has it, and where it would go: delivery, the meta-repository, a
-separate plugin or nowhere. The evidence is the sessions on record, the 53-spec run in 145 first. The
-measure is fewer and later interruptions to the person: messages per landed spec, hours run alone, defects
-found after the merge.
-
-**Close unbuilt if** nothing found is missing from the current approach at a cost a session shows.
 
 ### 154. An approach for designing applications and systems, backed by the wiki
 **Proposed** (2026-12-12, by the maintainer). The maintainer wants an agreed approach to designing an
@@ -210,7 +132,7 @@ and what keeps each one true: who edits it, in which change, and what check noti
 Record the sources in `.lab/external`. Then hold the findings against the team's repositories: which
 documents exist, which have gone stale and how that was noticed. Say for each finding where it belongs:
 `delivery` (a change updates what it makes untrue), a skill, the meta-repository's convention, or a
-separate plugin (see 152, 154).
+separate plugin (see D258, 154).
 
 **Close unbuilt if** the staleness on record is already forbidden by a rule the team has and was not
 followed, rather than allowed by a missing one.
