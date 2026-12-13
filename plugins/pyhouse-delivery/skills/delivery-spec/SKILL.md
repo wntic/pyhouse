@@ -202,13 +202,18 @@ runs, and whether it comes before the fix lands or after it.>
     agrees to is recorded in the spec, with its reason. **Behaviour and failures** and **How to see it
     working** may be refined during the work, the edit visible in the diff — a refinement that drops a
     path or changes what **Goal** promises is a change of scope, and asks first.
-11. **A spec is implemented once its change is, and the change says so.** Its status moves from `draft`
-    to `ready` to `implemented`, and `implemented` is set in a commit of the change that implements it.
+11. **A spec is implemented once its change is, and the change says so; its key names one spec on
+    the mainline.** Its status moves from `draft` to `ready` to `implemented`, and `implemented` is set
+    in a commit of the change that implements it.
     The mainline then reads `implemented` only for a change that has landed: a spec still `ready` there
     has not, whether or not work on it began. An implemented spec is not implemented again; a further
     change to what it delivered is a spec of its own. Where the project keeps an index of its specs, a
     new spec gets its row when it is written, and the row changes with the status, in the same change;
-    where it keeps none, none is made — the status lines are the index.
+    where it keeps none, none is made — the status lines are the index. Where keys are taken in
+    sequence, a spec written on a branch takes the next one free there, which another branch may take
+    too; a key the mainline holds for another spec by the time the change lands is changed in the
+    change that lands later, with every reference to it that change makes. A duplicate already on the
+    mainline is no precedent.
 
 ### Asked of the person, or decided by the author
 
