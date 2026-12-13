@@ -81,6 +81,15 @@ Item 148's count (D255) adds one point for this item. The 18 blocks of comment P
 them do, which the banner allowance excludes; its withdrawal condition names only a banner found lying or out of
 date. Whether the allowance holds is a question for this rework.
 
+**Books in the wiki before it starts** (set 2026-12-13). The testing books already in it cover the principles,
+but not what a suite costs to run: test sizes, flaky tests, hermetic and large tests. Wait for:
+`software-engineering-at-google`, the book on what a suite costs, and the whole of
+`growing-object-oriented-software-guided-by-tests`, the mockist school set against Khorikov's. Each name is
+the book's directory in the wiki's `raw/books/`. A book is in once its source page reads `status: ingested`;
+from the wiki's root, `grep -l "^raw: raw/books/<directory>/" wiki/sources/*.md | xargs grep '^status:'`
+prints nothing for a book not started. *On 2026-12-13 the first was not started and the second was
+`in-progress`, at ch. 2; check again before starting.*
+
 ### 151. Review the catalogue's skills against the engineering wiki
 **Proposed** (2026-12-12, by the maintainer). The maintainer's engineering wiki (books on architecture, data
 and testing, still growing, read-only, searched through `qmd`) is now available. Read it beside each skill,
@@ -92,6 +101,17 @@ not.
 
 **It worked if** a change it leads to catches something in generated code that the catalogue let
 through before.
+
+**Books in the wiki before each family starts** (set 2026-12-13; each name is the book's directory in the
+wiki's `raw/books/`, and a book is in once its source page reads `status: ingested`, checked as 149 says).
+The universal skills and `pyhouse-hex` need nothing more: the Python, design, data and domain-driven
+design books they are read against are in. `fluent-python-2nd-edition` and
+`python-concurrency-with-asyncio` would add a second pass over the universal skills, not a reason to wait.
+`pyhouse-flat` waits for the books on messaging, streams and pipelines its workers and
+`at-least-once-delivery` are read against:
+`enterprise-integration-patterns-designing-building-and-deploying-messaging-solutions`, `streaming-systems`
+and `fundamentals-of-data-engineering`. *On 2026-12-13 none of the three was started; check again before
+starting.*
 
 ### 152. Research how teams now build software with autonomous agents
 **Proposed** (2026-12-12, research before any edit; widens 145, which becomes one of its parts). The team
@@ -128,6 +148,13 @@ To answer: what such an approach produces (a design record, contracts, a diagram
 sits relative to `/pyhouse-delivery:spec` and `architecture-choice`. How would an agent on a team member's
 machine reach the wiki, given that `qmd` runs on this one? And which design sessions on record would it have
 changed?
+
+**Books in the wiki before it starts** (set 2026-12-13; the name is the book's directory in the wiki's
+`raw/books/`, and a book is in once its source page reads `status: ingested`, checked as 149 says). The
+design part waits for `software-architecture-the-hard-parts`, the book on the question a design asks: one
+service or two, who owns the data, a transaction across services. The questions above about what the
+approach produces, where it sits and how the wiki is reached need no book and can be answered first.
+*On 2026-12-13 it was not started; check again before starting.*
 
 `coupling` waits on this item (D253). It answers the question a design asks — one service or two, a module or
 a package, a contract or a shared model — but nothing that designs loads it: design happens in a
