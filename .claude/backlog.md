@@ -66,7 +66,7 @@ pyhouse (*find that record and its reasons first: a quick search of `DECISIONS.m
 found none*). The maintainer has since allowed the result to live outside pyhouse: a separate marketplace or
 plugin, as long as it is useful.
 
-To answer: what such an approach produces (a design record, contracts, a diagram, see 155) and where it
+To answer: what such an approach produces (a design record, contracts, a diagram, see below) and where it
 sits relative to `/pyhouse-delivery:spec` and `architecture-choice`. How would an agent on a team member's
 machine reach the wiki, given that `qmd` runs on this one? And which design sessions on record would it have
 changed?
@@ -86,13 +86,11 @@ implementer took before writing code. Where this item produces a skill or an age
 2026-12-02, a separate service proposed with no skill loaded and withdrawn the next day, is the first
 session to replay with it.
 
-### 155. Which diagrams help a reader, and where do they render?
-**Proposed** (2026-12-12, research before any edit). What an agent explains is often hard to follow, and a
-diagram could help, both in explanations and to show architectural components. To research: which kinds of
-diagram serve which purpose (structure, sequence, state, data flow, deployment); which notations render
-without extra work wherever the team reads (a terminal, VS Code, GitHub and GitLab, a published page);
-and how readable each stays at the size an agent draws it. The outcome may be a rule on when an agent
-draws one and in which notation, owned by delivery (a spec, a review) or by the design approach in 154.
+Diagrams are this item's, not a rule of their own (D259). Where the approach draws one in a design file, it uses
+Mermaid, the one text notation that renders with no setup on GitHub, the team's GitLab and VS Code, checks it with the
+host's renderer, since one that passed a local renderer once broke on the host and came out too wide to read, and
+draws what one boundary or one scenario turns on, not the whole system. The lab's review of 2026-12-13 on diagrams
+holds the sources.
 
 ### 157. A catalogue for frontend work, and whether the language-free plugins move out
 **Proposed** (2026-12-12, by the maintainer). The team has no frontend developer, yet it writes frontends,
@@ -133,6 +131,9 @@ Record the sources in `.lab/external`. Then hold the findings against the team's
 documents exist, which have gone stale and how that was noticed. Say for each finding where it belongs:
 `delivery` (a change updates what it makes untrue), a skill, the meta-repository's convention, or a
 separate plugin (see D258, 154).
+
+A diagram in a file is such a document too (D259): it falls behind the code as prose does, and agents already write
+them into decision records and a system map nobody is seen to read again. The research covers them with the rest.
 
 **Close unbuilt if** the staleness on record is already forbidden by a rule the team has and was not
 followed, rather than allowed by a missing one.
@@ -209,4 +210,4 @@ retro's count.
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249, D250, D251, D252, D253, D254, D255, D256).
+D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259).

@@ -5144,3 +5144,25 @@ application's layout. How applications and systems are designed is item 154.
 
 **Reverse by:** taking item 152 from its text as of the parent of this entry's commit, when a second project starts
 from the approach, or when a session shows a practice above costing work inside the catalogue's scope.
+
+### D259 — No rule on when an agent draws a diagram: backlog 155 closed unbuilt
+Taken by the maintainer (2026-12-13). Item 155 asked which kinds of diagram serve which purpose, which notations
+render wherever the team reads, and whether an agent should be told when to draw one and in which notation. The
+lab's review of 2026-12-13 holds the sources, a count of five weeks of the team's sessions and the diagrams in its
+repositories.
+
+No rule has a ground `meta-skill-author` rule 17 accepts. Nobody asked for a diagram in those weeks. Of about 34
+times a person said an explanation was hard to follow, about 9 concerned a structure or an order a picture could
+show; most were a question buried in long text or missing context, which is how a question is framed, not whether
+it is drawn. The diagrams agents drew unprompted, ten in chat, were plain text and were taken well. Where an agent
+draws, it already picks what renders: text art in a terminal, Mermaid in a file.
+
+What was found goes to the items whose work produces diagrams. Mermaid is the one text notation that renders with no
+setup on GitHub, on the team's self-managed GitLab, in VS Code's preview and chat, and in the Claude Code extension
+for VS Code; a terminal shows its source. A diagram that passed a local renderer once broke on the GitLab host and
+came out too wide to read, so one committed to a file is checked with the host's renderer. The books agree that a
+diagram shows what one question turns on, not the whole system. Both points are now in items 154 and 158.
+
+**Reverse by:** taking item 155 from its text as of the parent of this entry's commit, when people ask for a
+diagram, or fail twice to follow an order or a structure that prose explained, or when item 154 produces design
+files with diagrams in them.
