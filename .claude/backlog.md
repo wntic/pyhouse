@@ -137,6 +137,50 @@ separate plugin (see D258, 154).
 **Close unbuilt if** the staleness on record is already forbidden by a rule the team has and was not
 followed, rather than allowed by a missing one.
 
+### 162. A base for a meta-repository: its skeleton, its schemas and its obligations
+**Proposed** (2026-12-13, by the maintainer; reopens what D258 left to wait). The team starts every task in one
+meta-repository, and the maintainer wants that approach written down so a new project can start from it. D258 had
+the base wait for a second meta-repository, because with one any template copies one application's layout. The
+maintainer has no second project and wants the base written now; the risk is answered by sorting what is written,
+not by waiting.
+
+Three layers, each judged by the test this repository applies to a template: would most meta-repositories have it?
+- **The skeleton**, written as it is: the folders and what each holds — the work in progress, one folder per epic,
+  an epic being any unit of work with several steps; the backlog; cross-repository decision records; the index of
+  contracts between repositories; the workflows the team agreed on; the conventions; the environments the system
+  is assembled in; the manifest of repositories; and the commands that clone them, check the manifest and build
+  the backlog's index.
+- **The schemas**, written as fields: the manifest's, an epic's entry file's, a backlog task's header, a decision
+  record's. Each field says whether it is required, what is optional is shown as optional, and a check refuses a
+  field the schema does not name. The team's manifest already works this way and is the model.
+- **The content**, kept out: the repositories themselves, the git host, how the team splits work between
+  development and operations (in a schema it becomes «who lands this repository's changes», with values the
+  project sets), the deploy order, the local runtime, any product's design.
+
+Item 154 is the design part of the same base: how an epic goes from a brief to decisions, contracts and specs.
+
+The draft is checked twice before it ships. First, back onto the team's meta-repository: every line finds what in
+that repository fulfils it, or names a gap there or something superfluous here. Second, by an agent that never
+saw that repository and lays out a different system from the base alone (an ML pipeline, or a web application of
+two services); where it stumbles, or the base tells it something meaningless for that system, the particular
+has leaked into the general. The team's layout still moves: its backlog folder replaced the earlier one on
+2026-12-07, and nothing at the top level has changed since. A change to it lands in the draft, not in a shipped
+plugin.
+
+**Where it lives — to be decided, not assumed.** Weigh whether a plugin inside this marketplace is the rational
+home at all. For: the language-free plugins (`pyhouse-git`, `pyhouse-delivery`, `pyhouse-secrets`) already sit
+here outside the Python graph, the base would rely on delivery for each change, and one install sets a project up.
+Against: the base is about how a team organises work, not about writing Python, and item 157 already asks whether
+the language-free plugins move out; a template repository a project is created from, a marketplace of its own, or
+the team's meta-repository itself are the alternatives. Say which, and why, before the first file is written.
+
+**It worked if** a new project, or the agent of the second check, gets a working meta-repository from the base with
+no line of the team's own content in it, and the team's meta-repository needs no change to satisfy it beyond the
+gaps the first check names.
+
+**Close unbuilt if** the first check finds that most of the skeleton and the schemas are particular to the team's
+system rather than to how a meta-repository works.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
