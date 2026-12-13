@@ -145,16 +145,6 @@ without extra work wherever the team reads (a terminal, VS Code, GitHub and GitL
 and how readable each stays at the size an agent draws it. The outcome may be a rule on when an agent
 draws one and in which notation, owned by delivery (a spec, a review) or by the design approach in 154.
 
-### 156. Can an agent learn to estimate how long a task takes?
-**Proposed** (2026-12-12, an experiment the maintainer expects may fail). Asked for an estimate, an agent
-says two days and finishes in an hour. The idea is to read this machine's Claude Code transcripts for the
-last two months and pair each task's size and kind with the time it actually took, to see whether
-anything predicts the duration well enough to teach an agent. `tools/usage_stats.py` already counts sessions
-without a model. Reading them with agents spends the usage window, so each batch is the maintainer's call
-(D211).
-
-**Close unbuilt if** nothing in the transcripts predicts duration better than the agents' own estimates.
-
 ### 157. A catalogue for frontend work, and whether the language-free plugins move out
 **Proposed** (2026-12-12, by the maintainer). The team has no frontend developer, yet it writes frontends,
 and the maintainer wants a catalogue for that work like pyhouse is for Python. Frontend repositories
@@ -202,4 +192,4 @@ followed, rather than allowed by a missing one.
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249, D250, D251, D252, D253, D254, D255).
+D247, D248, D249, D250, D251, D252, D253, D254, D255, D256).
