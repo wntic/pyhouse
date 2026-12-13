@@ -5086,3 +5086,15 @@ language-free plugins.
 
 **Reverse by:** taking item 148 from its text as of the parent of this entry's commit, when a session with the
 project's line in its `CLAUDE.md` still writes the block, or when 157 settles where a rule for every language lives.
+
+### D256 — No experiment on how long a task takes: backlog 156 closed unbuilt
+Taken by the maintainer (2026-12-13). Item 156 asked whether two months of this machine's transcripts, each task's
+size and kind paired with the time it took, predict a task's duration well enough to teach an agent to estimate it.
+Two counts made without a model before any work stopped it. Claude Code keeps transcripts for 30 days unless
+`cleanupPeriodDays` is raised, and it was not, so 259 sessions from 2026-11-13 were on disk, not two months. A search
+of them for a request to estimate and for an agent's estimate found about 20 sessions, most in one repository: too
+few pairs of estimate and outcome to say whether anything predicts better than the agent. The maintainer, who had
+expected the experiment might fail, judged it not worth building on that.
+
+**Reverse by:** taking item 156 from its text as of the parent of this entry's commit, once `cleanupPeriodDays` keeps
+long enough a period, or once estimates are asked for often enough that their outcomes can be counted.
