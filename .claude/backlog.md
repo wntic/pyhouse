@@ -211,23 +211,8 @@ separate plugin (see 152, 154).
 **Close unbuilt if** the staleness on record is already forbidden by a rule the team has and was not
 followed, rather than allowed by a missing one.
 
-### 159. Two specs take the same number on parallel branches
-**Proposed** (2026-12-13, a question before any edit). `/pyhouse-delivery:spec` takes the next number from the specs
-the repository already holds, and a spec is written on its own branch. Two specs written at once on two branches
-each see the same mainline and take the same number. One project holds two specs numbered 134, written on
-2026-11-29 and 2026-12-02 (*check both files before using them*). A number then names two specs in a commit, a
-branch, a decision record or a question to the person, and a reader cannot tell which is meant.
-
-To answer: how often it happens, across that project's history and others', and what it cost (a wrong spec read, a
-link to the wrong file). Whether a check before taking a number reaches far enough, given that the other branch may
-be on another machine and not pushed. And whether any of it is the catalogue's: at most one sentence in
-`/pyhouse-delivery:spec` or `delivery-spec`, such as "a number is taken from the mainline and the branches pushed,
-and a collision found before the merge renumbers the later spec". Otherwise it is the project's convention.
-
-**Close unbuilt if** the one collision on record cost nothing a session shows.
-
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249, D250, D251, D252, D253).
+D247, D248, D249, D250, D251, D252, D253, D254).

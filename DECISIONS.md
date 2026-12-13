@@ -5036,3 +5036,28 @@ that designs loads `coupling`, and the proxy gateway is the first session it rep
 
 **Reverse by:** taking item 161 from its text as of the parent of this entry's commit, and removing the
 paragraph on `coupling` from item 154.
+
+### D254 — A spec's key names one spec on the mainline, and the change that lands second renumbers: backlog 159 done
+Taken by the maintainer (2026-12-13). Item 159 asked how often two specs take the same key on parallel branches,
+and what it costs. Across one team's repositories, five times between 2026-11-27 and 2026-12-05, in two
+repositories and by two authors: four were found before the merge and renumbered by hand, a commit each, one of
+them in the middle of merging the mainline into the branch; one reached the mainline, two specs under one number
+added on two branches an hour and a half apart and landed three hours apart. Git saw no conflict, since the two
+files have different names. No session on record read the wrong spec. What decided it: an agent that found a
+later collision before its merge left it as it was, and gave the one on the mainline as the reason. The
+duplicate had become a precedent.
+
+A check when the key is taken cannot see a branch that is not pushed, or is on another machine; one of the four
+was that. What reaches is the mainline as it stands when the change lands, and the defect seen was an agent's
+reading of it, not a missing check. So `delivery-spec` rule 11 says a key names one spec on the mainline, the
+change that lands later changes the key and its own references, and a duplicate already there is no precedent.
+A step in `/pyhouse-delivery:implement` that read the mainline at hand-over and renumbered was written and
+dropped after review: it ran before the person lands the change, so two branches that both passed it still
+landed under one key, and against a spec already landed under the same key it renumbered the one that landed
+first. Making it right took a condition, a reminder at landing and a clause in `/pyhouse-delivery:spec`, three
+places of mechanism for a collision that cost a commit each. The key's form stays the project's (D249). The
+description of `delivery-spec` is unchanged: the skill fires on any spec already, and the clause would have
+pushed it past the 1,536 characters at which it is cut.
+
+**Reverse by:** deleting the key's clause from the bold lead of `delivery-spec` rule 11 and its last two
+sentences, and taking item 159 from its text as of the parent of this entry's commit.
