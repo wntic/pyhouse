@@ -113,7 +113,7 @@ of three or more comment lines in TypeScript files, with no skill on comments lo
 **Close unbuilt if** the frontend defects on record are ones the language-free plugins and a project's
 own instructions already catch.
 
-### 158. Research how a service's documentation is organised so it stays true
+### 158. How a service's documentation is written, kept and divided so it stays true
 **Proposed** (2026-12-13, research before any edit). The documentation of the team's services is in
 disorder: it is hard to maintain and goes stale fast. Some of this is already known. The team's
 meta-repository has a convention on where each kind of text lives, and it forbids a file to state what
@@ -137,6 +137,26 @@ them into decision records and a system map nobody is seen to read again. The re
 
 **Close unbuilt if** the staleness on record is already forbidden by a rule the team has and was not
 followed, rather than allowed by a missing one.
+
+**Where it stands** (2026-12-14). The research is done; the lab's review of 2026-12-14 on service documentation
+holds it. On staleness the close condition is nearly met: what was allowed until 2026-12-07 the meta-repository's
+convention now forbids, the breaches since were changes made by someone other than the document's owner, and
+delivery's review found the one on record. The gap the catalogue has no rule for is a fact another repository
+made false. The maintainer then asked the larger question, which keeps this item open: in what form a service's
+documentation is written, kept and divided. The team has only just moved from one decisions file of thousands of
+lines to decision records, and its largest documents now restate the code by hand, an API and a page list of two to
+three thousand lines each. The lab holds a draft layout beside the review: each kind of document by what keeps it
+true, reference from the code, one short explanation per service, how-tos, history. Its core rules rest on books in
+the wiki (*Software Engineering at Google*, ch. 10; Evans, ch. 2); the split into kinds, its main principle and its
+names do not, and they are what the books below are to settle. Where the result is written, the meta-repository's
+convention or the base of 162, is decided then.
+
+**Books in the wiki before it resumes** (set 2026-12-14; a book is in once its source page reads
+`status: ingested`, checked as 149 says, under the directory name the wiki gives it). Cyrille Martraire, *Living
+Documentation* (2019), on documentation derived from the code and checked against it; and Bhatti, Corleissen,
+Lambourne, Nunez and Waterhouse, *Docs for Developers* (2021), on the kinds of document, their maintenance and
+retirement. Beside them, as articles rather than books: the Diátaxis site, the C4 model's site and the arc42
+documentation. *On 2026-12-14 none was in the wiki's sources; check again before resuming.*
 
 ### 162. A base for a meta-repository: its skeleton, its schemas and its obligations
 **Proposed** (2026-12-13, by the maintainer; reopens what D258 left to wait). The team starts every task in one
