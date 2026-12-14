@@ -5,41 +5,12 @@ Remove an entry in the change that does it; record the decision in `DECISIONS.md
 
 ## Proposed
 
-### 149. Rework the test skills from the test audits and the testing books
-**Proposed** (2026-12-12, by the maintainer). The maintainer regularly reviews the unit and integration tests
-agents write with the catalogue and deletes what is not needed, and the results are in the lab's study of
-test suites (2026-12-01) and its follow-ups. D235–D240 came out of the first pass. Two problems are left.
-The maintainer cannot judge by hand which tests are right, and there are too many to read. And the suites
-the agents write are heavy: they load the CI runners and the test machines.
-
-The work: take the audits' findings, read the testing books in the engineering wiki (searched through
-`qmd`, read-only) beside `test-principles` and the family test skills, and propose what changes. Cost is the
-measure: how long a suite runs and how much load it puts on a runner, as well as what it catches. A book's
-point reaches a skill only past D207's filters, the last of them an agent seen to get it wrong without it.
-
-**It worked if** a project's suite, generated again or pruned by the new rules, runs in less time on the
-runner and catches what the old one caught.
-
-Item 148's count (D255) adds one point for this item. The 18 blocks of comment Python tests took from agents with
-`python-style` loaded, from 2026-10-12 to 2026-12-13, are all section banners, and many retell what the tests below
-them do, which the banner allowance excludes; its withdrawal condition names only a banner found lying or out of
-date. Whether the allowance holds is a question for this rework.
-
-**Books in the wiki before it starts** (set 2026-12-13). The testing books already in it cover the principles,
-but not what a suite costs to run: test sizes, flaky tests, hermetic and large tests. Wait for:
-`software-engineering-at-google`, the book on what a suite costs, and the whole of
-`growing-object-oriented-software-guided-by-tests`, the mockist school set against Khorikov's. Each name is
-the book's directory in the wiki's `raw/books/`. A book is in once its source page reads `status: ingested`;
-from the wiki's root, `grep -l "^raw: raw/books/<directory>/" wiki/sources/*.md | xargs grep '^status:'`
-prints nothing for a book not started. *On 2026-12-13 the first was not started and the second was
-`in-progress`, at ch. 2; check again before starting.*
-
 ### 151. Review the catalogue's skills against the engineering wiki
 **Proposed** (2026-12-12, by the maintainer). The maintainer's engineering wiki (books on architecture, data
 and testing, still growing, read-only, searched through `qmd`) is now available. Read it beside each skill,
 owner first, for an obligation a book states and the skill lacks, or for a rule a book contradicts. D207
 governs what may come in: a book is a lens on the owning skill and never ships, and a point passes its five
-filters only when an agent without it is seen to get it wrong. Test skills are 149's. The rest can go a
+filters only when an agent without it is seen to get it wrong. The test skills were reworked in D260. The rest can go a
 family at a time, the universal skills first. Every point considered gets a line in the lab, taken or
 not.
 
@@ -47,7 +18,9 @@ not.
 through before.
 
 **Books in the wiki before each family starts** (set 2026-12-13; each name is the book's directory in the
-wiki's `raw/books/`, and a book is in once its source page reads `status: ingested`, checked as 149 says).
+wiki's `raw/books/`, and a book is in once its source page reads `status: ingested`; from the wiki's root,
+`grep -l "^raw: raw/books/<directory>/" wiki/sources/*.md | xargs grep '^status:'` prints nothing for a book
+not started).
 The universal skills and `pyhouse-hex` need nothing more: the Python, design, data and domain-driven
 design books they are read against are in. `fluent-python-2nd-edition` and
 `python-concurrency-with-asyncio` would add a second pass over the universal skills, not a reason to wait.
@@ -72,7 +45,7 @@ machine reach the wiki, given that `qmd` runs on this one? And which design sess
 changed?
 
 **Books in the wiki before it starts** (set 2026-12-13; the name is the book's directory in the wiki's
-`raw/books/`, and a book is in once its source page reads `status: ingested`, checked as 149 says). The
+`raw/books/`, and a book is in once its source page reads `status: ingested`, checked as 151 says). The
 design part waits for `software-architecture-the-hard-parts`, the book on the question a design asks: one
 service or two, who owns the data, a transaction across services. The questions above about what the
 approach produces, where it sits and how the wiki is reached need no book and can be answered first.
@@ -152,7 +125,7 @@ names do not, and they are what the books below are to settle. Where the result 
 convention or the base of 162, is decided then.
 
 **Books in the wiki before it resumes** (set 2026-12-14; a book is in once its source page reads
-`status: ingested`, checked as 149 says, under the directory name the wiki gives it). Cyrille Martraire, *Living
+`status: ingested`, checked as 151 says, under the directory name the wiki gives it). Cyrille Martraire, *Living
 Documentation* (2019), on documentation derived from the code and checked against it; and Bhatti, Corleissen,
 Lambourne, Nunez and Waterhouse, *Docs for Developers* (2021), on the kinds of document, their maintenance and
 retirement. Beside them, as articles rather than books: the Diátaxis site, the C4 model's site and the arc42
@@ -218,8 +191,8 @@ edited Python loaded a Python skill (26 of 26), and of 14 general-purpose subage
 
 The smallest change: a row "write, change or fix a test, a flaky one included | `pyhouse-universal:test-principles`",
 beside the Python row. Against it: D158 keeps one row for Python so the table does not grow with the catalogue, and
-an orchestrator can name the skill in the brief it gives a subagent instead, at no cost to the catalogue. Decide
-with item 149, which reworks the test skills this row would point at.
+an orchestrator can name the skill in the brief it gives a subagent instead, at no cost to the catalogue. The test
+skills this row would point at were reworked in D260.
 
 **It worked if** subagents that fix tests outside `/pyhouse-delivery:implement` load `test-principles` in the next
 retro's count.
@@ -230,4 +203,4 @@ retro's count.
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259).
+D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260).

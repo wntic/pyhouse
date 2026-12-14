@@ -4685,6 +4685,7 @@ a revision drops a CHECK. **Reverse by:** restoring `persistence`, `hex-test-rep
 `.claude/rules/catalogue.md` from the parent of the commit that added this entry.
 
 ### D237 — A test is written for a defect its author can name, whatever a spec lists
+**What it kept as a test by its criterion — a deployment's values, a deploy's rollback, a secret, an alert's metric name — reversed by D260; the criterion stands.**
 Taken by the maintainer (2026-12-03), from backlog item 139. `test-principles` asked nothing of a test's
 subject, and `delivery-implementer` wrote one test "per contract and per path the spec lists", so a spec line
 naming a removed error code or a setting that must be absent became a test that fails only on an edit of
@@ -5166,3 +5167,105 @@ diagram shows what one question turns on, not the whole system. Both points are 
 **Reverse by:** taking item 155 from its text as of the parent of this entry's commit, when people ask for a
 diagram, or fail twice to follow an order or a structure that prose explained, or when item 154 produces design
 files with diagrams in them.
+
+### D260 — The gate holds fast tests, a costly process starts once, and no test checks another owner's files: backlog 149 done
+Taken by the maintainer (2026-12-14), from backlog item 149. Four reviewers read the test skills beside the
+maintainer's audits of one team's suites and the testing books in his engineering wiki; two others, who wrote none
+of the findings, tried to refute each. The maintainer approved seven points, with the verifiers' corrections:
+
+- `test-principles`, *Fixture scope rules*: a process the suite starts — a server, a runtime's test server — is
+  session-scoped, once per test process where the runner splits the suite. A test takes one of its own only where
+  it asserts what the process does as it starts, counts or reads what one process holds, or changes the process's
+  environment or its state. `hex-test-restapi-endpoint` keeps a live server under `## Other bindings` only for
+  what a started process alone shows and points there; it no longer offers a framework's synchronous test client,
+  which runs the app on a loop of its own. The flat family gets nothing: the rule reaches it from
+  `test-principles`.
+- `test-principles`, the pyramid: a layer's budget is what admits a test to the gate, which holds only fast,
+  reliable tests; one far past its budget is first made cheaper, then moved to a scheduled run, never deleted for
+  its cost alone. D239's sentence stands as it was. The mark that moves it selects the run, not the layer, and
+  reliability rule 7 says so. *A defect's test*: a defect of resources gets its regression test, on the smallest
+  input that shows it, in the scheduled run where even that takes minutes; "at production volume" leaves the list
+  of what no test reaches, there and in `delivery-spec` rule 2, the two copies of the shared rule still agreeing.
+- `test-principles`, *What earns a test*: no test for what the program does not read or another owner holds — a
+  deployment's values, a pipeline's file, alert rules — and the configuration the program reads is checked by the
+  program at start (`python-settings` rule 13). A text the program reads and the repository holds is compared
+  with its other source: a shipped data file through the program's own loader, a code against the published
+  schema, an enum against its constraint. `delivery-spec` rule 5 and `delivery-implementer` step 2 say it in
+  their own words, naming no Python skill, and `.claude/rules/catalogue.md` registers the fourth shared rule with
+  it.
+- `test-principles` AAA rule 3: every outcome of one act is asserted in the one test that runs it; a second test
+  repeating the arrangement and the act for another outcome is not written. Two acts remain two tests.
+  `flat-test-entrypoint`'s template merges its "records" and "reports" tests into one, and its rule 3 points
+  there.
+- `test-principles`, the pyramid's surface-invariant row: the anonymous and untrusted-caller probe is named as
+  `hex-test-restapi-auth`'s, as `hex-test-app-invariants` says, and no route test repeats it.
+- `hex-test-domain`: rule 13, a test that an unknown value is refused, is deleted with its template lines — the
+  standard library's behaviour, which rule 3 already forbids testing — and rules 14–19 become 13–18. Rule 11 pins
+  an enum's members only where no other test reds on a changed value: not a stored enum whose constraint the
+  schema builds from it, where the suite has the test at head `persistence` rule 20 asks for, nor one whose every
+  member an endpoint test sends or asserts by its literal. The template's example enum is sent, not stored.
+- Small ones. `hex-test-application-handler` and its `FAKES.md` drop the fake's `updated` call record: the fake
+  copies on write and on read, so the read-back alone reds a handler that mutates and never persists, and the
+  record would red on a legitimate rework. `hex-test-app-invariants` drops `test_app_constructs.py` where the app
+  publishes a document, since the walk's non-empty test builds the same app and forces the same document; a
+  framework that generates none keeps it, and D137's smoke for a service with no HTTP entrypoint stands.
+  `flat-test-entrypoint` grounds its idempotence test in what the repository's upsert test cannot catch, and
+  `flat-test-service-client` proves its one status arm with one status, as D238 asks of a mapping.
+
+The evidence, from one team's suites, all written by agents that load the catalogue. In one suite every route test
+started an HTTP process of its own: 611 tests, two thirds of the integration job's time, 8–11 s a start; one
+process per test process took the pipeline's median from 76 to 40 minutes, with two other changes beside it. A
+memory regression test on the deployment's numbers ran about 170 s on every push, and 13 tests over the whole
+shipped data took about 229 s before they were folded into one of 25–30 s; the maintainer deleted the first, and
+asked that a gate stay fast, since a slow gate is run less often and lets more defects through. In one merge he
+deleted 95 test functions (139 cases, 2652 lines) of deployment, chart and alert tests that reddened on every edit
+the devops engineer made to files the service does not ship, six days after D237 had kept part of them; about 118
+functions of such tests went between 2026-12-05 and 12-09. In one repository's 447 integration tests a run was
+repeated only to assert another of its outcomes 7 to 25 times, by how strictly a repeat is matched, a pattern the
+template's own pair of tests taught. 48 per-route tests of an anonymous caller stood where no probe existed and no
+route was tried with an untrusted credential. Seven enum tests, in four files three of which had the template's
+form, were deleted from one service, each enum already checked elsewhere or never crossing the edge.
+`test-principles` was loaded about 200 times in the period, most hex test skills never, so a rule meant to reach
+generation is stated there.
+
+The books: *Software Engineering at Google*, ch. 11 on test size, ch. 14 on configuration and larger tests, ch. 23
+on admitting only fast, reliable tests before a merge; *Continuous Delivery*, p. 117 on a smoke test after a deploy
+and p. 273 on a program refusing a bad configuration at start; the SRE book, 2nd ed., ch. 14, on checking
+configuration where it lives; Khorikov, ch. 3, on one unit of behaviour asserted with all its outcomes; Fowler,
+*Refactoring*, on a fixture shared where setting it up is expensive and no test changes it.
+
+The maintainer's three positions (2026-12-14): a shipped data file is code's other source, owned by the same team
+in the same repository, so a fast test passing each file through the program's loader stays, and a slow test over
+all of them leaves the gate; a defect of resources gets its test, but no gate runs one for minutes; and what
+another owner holds or the program does not read — a chart, a pipeline, alert rules — is not the service's to test,
+so both of D237's configuration examples in `test-principles` go. That reverses the part of D237 that kept such
+tests by its criterion — the deployment's values, a deploy that must not roll back, a secret never overwritten, an
+alert's metric name — whose counts the deletions six days later contradicted; the criterion itself, silent or loud,
+stands.
+
+The `python-style` allowance for a section banner in tests was examined and holds: the 18 blocks D255 counted
+retell the tests below them, which the allowance already excludes, and the one-line labels of a group in the same
+suites are its own form.
+
+Decided against: that a handler test leave untested the refusals it lets through from its port — no evidence, it
+undoes D141, and a handler swallowing an absent row reds no other test; a new hard stop against a per-route
+anonymous test in `hex-test-restapi-endpoint` — the rule is there and was not loaded; one round trip for each store
+add-on's reset — D235's reliability rule 2 already says it; dropping the repository contract's sentence on a
+database of its own under a parallel run — it serves the already-provisioned store D240 names; an obligation in
+`flat-test-entrypoint` that an engine's test environment start once — *Fixture scope rules* covers it; a sentence
+there against waiting out a timeout — reliability rule 3 states it; "each branch is a test" in
+`flat-test-service-client` — a rule with no case behind it; withdrawing the test-banner allowance — the maintainer
+keeps it.
+
+Against it: a test moved to a scheduled run is found to fail later, and a mark that moves it can hide a slow test
+from the gate for good; a shared process carries what one test leaves in it to the next, and the exceptions are
+only the cases named; the count of repeated runs depends on how a repeat is matched; rule 11's narrowing rests on a
+test at head no template lays (D241); every case is one team's.
+
+**It worked if** a suite generated or pruned by these rules runs in less time on the runner and catches what the
+old one caught. **Reverse by:** removing the line under D237's heading, and restoring `test-principles`,
+`delivery-spec`, `delivery-implementer.md`, `.claude/rules/catalogue.md`, `hex-test-domain`,
+`hex-test-application-handler` and its `FAKES.md`, `hex-test-app-invariants`, `hex-test-restapi-endpoint`,
+`flat-test-entrypoint`, `flat-test-service-client`, `skills/README.md`, `CONVENTIONS.md` and `.claude/backlog.md`
+(item 149, and the book check items 151, 154 and 158 cite) from the parent of the first of this change's commits,
+the one that rewrote `test-principles`.
