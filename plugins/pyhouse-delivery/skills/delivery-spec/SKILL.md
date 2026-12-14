@@ -121,12 +121,13 @@ runs, and whether it comes before the fix lands or after it.>
 2. **A fix takes the short form; anything else takes the full one.** A fix states the symptom, its
    cause and its regression test. The test is seen to fail on the code being fixed, on the defect's
    own symptom and not on a failure to build, load or set up, and the fix turns that same test
-   green; a test never seen failing proves nothing about the defect. Where no test inside the suite
-   can reach the defect — it shows only against a real external system, at production volume, or in
-   what no test asserts on, such as a log line — the spec and the fix's commit message say so and
-   name the check that would have caught it, never a comment in the code or a skipped test. A change
-   that adds behaviour, a surface or a schema is a feature, however small, and takes every section
-   whose condition holds.
+   green; a test never seen failing proves nothing about the defect. A defect of resources — memory,
+   time, work that grows with the data — is shown on the smallest input that still shows it, on data
+   the test builds. Where no test inside the suite can reach the defect — it shows only against a
+   real external system, or in what no test asserts on, such as a log line — the spec and the fix's
+   commit message say so and name the check that would have caught it, never a comment in the code
+   or a skipped test. A change that adds behaviour,
+   a surface or a schema is a feature, however small, and takes every section whose condition holds.
 3. **A spec states what, never why.** Where the project keeps decision records, the reasons live there
    and the spec names the section it implements. Where a spec and a decision disagree, the decision
    wins and the spec is corrected — a draft as rules 8 and 15 say, a ready one by the person, not by
@@ -150,10 +151,12 @@ runs, and whether it comes before the fix lands or after it.>
    loudly before the change ships — the type check, the build or another test the suite already runs
    reds on it; a crash once deployed is not loud — is not listed, and neither is a line whose only
    failure would be an edit of the text it restates: a configuration, a statement of the schema, a list
-   of names, the absence of something removed. Where such a text is the only guard of a silent mistake,
-   the entry names the two things that must agree, or, where one lies outside the repository — rows
-   already stored, clients already deployed, senders already running — the value they hold. The level
-   each test takes is not the spec's to say.
+   of names, the absence of something removed. Where such a text is the only guard of a silent
+   mistake, the entry names the two things that must agree, or, where one lies outside the repository
+   — rows already stored, clients already deployed, senders already running — the value they hold. Nor
+   is an entry what the program does not read or another owner holds — a deployment's values, a
+   pipeline's file, alert rules: those are checked where they live. The level each test takes is not
+   the spec's to say.
    Where the project runs its migration chain whole, up, down to the base and up again, a schema
    change's reverse is that run's to prove and not a path to list; where it runs no such round trip,
    that run is the entry, once, not a reverse per migration. What a migration leaves behind is an entry

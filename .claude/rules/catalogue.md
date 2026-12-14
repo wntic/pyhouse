@@ -45,10 +45,10 @@ by running the migration chain whole, a single revision earning its own test onl
 deletes rows, or refuses to run on some of them (`delivery-spec` rule 5, `persistence` rule 20); and a
 test is written for a defect of the program its author can name, kept where that mistake would pass
 silently or do harm in production and not where the type check, the build or another test reds on it
-before the change ships, and where it copies a text it compares the two sources that must agree, or pins
-the value where the other lies outside the repository — rows stored, clients and senders deployed —
-whatever a spec lists (`delivery-spec` rule 5, `delivery-implementer` step 2, `test-principles` *What
-earns a test*). None is a duplicate to delete.
+before the change ships, and none for what the program does not read or another owner holds, and where
+it copies a text it compares the two sources that must agree, or pins the value where the other lies
+outside the repository — rows stored, clients and senders deployed — whatever a spec lists
+(`delivery-spec` rule 5, `delivery-implementer` step 2, `test-principles` *What earns a test*). None is a duplicate to delete.
 
 `pyhouse-secrets` holds no skill: only a PreToolUse hook that refuses an agent reading a file of secrets
 or destroying one, and never refuses naming one (D208). Like `pyhouse-git` it stands outside the graph,

@@ -111,11 +111,12 @@ def make_foo(session_factory: async_sessionmaker[AsyncSession]) -> Callable[...,
 
 ## Other bindings
 
-- **Another way to drive the app.** An in-process ASGI transport is one; a framework's own test client,
-  or a live server on a loopback port, are the others. What changes is how the client is constructed and
-  whether the app's start-up events run — an out-of-process server runs them, an in-process transport may
-  not, so a test that depends on start-up wiring has to arrange it. One file per endpoint, the by-value
-  body assertion, the error-code assertion and per-test factory fixtures are unchanged.
+- **A live server on a loopback port.** It is earned only by what a started process alone shows, where
+  an in-process transport cannot show it, and a server the tests share is started once per test process
+  (`test-principles`, *Fixture scope rules*). One file per endpoint, the by-value body assertion and the
+  error-code assertion are unchanged; the shared server opens its own connections, so the rows a test
+  arranges for it are committed outside the rollback, and the tests it serves take the wipe
+  (`test-principles`, reliability rule 2).
 
 ## Rules
 
