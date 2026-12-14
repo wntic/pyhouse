@@ -226,6 +226,30 @@ retro's count.
 
 **Close unbuilt if** the next count shows the misses again with no defect in the tests they wrote.
 
+### 164. Why the hex test skills do not reach an agent's context
+**Proposed** (2026-12-14, by the maintainer, from the test-skill rework). In one team's transcripts from 2026-11-05 to
+2026-12-14 (*counts by `"skill": "pyhouse-…:<name>"` in the session files; each load seems recorded about three
+times, so read them as ratios*), `test-principles` loaded 609 times, `flat-layered` 93, the hex skills that write code
+9 to 18 each — `hex-architecture`, `hex-application`, `hex-domain-model`, `hex-persistence`, `hex-restapi-endpoint` —
+`hex-test-restapi-endpoint` 6, and `hex-test-restapi-auth`, `hex-test-integration-setup`,
+`hex-test-repository-contract`, `hex-test-app-invariants` and `hex-test-application-handler` none, nor was any of
+their files read directly. The plugin is installed and enabled in that repository. It is not for want of work: in the
+same period the team's one hex service took 175 commits to its tests, 138 of them adding a test file, and its suite
+breaks rules those skills state — a test per route that an anonymous caller gets `401`, with no probe of every
+route; a server process started per test.
+
+To answer: why a test written in a hex service loads `test-principles` and not the hex test skill that owns the file.
+Candidates to check, not conclusions: the skill listing overrunning its budget, so that hex skills are listed without
+the description that would fire them (D205); descriptions that match the code being written but not "write a test
+for this route"; the project's instructions naming only "every pyhouse skill whose description matches"; an
+implementer told to load the skills a spec names, which name none for tests. Then what would make an agent load them,
+and whether the rules that matter belong in `test-principles` instead, where they already reach the agent.
+
+**It worked if** the next count shows the hex test skills loaded in sessions that write a hex service's tests.
+
+**Close unbuilt if** the hex test skills prove not needed for what the agents get wrong: their rules that matter
+already sit in `test-principles`.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
