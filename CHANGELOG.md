@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.50.0 — 2026-12-14
+
+Plugin versions in this release: `pyhouse-universal` 0.34.0 (from 0.33.0), `pyhouse-hex` 0.19.0 (from 0.18.0),
+`pyhouse-flat` 0.16.0 (from 0.15.1) and `pyhouse-delivery` 0.14.0 (from 0.13.0); `pyhouse-git` 0.14.0,
+`pyhouse-secrets` 0.2.0 and `pyhouse` 0.5.0 are unchanged.
+
+Most of this release makes the test suites agents write smaller and cheaper to run. Nothing needs changing in a
+project that uses the catalogue: tests written under the old rules still pass. Some of them are now ones the
+skills would not ask for, and a review can delete them.
+
+### Changed
+
+- **The gate a change passes holds only fast, reliable tests** (`test-principles`). A test that runs far past
+  its layer's budget is first made cheaper: a smaller input, a fixture it does not use dropped, a process
+  shared. If that is not enough, it moves to a scheduled run instead of being deleted. A mark registered once in the
+  runner's configuration does the move: the gate's command deselects the mark and the scheduled run selects
+  it. Where the project has no scheduled run, the test stays in the gate and the agent asks you for one
+  rather than inventing it.
+- **A process the suite starts is started once per test process** (`test-principles`, *Fixture scope rules*):
+  a server, an orchestration engine's test server. A test starts one of its own only when it checks what the
+  process does as it starts, counts what one process holds, or changes its environment. In the hexagonal
+  family a live server on a loopback port is earned only by what an in-process transport cannot show, and the
+  tests a shared server serves take the store's wipe, since it writes through its own connections
+  (`hex-test-restapi-endpoint`).
+- **A service no longer tests what its program does not read or another owner holds**: deployment values,
+  a pipeline file, alert rules (`test-principles` *What earns a test*, `delivery-spec` rule 5, the
+  implementer's step 2). Those are checked where they live. The configuration the program reads is checked by
+  the program itself, which refuses to start without it. A data file the repository ships and its code reads
+  is still tested, cheaply, by passing each file through the program's own loader. The two examples of a test
+  to keep that the previous release gave, settings against the deployment's values and the metric name an
+  alert reads, are gone. A spec entry asking for such a test is declined, with the reason given.
+- **A fixed defect of resources gets a regression test too** (`test-principles`, `delivery-spec` rule 2):
+  memory, time, work that grows with the data. It runs on the smallest input that still shows the defect, on
+  data the test builds, never on a deployment's numbers. If even that takes minutes, it runs in the scheduled
+  run. "It shows only at production volume" no longer excuses a fix from its test.
+- **Every outcome of one action is asserted in the one test that runs it** (`test-principles`, AAA rule 3).
+  A second test that repeats the same setup and run to check another outcome is not written. The flat
+  entrypoint template now checks the rows, the result and the request in one test instead of two
+  (`flat-test-entrypoint`).
+- **An enum's values are pinned only where no other test already checks them** (`hex-test-domain`). That
+  means where they are stored, sent or received and neither the schema test at head nor a test at the
+  service's edge sees a renamed value. The test that an unknown value is refused is gone: it tested the
+  standard library. Rules after it are renumbered, 14–19 to 13–18.
+- **Smaller trims in the hexagonal and flat test skills.** The application-handler fakes no longer record
+  `updated` calls, because reading the value back already catches a handler that never saves. A separate
+  `test_app_constructs.py` is no longer written beside the operation walk, which already builds the app. The
+  flat service-client template checks its one error branch with one status, not four.
+- **An anonymous caller's `401` is proven once for the app, never per route.** The testing pyramid in
+  `test-principles` now names `hex-test-restapi-auth` as that check's owner.
+- **A spec's key names one spec on the mainline** (`delivery-spec` rule 11). Where two branches take the same
+  key, the change that lands later renames its own spec and its references to it. A duplicate already on the
+  mainline is no precedent.
+
 ## 0.49.0 — 2026-12-13
 
 Plugin versions in this release: `pyhouse-universal` 0.33.0 (from 0.32.1); `pyhouse-hex` 0.18.0,
