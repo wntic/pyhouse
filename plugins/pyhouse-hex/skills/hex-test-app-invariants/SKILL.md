@@ -7,7 +7,7 @@ description: Use when testing a property of the assembled HTTP app itself rather
 
 Consult `test-principles` for the testing constitution. Where this skill contradicts `test-principles`, the constitution wins.
 
-One-shot per project. An HTTP app gets up to four files under `tests/unit/restapi/`, each of which builds the app with `create_app()` and asserts a single global property; a service with no HTTP entrypoint gets only the construct smoke, for its own entrypoint (rule 10). None of them needs to be edited when an endpoint is added or removed. None needs a store, so none waits on the integration suite's containers. An app that declares auth gains one more discovered invariant — every protected route rejects an anonymous caller — which is `hex-test-restapi-auth`'s.
+One-shot per project. An HTTP app gets up to three files under `tests/unit/restapi/`, each of which builds the app with `create_app()` and asserts a single global property; a service with no HTTP entrypoint gets only the construct smoke, for its own entrypoint (rule 10). None of them needs to be edited when an endpoint is added or removed. None needs a store, so none waits on the integration suite's containers. An app that declares auth gains one more discovered invariant — every protected route rejects an anonymous caller — which is `hex-test-restapi-auth`'s.
 
 ## When to use vs. neighbours
 
@@ -23,21 +23,9 @@ One-shot per project. An HTTP app gets up to four files under `tests/unit/restap
 
 ```
 tests/unit/restapi/
-├── test_app_constructs.py                   # always
 ├── test_openapi_advertises_error_codes.py   # always
 ├── test_cors.py                             # only if CORS is configured
 └── test_request_size_limit.py               # only if a size-cap middleware is declared
-```
-
-### `test_app_constructs.py`
-
-```python
-from myapp.restapi.main import create_app
-
-
-def test_app_constructs_and_renders_openapi() -> None:
-    app = create_app()
-    assert app.openapi()["paths"]
 ```
 
 ### `test_openapi_advertises_error_codes.py`
@@ -175,8 +163,8 @@ A health or info endpoint is tested like any endpoint (`hex-test-restapi-endpoin
   cap off the running app rather than freezing them stays the rule, and only the attribute they are read
   from is the framework's.
 - **A framework that generates no API document.** The error-shape check then has nothing to walk and
-  that file is not written. The construct smoke still is, and the CORS preflight and the size-limit
-  probe where the app configures them.
+  that file is not written. The construct smoke then is `test_app_constructs.py` (rule 10), and the
+  CORS preflight and the size-limit probe are written where the app configures them.
 
 ## Rules
 
@@ -190,8 +178,8 @@ Consult `test-principles` for the testing constitution.
 6. **CORS test uses an OPTIONS preflight.** Asserting on a GET response's `Access-Control-Allow-Origin` is a softer test; the preflight is the one browsers actually consult.
 7. **Request-size test uses raw bytes**, not JSON-encoded data, to bypass schema validation and hit the middleware directly. Otherwise the response is `422` (validation) before the middleware sees the body.
 8. **No authenticated client here.** Every test in this skill reads the published document or probes an unauthenticated path. A test here that needs a token is either the auth probe (`hex-test-restapi-auth`) or a per-endpoint concern (`hex-test-restapi-endpoint`).
-9. **Emit only the files the app's features justify.** In an HTTP app, `test_app_constructs.py` and `test_openapi_advertises_error_codes.py` are always produced; `test_cors.py` only where the app configures CORS; and `test_request_size_limit.py` only with a size-cap middleware — a CORS policy and a size cap are deployment choices (`hex-restapi-app`), not defaults every app has. A file whose module-level imports name something the app does not have fails at collection time and takes down the whole `tests/unit/restapi/` package — which is also why the auth probe is `hex-test-restapi-auth`'s and is emitted only by an app that declares auth.
-10. **`test_app_constructs.py` is the always-emitted construct smoke of every HTTP app.** It builds the app with `create_app()` and forces the whole document with `app.openapi()` — sync, no fixtures, no `await`: `create_app` builds the composition root but resolves nothing — the settings check runs at the server's startup, which building the app never reaches (`hex-restapi-app`) — so it reads no environment and opens nothing, and a test needing a fixture would no longer run with no Docker daemon, the environment where the other gates pass and a construct-time dependency gap (`python-multipart`, …) slips through. It is structural (green on freshly laid routes), so every app gets it, auth or not. A service with no HTTP entrypoint keeps the obligation in `tests/unit/test_<entrypoint>_constructs.py`: build the composition root and the entrypoint object as its launcher does, and resolve nothing from the graph, the launcher's startup settings check (`hex-wiring` rule 2) included — resolution reads settings and opens clients, which this layer must not — and write none of the other files.
+9. **Emit only the files the app's features justify.** In an HTTP app, `test_openapi_advertises_error_codes.py` is always produced, and it is the construct smoke (rule 10); `test_cors.py` only where the app configures CORS; and `test_request_size_limit.py` only with a size-cap middleware — a CORS policy and a size cap are deployment choices (`hex-restapi-app`), not defaults every app has. A file whose module-level imports name something the app does not have fails at collection time and takes down the whole `tests/unit/restapi/` package — which is also why the auth probe is `hex-test-restapi-auth`'s and is emitted only by an app that declares auth.
+10. **The construct smoke builds the app with `create_app()` and forces the whole of the document it publishes.** In an app that publishes one, `test_the_walk_found_operations_to_check` is that smoke and no `test_app_constructs.py` is written beside it; a framework that generates no document keeps `test_app_constructs.py`, building the app the same way. Either is sync, no fixtures, no `await`: `create_app` builds the composition root but resolves nothing — the settings check runs at the server's startup, which building the app never reaches (`hex-restapi-app`) — so it reads no environment and opens nothing, and a test needing a fixture would no longer run with no Docker daemon, the environment where the other gates pass and a construct-time dependency gap (`python-multipart`, …) slips through. It is structural (green on freshly laid routes), so every app gets it, auth or not. A service with no HTTP entrypoint keeps the obligation in `tests/unit/test_<entrypoint>_constructs.py`: build the composition root and the entrypoint object as its launcher does, and resolve nothing from the graph, the launcher's startup settings check (`hex-wiring` rule 2) included — resolution reads settings and opens clients, which this layer must not — and write none of the other files.
 
 ## Inlined typing / import rules
 

@@ -1,6 +1,6 @@
 ---
 name: hex-test-domain
-description: Use when testing a domain entity, value object, enum or domain service with stdlib, `pytest` and `myapp.domain` — no IO, no fixtures, no container, and an orchestrator service run on the in-memory fake of its port. Covers identity equality, one test per invariant and the pinned member set of an enum whose values are stored, sent or received; a frozen value object with neither an invariant nor a normalized equality gets no test file at all. Not for writing the domain object itself — `hex-domain-model` or `hex-domain-service`.
+description: Use when testing a domain entity, value object, enum or domain service with stdlib, `pytest` and `myapp.domain` — no IO, no fixtures, no container, and an orchestrator service run on the in-memory fake of its port. Covers identity equality, one test per invariant and the pinned member set of an enum whose values are stored, sent or received and checked by no other test; a frozen value object with neither an invariant nor a normalized equality gets no test file at all. Not for writing the domain object itself — `hex-domain-model` or `hex-domain-service`.
 ---
 
 # Hex Test — Domain
@@ -29,8 +29,9 @@ Inside this skill, by what is under test:
 
 - A `@dataclass` entity with UUID identity → **Entity**.
 - A frozen value object **with** `__post_init__` invariants or a normalized equality → **Value object**.
-- A `StrEnum` / `Enum` whose values are stored, sent or received → **Enum**; one whose values never
-  cross the process's edge takes no test of them (rule 11).
+- A `StrEnum` / `Enum` whose values are stored, sent or received and checked by no other test →
+  **Enum**; one whose values never cross the process's edge, or that another test already pins, takes
+  no test of them (rule 11).
 - A domain service with injected protocols, or the module-level function a pure transformation takes
   instead of a class (`hex-domain-service`) → **Domain service**.
 
@@ -40,7 +41,8 @@ object the module holds — `foo.py` → `test_foo.py`, `foo_status.py` → `tes
 `foo_uniqueness_service.py` → `test_foo_uniqueness_service.py`. The file name adds no suffix the
 module name does not already carry.
 
-The enum below is `FooStatus`, a `StrEnum` of `ALPHA` and `BETA` whose values are stored.
+The enum below is `FooStatus`, a `StrEnum` of `ALPHA` and `BETA` whose values are sent to a consumer
+and checked by no other test.
 
 ### Entity — standard
 
@@ -100,20 +102,15 @@ A value object that stores a raw input beside its normalized form and compares b
 (`hex-domain-model`) adds one equality test: two instances with the same normalized field and different
 raw inputs are equal and hash alike (rule 9).
 
-### Enum — values plus rejection
+### Enum — values
 
 ```python
-import pytest
-
 from myapp.domain.foos import FooStatus
 
 
 def test_values() -> None:
     assert FooStatus.ALPHA == "ALPHA"
     assert FooStatus.BETA == "BETA"
-
-    with pytest.raises(ValueError, match="GAMMA"):
-        FooStatus("GAMMA")
 ```
 
 An enum may carry a pure method over its own values; its test adds that method at, above and below
@@ -157,7 +154,7 @@ async def test_assert_name_available_passes_when_free() -> None:
    work. Async configuration and markers → `test-principles`.
 2. The no-mocks contract — no `MagicMock` or `AsyncMock` → `test-principles`. The domain has no IO to
    stub, and where a stand-in is needed (a service's injected protocol) it is hand-written — the port's
-   fake, or a class for a narrow protocol (rule 15).
+   fake, or a class for a narrow protocol (rule 14).
 3. Test what the author wrote, never what the data model already guarantees → `test-principles`, assert
    strength. In the domain that means the constructor's invariants, the computed properties and the
    methods, and never the equality, hash or immutability a frozen `@dataclass` supplies — nor log
@@ -192,24 +189,24 @@ async def test_assert_name_available_passes_when_free() -> None:
 
 ### Enum
 
-11. **Where the enum's values cross the process's edge — stored, sent or received — pin every member
-    with an explicit assertion**, one line each. Rows already stored, and clients and senders already
-    deployed, keep the old string even when the repository renames it everywhere at once, so a silent
-    rename must break the test (`test-principles`, *What earns a test*). An enum whose values never
-    cross that edge gets no test of them: a renamed member fails loudly where the code names it, and a
-    changed value is read by nothing.
+11. **Where the enum's values cross the process's edge — stored, sent or received — and no other test
+    the suite runs reds on a changed value, pin every member with an explicit assertion**, one line
+    each. Rows already stored, and clients and senders already deployed, keep the old string even when
+    the repository renames it everywhere at once (`test-principles`, *What earns a test*). A stored enum
+    whose constraint the schema builds from it (`persistence` rule 11) is already compared at head
+    where the suite has the test at head `persistence` rule 20 asks for, and an enum each of whose
+    members a test at the service's edge — an endpoint's, a consumer's — sends or asserts by its
+    literal is already pinned there; neither takes a test here. An enum whose values never cross that
+    edge gets no test of them: a renamed member fails loudly where the code names it, and a changed
+    value is read by nothing.
 12. **Never loop over members.** `for member in FooStatus: assert member.value == member.name` masks the very bug it
     looks like it catches — a renamed value still passes.
-13. **A pinned enum's test always includes the unknown-value rejection**:
-    `with pytest.raises(ValueError, match="<unknown>"): FooStatus("<unknown>")` proves the enum is
-    closed — the value in the message is the only thing distinguishing the failure (`test-principles`
-    *Assert strength* recipe 6).
-14. **One `test_*` per pure-logic method**, named after the method, asserting every relevant
+13. **One `test_*` per pure-logic method**, named after the method, asserting every relevant
     input/output pair; a boolean is asserted as `test-principles` states (`is True` / `is False`).
 
 ### Domain service
 
-15. **An orchestrator runs on the fake of the port it takes.** A service that takes the whole
+14. **An orchestrator runs on the fake of the port it takes.** A service that takes the whole
     repository port (`IFooRepository`) is built on `FakeFooRepository` from `tests.unit.fakes`
     (`hex-test-application-handler`): under a strict type checker a stand-in must satisfy the whole
     protocol, and that fake already does, with the real adapter's exception contract. A minimal inline
@@ -217,12 +214,12 @@ async def test_assert_name_available_passes_when_free() -> None:
     calls — it then implements that protocol and nothing more, which keeps the narrow dependency
     surface visible. Where that fake does not exist yet, write it first under
     `hex-test-application-handler` (its `FAKES.md`).
-16. **The `_service(...)` factory returns the constructed service**, hiding the collaborator plumbing
+15. **The `_service(...)` factory returns the constructed service**, hiding the collaborator plumbing
     from each test body.
-17. **One `test_*` per behaviour of each method**, named so the test name *is* the behaviour's one-line statement —
+16. **One `test_*` per behaviour of each method**, named so the test name *is* the behaviour's one-line statement —
     `test_assert_name_available_raises_when_taken`, `test_assert_name_available_passes_when_free`.
-18. **A domain function is called directly.** It has no instance to construct, share or fake.
-19. **A normalizing function has `test_idempotent`** — parametrized over a few representative inputs,
+17. **A domain function is called directly.** It has no instance to construct, share or fake.
+18. **A normalizing function has `test_idempotent`** — parametrized over a few representative inputs,
     asserting `f(f(x)) == f(x)`, one reported case per input (`test-principles`, *When to
     parametrize*). Idempotence is part of the normalization contract.
 

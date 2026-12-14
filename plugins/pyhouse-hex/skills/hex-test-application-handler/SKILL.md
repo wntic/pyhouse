@@ -88,7 +88,6 @@ async def test_partial_update_leaves_unspecified_fields_untouched() -> None:
     stored = await repository.get_by_id(foo_id)
     assert stored.name == "beta"
     assert stored.note == "kept"  # not given on the command, so left as it was
-    assert repository.updated == [foo_id]
 
 
 async def test_update_unknown_id_raises_not_found() -> None:
@@ -204,7 +203,7 @@ Consult `test-principles` for the testing constitution, `naming` for names, `pyt
 
 The recipes that hold for any test — assert a survivor rather than an empty result, seed a second row where one cannot prove scoping, pick a non-constant input for an echoed field, assert no side effect on a reject path, exercise a non-boundary case as well as the boundary, and expect the narrowest class on a raise path — are `test-principles`'. One is specific to a handler driven through in-memory fakes:
 
-- **Pin PERSISTED state, not the in-memory entity.** Assert the write happened via the fake's `updated` call-record (`assert repository.updated == [id]`) AND read the value back (`(await repository.get_by_id(id)).name == "beta"`). The fake returns a COPY and records updates (the `Fakes` rules below), so a body that mutates the entity but never calls `update()` **reds**. Asserting on the entity object the handler mutated in place pins nothing (it observes the in-memory mutation, not the persist).
+- **Pin PERSISTED state, not the in-memory entity.** Read the value back through the fake (`(await repository.get_by_id(id)).name == "beta"`), never off the entity the handler mutated: the fake stores and returns copies (Fakes rule 9), so a body that mutates the entity and never calls `update()` reds on the read-back alone.
 
 ### Coverage checklist (one `test_*` per case — `test-principles` owns when not to parametrize)
 
@@ -285,9 +284,9 @@ class _RaiseUpstreamFooRepository(FakeFooRepository):
         raise UpstreamError("the datastore could not complete the operation", {"id": str(foo.id)})
 ```
 
-Call records — `updated`, a capability fake's call list, a storage fake's `uploads` / `deletes` — observe; they never inject failure.
+Call records — a capability fake's call list, a storage fake's `uploads` / `deletes` — observe; they never inject failure.
 
-9. **Never hand back the object the caller passed in — copy on write and on read, and record every `update()`.** The real repository round-trips through the database: a mutation is persisted **only** by an explicit `update()`, and a later read returns the persisted row, not the caller's object. A fake that stores and returns the same instance aliases it, so a handler that mutates the entity **in place and never calls `update()`** still sees its change on the next read — the mutate-but-never-persist bug passes green and no persistence assertion can pin it. So copy on write (`self._store[id] = replace(foo)`) and on read (`return replace(self._store[id])`) — a shallow copy via `dataclasses.replace`, deep only when a field is itself mutable and the test mutates through it — and keep an `updated: list[UUID]` call record.
+9. **Never hand back the object the caller passed in — copy on write and on read.** The real repository round-trips through the database: a mutation is persisted **only** by an explicit `update()`, and a later read returns the persisted row, not the caller's object. A fake that stores and returns the same instance aliases it, so a handler that mutates the entity **in place and never calls `update()`** still sees its change on the next read — the mutate-but-never-persist bug passes green and no persistence assertion can pin it. So copy on write (`self._store[id] = replace(foo)`) and on read (`return replace(self._store[id])`) — a shallow copy via `dataclasses.replace`, deep only when a field is itself mutable and the test mutates through it.
 10. **A handler that takes a unit of work is tested with a fake unit of work** that hands out the fake repositories and records whether it committed. Writes made through it are visible *outside* the unit of work only on commit — inside it, reads see its own writes, as the real session does — and leaving the block without a commit discards them. The test asserts that the writes read back from outside the unit of work only once it has committed, and that an exception raised inside the block leaves nothing committed — a fake whose repositories write straight through passes a handler that never commits, or commits half its writes before failing.
 11. **The fake declares exactly the methods its port declares**; a narrower port gets a narrower fake, and the list, count and conflict branches go with the methods that need them.
 

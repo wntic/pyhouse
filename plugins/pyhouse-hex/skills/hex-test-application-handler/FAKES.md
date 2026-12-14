@@ -28,7 +28,6 @@ class FakeFooRepository:
     def __init__(self, items: list[Foo] | None = None) -> None:
         # Store DETACHED copies; never alias the caller's instances.
         self._store: dict[UUID, Foo] = {foo.id: replace(foo) for foo in (items or [])}
-        self.updated: list[UUID] = []  # call record — ids passed to update(), in order
 
     # only where the port lists
     async def list(self, *, filter: FooListFilter) -> Sequence[Foo]:
@@ -83,7 +82,6 @@ class FakeFooRepository:
                 {"field": "name", "constraint": "uq_foos_name"},  # "constraint" only with a relational adapter
             )
         self._store[foo.id] = replace(foo)
-        self.updated.append(foo.id)  # so a "mutate-but-never-persist" handler is observably caught
 
     async def delete(self, id: UUID) -> None:
         if id not in self._store:
