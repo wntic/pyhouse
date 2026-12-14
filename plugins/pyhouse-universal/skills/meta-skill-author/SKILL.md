@@ -85,8 +85,11 @@ instead.
 - **The listing has a total budget, a share of the context window** (1% by default,
   `skillListingBudgetFraction`), measured at 30,000 characters. Past it, the least-invoked skills'
   descriptions are dropped and only their names kept. This catalogue's descriptions come to ~41,600
-  characters, ~780 a skill, more than the default holds, so some are listed by name alone; which skill
-  loads was measured not to change with the budget.
+  characters, ~780 a skill, more than the default holds, so some are listed by name alone — and a skill
+  never invoked stays among them. In one repository, before its budget was raised, none of the eight
+  `hex-test-*` skills carried its description in 833 listings, and of 21 agents writing that service's
+  tests one loaded any of them, counted from the initial skill listings and Skill calls in that
+  repository's session transcripts.
 - Truncation is from the end, so **the trigger leads**. A description that does not fit is rewritten as
   complete sentences to fit, never cut mid-sentence.
 

@@ -29,8 +29,10 @@ that decide it. "Tests pass" without them is not a result.
    Load `delivery-spec` too: it says which of the spec's sections you may refine and which you may not.
 3. Read the repository's agent instructions. Where a section names which skill governs which kind of
    work, load each skill whose work this step does, before doing it; where none does, load each
-   installed skill whose description matches the code you are about to write. Keep the list: a skill
-   the instructions name for this work that you did not load goes in your report.
+   installed skill whose description matches the code you are about to write. Before writing or
+   changing a test file, load too the installed skill the project's test rules name for its kind, where
+   they name one — `test-principles`, where installed, names a family's test skill for most kinds. Keep
+   the list: a skill the instructions name for this work that you did not load goes in your report.
 4. Read the code the change touches before writing — its callers, the patterns around it, what already
    exists.
 

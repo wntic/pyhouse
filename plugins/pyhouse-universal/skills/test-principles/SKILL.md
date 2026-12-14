@@ -21,8 +21,16 @@ complete.
 
 - Adding or changing any test → this skill **and** the skill that owns that test file; this one is
   reference-only and produces no file.
-- Domain unit tests → `hex-test-domain`.
-- Handler tests and protocol fakes → `hex-test-application-handler`.
+- In a hexagonal service: domain unit tests → `hex-test-domain`; handler tests and protocol fakes →
+  `hex-test-application-handler`; a repository's test against the real store →
+  `hex-test-repository-contract`; an adapter behind a capability port → `hex-test-capability-adapter`;
+  a REST endpoint's test → `hex-test-restapi-endpoint`, and where the app authenticates, its auth
+  fixtures and the probe that every route refuses an anonymous caller → `hex-test-restapi-auth`; a
+  property of the whole app, or any entrypoint's construct smoke → `hex-test-app-invariants`.
+- In a flat service: the data-access package against the real store → `flat-test-persistence`; an
+  external service's HTTP client → `flat-test-service-client`; the trigger and the work it runs, an
+  HTTP route in front of that work included → `flat-test-entrypoint`.
+- In a project of neither family no skill owns the test file; this one is the whole rule.
 - **Where a fixture lives is this skill's rule; the fixture file is not.** A distribution's
   `tests/integration/conftest.py`, its containers and isolation fixtures, and the shared plugin module
   several members load → the family's integration-setup skill — `hex-test-integration-setup` for a
