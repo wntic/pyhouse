@@ -5269,3 +5269,39 @@ old one caught. **Reverse by:** removing the line under D237's heading, and rest
 `flat-test-entrypoint`, `flat-test-service-client`, `skills/README.md`, `CONVENTIONS.md` and `.claude/backlog.md`
 (item 149, and the book check items 151, 154 and 158 cite) from the parent of the first of this change's commits,
 the one that rewrote `test-principles`.
+
+### D261 — A test file's owning skill is loaded before the test is written: backlog 164 done
+Taken by the maintainer (2026-12-15), from backlog item 164. In one team's hexagonal service, whose suite broke rules
+only the hex test skills state, agents wrote the tests with `test-principles` loaded and the skill that owns the
+file not. The transcripts on the maintainer's machine, 2026-11-16 to 12-14, show two causes:
+
+- The skill listing overran its budget. That repository set `skillListingBudgetFraction` only on 2026-12-07; before
+  then none of the eight `hex-test-*` skills carried its description in any of 833 initial listings, while
+  `test-principles` carried it in all of them. Claude Code keeps the descriptions of the skills invoked most, so a
+  skill never loaded stays undescribed and is not loaded. All 21 agents that wrote the hex service's tests ran
+  before that date; 18 loaded `test-principles`, one a hex test skill. D205's step answers this cause. D178's
+  finding, which D205 kept, that which skill loads does not depend on the budget, held for D178's prompts and does
+  not hold for a skill never invoked; `meta-skill-author`'s *Length* now states the second, in place of the first.
+- Nothing the agent acted on named the owner. `delivery-implementer`, which ran 19 of the 21, names
+  `test-principles` by name. `test-principles` names every family test skill in its pyramid's Bindings column,
+  but its neighbour list named three, and one agent of 18 went on to an owner. A described skill is not enough
+  either: the flat test skills, partly described before 2026-12-07 and always after, were loaded by about 7 of 50
+  agents writing flat tests before and 3 of 21 after.
+
+So `delivery-implementer`'s *Before any step* step 3 now loads, before a test file is written or changed, the
+installed skill the project's test rules name for its kind, where they name one; it sits there and not in build
+step 2 because a fix's regression test and the fix round write tests too. It names `test-principles` only where
+installed, as the plugin's other rules do. `test-principles`' neighbour list routes each kind of test file to its
+owner, grouped by family — a flat service's HTTP route to `flat-test-entrypoint`, never to the hex endpoint skill —
+and says that in a project of neither family no skill owns the file.
+
+Not done: moving the owner skills' rules into `test-principles`, which item 164 named as the other way. D260 had
+just moved the two that mattered most — a process per test, and the probe of every route — or named their owner
+there. Not measured: whether the implementer now loads the owners; the hex service's tests are mostly written on
+another machine since 2026-12-07.
+
+**It worked if** the next count shows the owning family test skill loaded by agents that write a family service's
+tests, the hex one included.
+
+**Reverse by:** restoring `delivery-implementer.md`'s step 3 and `test-principles`' *When to use vs. neighbours*
+from the parent of this change's first commit, and item 164 in `.claude/backlog.md`.
