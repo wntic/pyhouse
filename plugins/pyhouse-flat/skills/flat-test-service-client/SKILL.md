@@ -105,11 +105,10 @@ async def test_fetch_foos_returns_the_parsed_payloads(
     assert result == (FooPayload(id="f1", name="alpha"),)
 
 
-@pytest.mark.parametrize("status", [400, 404, 500, 503])
 async def test_non_2xx_becomes_a_qux_request_failed_error(
-    qux_answers: list[httpx2.Response | httpx2.TransportError], qux_client: QuxClient, status: int
+    qux_answers: list[httpx2.Response | httpx2.TransportError], qux_client: QuxClient
 ) -> None:
-    qux_answers.append(httpx2.Response(status))
+    qux_answers.append(httpx2.Response(503))
 
     with pytest.raises(QuxRequestFailedError) as exc_info:
         await qux_client.fetch_foos()

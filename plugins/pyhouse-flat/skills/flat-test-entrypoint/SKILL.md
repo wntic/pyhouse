@@ -55,7 +55,7 @@ from myapp.schemas import FooSyncResult
 _TWO_FOOS = {"items": [{"id": "alpha", "name": "a"}, {"id": "beta", "name": "b"}]}
 
 
-async def test_a_run_records_what_it_fetched(
+async def test_a_run_records_and_reports_what_it_fetched(
     qux_requests: list[httpx2.Request],
     qux_answers: list[httpx2.Response | httpx2.TransportError],
     qux_client: QuxClient,
@@ -64,12 +64,13 @@ async def test_a_run_records_what_it_fetched(
 ) -> None:
     qux_answers.append(httpx2.Response(200, json=_TWO_FOOS))
 
-    await sync_foos(qux_client, FooRepository(engine))
+    result = await sync_foos(qux_client, FooRepository(engine))
 
     query = select(foo_table.c.external_id, foo_table.c.name).order_by(foo_table.c.external_id)
     rows = (await connection.execute(query)).all()
     assert [(request.method, request.url.path) for request in qux_requests] == [("GET", "/foos")]
     assert [tuple(row) for row in rows] == [("alpha", "a"), ("beta", "b")]
+    assert result == FooSyncResult(fetched_count=2)
 
 
 async def test_a_second_run_over_the_same_batch_writes_no_duplicates(
@@ -86,31 +87,18 @@ async def test_a_second_run_over_the_same_batch_writes_no_duplicates(
     query = select(foo_table.c.external_id, foo_table.c.name).order_by(foo_table.c.external_id)
     rows = (await connection.execute(query)).all()
     assert [tuple(row) for row in rows] == [("alpha", "a"), ("beta", "b")]
-
-
-async def test_a_run_reports_what_it_fetched(
-    qux_requests: list[httpx2.Request],
-    qux_answers: list[httpx2.Response | httpx2.TransportError],
-    qux_client: QuxClient,
-    engine: AsyncEngine,
-) -> None:
-    qux_answers.append(httpx2.Response(200, json=_TWO_FOOS))
-
-    result = await sync_foos(qux_client, FooRepository(engine))
-
-    assert [(request.method, request.url.path) for request in qux_requests] == [("GET", "/foos")]
-    assert result == FooSyncResult(fetched_count=2)
 ```
 
 The idempotence test is the one worth writing first. A service that runs on a schedule over a feed that
-mostly repeats has "the second run over the same batch adds no row" as its central behaviour, and it
-is the one a wrong conflict-column list breaks. It compares the values the input determines, not a
-count, so a second run that rewrites one fails too.
+mostly repeats has "the second run over the same batch adds no row" as its central behaviour, and the
+test catches what the repository's own upsert test cannot: a run that derives a different key from the
+same input, or writes through a method that does not resolve the conflict. It compares the values the
+input determines, not a count, so a second run that rewrites one fails too.
 
-The aggregate test matters because that return value is what the trigger reports — a payload, a stored
-summary, or the loop's own log line: a body that writes the right rows while reporting the wrong counts
-fails silently everywhere a human is looking. An aggregate that is constant for its input is not
-asserted.
+The aggregate is asserted beside the rows because that return value is what the trigger reports — a
+payload, a stored summary, or the loop's own log line: a body that writes the right rows while reporting
+the wrong counts fails silently everywhere a human is looking. An aggregate that is constant for its input
+is not asserted.
 
 **A framework wrapper's two tests (rule 4)** run through the harness the framework ships for invoking
 one unit in-process — no worker, no broker, no scheduler — and take the fixtures the work's own tests
@@ -157,7 +145,8 @@ connections to it.
    with neither, the requests its stubbed transports recorded. A run that logged `"ok"` and left nothing must fail. Rows the run
    reads, or a record it must meet already stored, are arranged committed before it runs
    (`flat-test-integration-setup`, `connection`). Rows arranged on `connection` are invisible to a run that opens
-   its own connection, and a write by the run to the same key waits on their lock until teardown.
+   its own connection, and a write by the run to the same key waits on their lock until teardown. Every outcome of one run is
+   asserted in the one test that runs it (`test-principles`, *AAA structure* rule 3).
 4. **A wrapper test proves the wrapper, not the body — two tests.** One drives the trigger and asserts
    the work's effect (rule 3), which proves the wrapper reaches the work; the other forces a failure of
    the work and asserts it arrives at the trigger's error surface as its catalogue code, carrying the
