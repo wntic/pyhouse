@@ -59,7 +59,10 @@ that decide it. "Tests pass" without them is not a result.
    no test and is returned as a question with that reason. The person decides; none is dropped
    silently. Where such a text is the only guard of a silent mistake, the test compares the two sources
    that must agree rather than restating one, and where the other lies outside the repository — rows
-   already stored, clients already deployed, senders already running — it pins the value they hold.
+   already stored, clients already deployed, senders already running — it pins the value they hold. A
+   listed entry the program does not read, or that another owner holds — a deployment's values, a
+   pipeline's file, alert rules — earns no test either, since it is checked where it lives, and is
+   returned as a question the same way.
 3. Run them. Each must fail on an assertion or on the not-implemented marker. One that fails to build,
    load or set up is broken: fix it. One that passes already proves nothing about the change: rewrite it
    until it would fail on a wrong implementation, or report why it cannot.

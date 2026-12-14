@@ -1,6 +1,6 @@
 ---
 name: test-principles
-description: Use when writing or changing tests in any Python project and the question is a rule rather than a file — the layer budgets, where tests and shared fixtures sit and what may be autouse, fixture versus module-level builder, the substitution ladder and no-mocks contract, what earns a test whatever a spec lists, assert strength and literal expected values, intercepting HTTP, what a test against a real datastore pins, reliability, and the failing test a defect's fix starts with. Holds for a service, a library or a CLI tool alike. The fixture files a family lays are `hex-test-integration-setup`'s or `flat-test-integration-setup`'s. - Also when fixing a defect or a bug, before the fix is written, or when moving tests out of the gate a change passes or into a scheduled run.
+description: Use when writing or changing tests in any Python project and the question is a rule rather than a file — the layer budgets and the fast, reliable tests the gate a change passes holds, where tests and shared fixtures sit and what may be autouse, fixture versus module-level builder, a costly process started once per test process, the substitution ladder and no-mocks contract, what earns a test whatever a spec lists, assert strength and literal expected values, intercepting HTTP, what a test against a real datastore pins, reliability, and the failing test a defect's fix starts with. Holds for a service, a library or a CLI tool alike. The fixture files a family lays are `hex-test-integration-setup`'s or `flat-test-integration-setup`'s. - Also when fixing a defect or a bug, before the fix is written, or when moving tests out of the gate a change passes or into a scheduled run.
 ---
 
 # Test — Principles (reference)
@@ -70,7 +70,7 @@ not its identity. A project in neither family has the same layers and writes the
 | Wiring smoke | nothing, but nothing out-of-process is reached either | the object graph, constructed the way the entrypoint constructs it | construct-time wiring and framework dependencies the type, lint and unit layers all miss; a generated schema's build, where the entrypoint generates one | < 100 ms | `hex-test-app-invariants` (in `pyhouse-hex`); elsewhere the project writes it where its entrypoint builds an object graph |
 | Datastore contract | nothing — a real store, started and disposed by the suite | the driver, the schema, the statements | constraint behaviour and generated constraint names, conflict and upsert semantics, cascades, returned and auto-updated values, driver-error translation, chunking where a write batches | < 500 ms | `hex-test-repository-contract`, `flat-test-persistence` |
 | Entrypoint | nothing, or only the transport beneath a remote dependency | the entrypoint driven the way a caller drives it, with its real dependencies | dispatch and routing, dependency wiring, input and output validation, the run wired end to end; where the entrypoint authenticates, role gating and tenancy scoping | < 1 s, or < 2 s with a real datastore behind it | `hex-test-restapi-endpoint` (with `hex-test-restapi-auth`), `flat-test-entrypoint` |
-| Surface invariant | nothing — the surface is enumerated from the running program | the program's own declared surface | global properties no single test owns — every error code the published contract advertises carrying the program's one error shape, every protected route refusing an anonymous caller, cross-origin and request-size policy | < 500 ms | `hex-test-app-invariants` |
+| Surface invariant | nothing — the surface is enumerated from the running program | the program's own declared surface | global properties no single test owns — every error code the published contract advertises carrying the program's one error shape, every protected route refusing an anonymous or untrusted caller, which no route test repeats, cross-origin and request-size policy | < 500 ms | `hex-test-app-invariants`, and `hex-test-restapi-auth` for the anonymous and untrusted caller |
 | Architecture | everything — nothing runs | the source tree, read as text | static "no X in layer Y" invariants | < 100 ms | `test-architecture-rule` |
 
 **A project has the layers its subject has, and writes no others.** One with no datastore has no
@@ -87,12 +87,20 @@ test below already reds on each (*What earns a test*). A mapping several subject
 translator under a store's methods, one error handler turning every error into a status — is proven
 once, not once for each subject.
 
-The shape is the goal: **fast layers run on every save; slow layers run on every commit; the slowest
-layers run in CI.** If a pure unit test starts touching IO, or a datastore test starts constructing the
-entrypoint, the layer is leaking and the speed budget is gone. **Every test runs in a check whose failure
-someone sees** — the gate a change passes or a scheduled run whose failure reaches a person, for instance;
-one no such check runs is deleted or moved into one, since it costs every change that keeps it and guards
-nothing.
+The shape is the goal: **a layer's budget is also what admits a test to the gate a change passes, which
+holds only fast, reliable tests.** If a pure unit test starts touching IO, or a datastore test starts
+constructing the entrypoint, the layer is leaking and the speed budget is gone. A test that runs far past
+its layer's budget — seconds where the budget is milliseconds, a minute at all — is first made cheaper
+where it can be: a smaller input, a fixture it does not use dropped, a process shared (*Fixture scope
+rules*). Otherwise it leaves the gate for a scheduled run, never deleted for its cost alone: a mark on it,
+registered once in the runner's configuration, keeps it out of the gate and in the scheduled run, since
+the gate's command deselects it and the scheduled run selects it (`-m "not <mark>"` and `-m <mark>`
+under this binding). Where the project has no scheduled run,
+the test stays in the gate and the change asks the person for one; no run is invented. That
+mark selects the run, not the layer, which is still where the test sits (reliability rule 7). **Every
+test runs in a check whose failure someone sees** — the gate a change passes or a scheduled run whose
+failure reaches a person, for instance; one no such check runs is deleted or moved into one, since it
+costs every change that keeps it and guards nothing.
 
 ### Where tests and fixtures sit
 
@@ -129,8 +137,11 @@ nothing.
 ### Fixture scope rules
 
 - **Session scope** — what is expensive to construct and stateless across tests: a container, an
-  engine or pool, a long-lived client, the schema setup and the guard in front of it. A feature the
-  project does not have contributes none.
+  engine or pool, a long-lived client, a process the suite starts — a server, a runtime's test
+  server — and the schema setup and the guard in front of it; under a runner that splits the suite
+  across processes, once per process. A test takes such a process of its own only where it asserts
+  what the process does as it starts, counts or reads what one process holds, or changes the
+  process's environment or its state. A feature the project does not have contributes none.
 - **Function scope** — everything else: every isolation handle, every per-test namespace, every
   row factory, every client over a stubbed transport. Per-test rows are non-negotiable: rollback or
   wipe isolation requires them.
@@ -193,7 +204,7 @@ Rules:
 
 1. **Blank lines separate the three blocks.** Comments follow `python-style`.
 2. **One Act per test.** If a test calls the subject twice, the first call is part of Arrange (setup) for an assertion about the second. When in doubt, split into two tests.
-3. **One assertion subject per test.** Multiple `assert` statements that all check the same returned object are fine (`assert stored.name == "alpha"; assert stored.created_at >= ...`). Multiple assertions across different objects often means two tests in one.
+3. **One act, every outcome of it in one test.** Every outcome of the one act — the value it returns, the rows it wrote, a record it left, a lock it released — is asserted in the test that runs it. A second test that repeats the same arrangement and act to assert another of its outcomes is not written: it pays the whole act again and catches nothing the first does not. An outcome of a second act belongs to a second test (rule 2).
 4. **Arrange constructs valid state.** Don't write defensive `try/except` in Arrange — if the setup fails, the test fails, and that's the right outcome.
 
 ### What earns a test
@@ -201,15 +212,18 @@ Rules:
 **A test is written for a defect of the program its author can name, and is kept where that mistake would
 pass silently or do harm in production.** One is not written where the mistake fails loudly before the
 change ships — the type check, the build or another test the suite already runs reds on it; a crash once
-deployed is not loud — nor where its only failure would be an edit of the text the test copies, whatever a
-spec or a plan lists: such an entry is declined, with the reason. A copied text — a configuration, a
-statement of the schema, a list of names, a value — is still often the one guard of a silent mistake: a
-deploy that must not roll back once its migration ran, a secret never overwritten with an empty value, the
-metric name an alert reads, a value stored or sent that nothing else checks. There the test compares the
-two sources that must agree — the settings against the deployment's values, a code against the published
-schema, an enum against the constraint that stores it — rather than restating one of them; where the other
-source lies outside the repository — rows already stored, clients already deployed, senders already
-running — it pins the value they hold.
+deployed is not loud — nor where its only failure would be an edit of the text the test copies — a
+configuration, a statement of the schema, a list of names, the absence of something removed — whatever a
+spec or a plan lists. Such an entry is declined, with the reason. **Nor is one written for what the program does not
+read or another owner holds** — a deployment's values, a pipeline's file, alert rules: those are checked
+where they live, and the configuration the program reads is checked by the program, which builds it at
+start and refuses to run without it (`python-settings` rule 13). A text the program reads and the
+repository holds is still often the one guard of a silent mistake — a data file it ships, an enum it
+stores, a code it publishes, a value stored or sent that nothing else checks. There the test compares the
+two sources that must agree — each shipped file through the program's own loader and checks, a code
+against the published schema, an enum against the constraint that stores it — rather than restating one of
+them; where the other source lies outside the repository — rows already stored, clients already deployed,
+senders already running — it pins the value they hold.
 
 ### Assert strength — pin the contract, not a coincidence
 
@@ -410,9 +424,11 @@ of these binds follows the store's properties (`persistence`, *Which rules bind*
 7. **Where a test sits is what decides which layer it belongs to — not a tag on it, and not a tag on
    its event loop.** A test under `unit/` is a unit test because of where it is, and where the suite
    has async tests, async-ness is declared once for the project rather than per function. Two tags can
-   disagree with the tree; one tree cannot disagree with itself. Under this binding that means no
-   `@pytest.mark.integration`, and where the suite has async tests no `@pytest.mark.asyncio`, with
-   `pytest-asyncio` in auto mode declared once in `pyproject.toml`.
+   disagree with the tree; one tree cannot disagree with itself. A mark that chooses which run takes a
+   test — the gate or a scheduled one (*The testing pyramid*) — selects the run, not the layer, and is
+   not such a tag. Under this binding that means no `@pytest.mark.integration`, and where the suite
+   has async tests no `@pytest.mark.asyncio`, with `pytest-asyncio` in auto mode declared once in
+   `pyproject.toml`.
 8. **A warning is a failure, not a line in the tail of the output.** `[tool.pytest.ini_options]` carries `filterwarnings` with `"error"` as its first entry, so a warning raised anywhere in the run turns the suite red. This is part of what "green" means: no extra command, no second run, nothing anyone has to remember to read.
    The price is that a deprecation from a library the project cannot fix reddens the suite too, so an exception is written as one narrow entry after `"error"` — `"ignore:<message>:<Category>:<module>"`, scoped as tightly as the warning allows — and it carries its reason beside it in a comment: whose warning it is, why the project cannot remove it at the source, and what will retire the entry. An exception without a reason is the rule switched off. A warning raised from the project's own `src/` never goes on that list; it gets fixed. Suppression conventions → `python-style`.
 
@@ -421,11 +437,14 @@ of these binds follows the store's properties (`persistence`, *Which rules bind*
 **A fix to behaviour a test can observe starts with a test that fails on the code being fixed.** It
 fails on the code before the fix, on the defect's own symptom — the wrong value, the error that escaped
 — not on an import or a missing fixture, and the fix turns that same test green. A test never seen
-failing proves nothing about the defect, and a defect fixed with no test is free to come back. Where no
-test inside the suite can reach the defect — it shows only against a real external system, at
-production volume, or in what no test asserts on, such as a log line — the fix's commit message says
-so and names the check that would have caught it (`git-commit-message`, in the `pyhouse-git` plugin,
-where installed) — never a comment in the code or a skipped test.
+failing proves nothing about the defect, and a defect fixed with no test is free to come back. **A defect
+of resources — memory, time, work that grows with the data — gets its test too**, on the smallest input
+that still shows it and on data the test builds, never on a deployment's values; where even that runs for
+minutes, it runs in a scheduled run, not the gate, where the project has one (*The testing pyramid*).
+Where no test inside the suite can reach the defect — it shows only against a real external system, or in
+what no test asserts on, such as a log line — the fix's commit message says so and names the check that would have caught it
+(`git-commit-message`, in the `pyhouse-git` plugin, where installed) — never a comment in the code or a
+skipped test.
 
 ## Hard stops
 
