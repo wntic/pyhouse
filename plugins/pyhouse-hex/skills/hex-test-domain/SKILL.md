@@ -201,8 +201,9 @@ async def test_assert_name_available_passes_when_free() -> None:
     value is read by nothing.
 12. **Never loop over members.** `for member in FooStatus: assert member.value == member.name` masks the very bug it
     looks like it catches — a renamed value still passes.
-13. **One `test_*` per pure-logic method**, named after the method, asserting every relevant
-    input/output pair; a boolean is asserted as `test-principles` states (`is True` / `is False`).
+13. **A pure-logic method is tested by the rule it computes**, each test named for that rule
+    (`test-principles`, *Test naming*), asserting every relevant input/output pair; a boolean is
+    asserted as `test-principles` states (`is True` / `is False`).
 
 ### Domain service
 
