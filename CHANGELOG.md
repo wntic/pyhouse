@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.51.0 — 2026-12-15
+
+Plugin versions in this release: `pyhouse-delivery` 0.15.0 (from 0.14.0), `pyhouse-universal` 0.34.1 (from 0.34.0)
+and `pyhouse-hex` 0.19.1 (from 0.19.0); `pyhouse-flat` 0.16.0, `pyhouse-git` 0.14.0, `pyhouse-secrets` 0.2.0 and
+`pyhouse` 0.5.0 are unchanged.
+
+This release makes the skill that owns a test file reach the agent writing it. Nothing needs changing in a project
+that uses the catalogue. Check that the project's `.claude/settings.json` sets `skillListingBudgetFraction`, as
+`/pyhouse:setup` does: below it, the family test skills are listed without their descriptions, and nothing loads
+them.
+
+### Changed
+
+- **The implementer loads the skill that owns a test file before writing or changing it**
+  (`/pyhouse-delivery:implement`). It used to load only the general test rules, `test-principles` in a Python
+  project, so a hexagonal service's endpoint, auth or repository tests were written without the skill that
+  states their rules. It now also loads the skill those rules name for that kind of test file, where they name
+  one. That holds in every step that touches a test, a fix's regression test and the round of review fixes
+  included.
+
+### Fixed
+
+- **`test-principles` names the owning skill for every kind of test file, by family.** Its list used to name
+  three of them, so an agent that stopped there wrote a repository, adapter, client, endpoint, auth or
+  entrypoint test with no owner loaded. A flat service's HTTP route now goes to `flat-test-entrypoint`, never to
+  the hexagonal endpoint skill. In a project of neither family, such as a library or a CLI tool, no skill owns
+  the test file and `test-principles` alone applies.
+- **A pure-logic method in the hexagonal domain is tested by the rule it computes** (`hex-test-domain`, rule 13),
+  each test named for that rule, as `test-principles` names tests, rather than one test named after the method.
+- **`meta-skill-author` no longer says the listing budget does not change which skill loads.** A skill that is
+  never invoked keeps no description once the budget runs out, so it is not loaded either, and stays that way.
+
 ## 0.50.0 — 2026-12-14
 
 Plugin versions in this release: `pyhouse-universal` 0.34.0 (from 0.33.0), `pyhouse-hex` 0.19.0 (from 0.18.0),
