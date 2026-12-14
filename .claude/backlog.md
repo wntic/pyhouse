@@ -223,6 +223,45 @@ and whether the rules that matter belong in `test-principles` instead, where the
 **Close unbuilt if** the hex test skills prove not needed for what the agents get wrong: their rules that matter
 already sit in `test-principles`.
 
+### 165. Measure what the test fixtures the family skills lay cost per test and per process
+**Proposed** (2026-12-14, by the maintainer, from the candidates D260's review left without evidence). D260 made a
+process the suite starts run once per test process, the lever that took one suite's pipeline from 76 to 40 minutes.
+The same review found other costs a suite may pay on every test or every process, none of them measured:
+
+- `hex-test-integration-setup`: the container graph and the app (`real_app`) built per test; the auth probe taking
+  `real_app` per case, though an anonymous caller never reaches the store; `FLUSHDB` on every test that takes
+  `container`, whatever store its route reaches.
+- `hex-test-app-invariants`: the operation walk building `create_app().openapi()` per case, N+2 builds for N routes.
+- Migrations: the up/down/up round trip in `flat-test-integration-setup`'s fixture running in every worker; the
+  hex `test_migration_round_trip` running the whole chain twice in the gate, which D260's gate rule may move to a
+  scheduled run; Alembic started as a subprocess per worker; a template database cloned per worker instead of
+  migrating each.
+
+The work: time each on a suite laid by the skills (`pytest --durations`, setup against call), the team's one hex
+service and one flat service first. This is a local test run, not a model batch. A cost that is seconds per test,
+or minutes per run, becomes a rule in the owning skill, as D260's did; one in milliseconds closes here. The review
+reports are in the lab's test-suite study, `data/2026-12-14-book-lens/`.
+
+**It worked if** a rule it adds takes measurable time off a suite's run on the runner.
+
+**Close unbuilt if** every item measures in milliseconds per test and seconds per run.
+
+### 166. Whether a flaky test is first read as a possible defect of the program
+**Proposed** (2026-12-14, by the maintainer, from the same review). In an audit of 155 failed jobs across ten
+repositories, 44 failures were flaky tests nobody fixed. Of those looked into, three were defects of the program: a
+cancelled batch that kept its demand, a report with no page, a quadratic delete plan. The rest were "fixed" with a
+longer wait or more slack in the test. *Software Engineering at Google* (ch. 23) reads a flaky test as possibly a
+defect first. `test-principles` has reliability rules on waits and deadlines, but no rule says a flaky test is
+first read as a defect of the program before the test is made more tolerant.
+
+To answer first: how many of the tests "fixed" by more time hid a defect, and whether a catalogue skill was loaded
+in the sessions that fixed them. Only a defect seen this way earns the rule (`meta-skill-author` rule 17).
+
+**It worked if** the next flaky tests agents fix name the program's defect where there is one, rather than only
+widening the test's tolerance.
+
+**Close unbuilt if** the tests made more tolerant hid no defect.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
