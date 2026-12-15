@@ -5324,3 +5324,32 @@ is the cost an earlier study already cut. Neither is a defect an agent was seen 
 
 **Reverse by:** taking item 165 from its text as of the parent of this entry's commit, once a suite laid by the
 skills is seen to spend minutes a run, or seconds a test, on a fixture a skill's template lays.
+
+### D263 — How a service's documentation is written and kept true goes to the team's convention: backlog 158 closed unbuilt
+Taken by the maintainer (2026-12-15). Item 158 asked how a service's documentation is written, kept and divided so
+it stays true, the team's being hard to maintain and quick to go stale. The research read the established approaches
+— *Software Engineering at Google* ch. 10, Evans, Martraire's *Living Documentation*, *Docs for Developers*, Diátaxis,
+C4 and arc42 — and held them against the team's repositories. The largest documents restated the code by hand, an
+API listing and a page list of two to three thousand lines each and component descriptions with tables of constants
+that fell behind the code, and decisions sat in single files of thousands of lines that agents found by searching and
+read as today's design.
+
+What came of it is one test, Martraire's: a document is trusted only where something keeps it true — the code
+produces it or a test compares it with its source, it is dated history that is never edited, or it is short, owned
+and holds nothing that changes often. From it: reference comes from the code and is never retold; one explanation per
+service, of how and why, in a few pages; decisions as ADRs, and the files of decisions written before them taken out
+of the tree rather than archived beside the code; how-tos only for what is not automated; another repository's fact
+pointed at, not copied. It is written in the team's meta-repository's documentation convention, not the catalogue:
+the form of a team's documents is its own agreement, not a rule of Python code, and like D258's practices it belongs
+to the project's orchestration.
+
+A pilot on one service showed what the convention cannot carry alone. The agent that rewrote the documentation
+checked each statement as it wrote, yet an agent that had not written it, reading every statement against the code,
+found six of about 120 wrong and eighteen overstated, most of them guarantees — «never», «once», «only» — the code did
+not enforce. The team's run over its other repositories puts that independent check in its prompt. The catalogue
+gains nothing from it now: `/pyhouse-delivery:change-review` already finds documentation that restates a value a
+change altered.
+
+**Reverse by:** taking item 158 from `.claude/backlog.md` as of the parent of this entry's commit, once a second
+project needs the same documentation rules (then with 162's meta-repository base), or once agents with the catalogue
+installed are seen writing documentation that restates the code.
