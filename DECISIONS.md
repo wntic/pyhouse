@@ -5305,3 +5305,22 @@ tests, the hex one included.
 
 **Reverse by:** restoring `delivery-implementer.md`'s step 3 and `test-principles`' *When to use vs. neighbours*
 from the parent of this change's first commit, and item 164 in `.claude/backlog.md`.
+
+### D262 — No rule on fixture cost beyond D260's: backlog 165 closed unbuilt
+Taken by the maintainer (2026-12-15). Item 165 listed the costs D260's review found a suite may pay per test or per
+process, none measured. They were timed on the team's one hex service and one flat service, in one test process,
+with each fixture's own setup and teardown timed by name and each costly step benchmarked alone. Building the
+dependency container or the app per test took 3–4 ms; flushing a key-value store, microseconds; migrating up, down
+and up again in every worker added about a second over one upgrade, and the hex round trip about two seconds a run
+on a chain of 91 revisions; starting the migration tool as a subprocess, a fifth of a second; cloning a migrated
+template database instead of migrating saved under a second a worker. The dearest, an operation walk that rebuilds
+the OpenAPI document per case, came to about 15 seconds of CPU a run for 68 operations, and neither service has one.
+Every item fell under the item's own close condition: milliseconds a test, seconds a run.
+
+The larger costs found were outside the list: a signing key generated per test by one service's fake identity
+provider, about an eighth of its integration run, and the table wipe after each test, about a twelfth in both. The
+first is one service's choice, with no catalogue template behind it, and was left as a note in the lab; the second
+is the cost an earlier study already cut. Neither is a defect an agent was seen to make for want of a rule.
+
+**Reverse by:** taking item 165 from its text as of the parent of this entry's commit, once a suite laid by the
+skills is seen to spend minutes a run, or seconds a test, on a fixture a skill's template lays.
