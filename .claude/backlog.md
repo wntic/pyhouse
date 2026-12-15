@@ -199,29 +199,6 @@ retro's count.
 
 **Close unbuilt if** the next count shows the misses again with no defect in the tests they wrote.
 
-### 165. Measure what the test fixtures the family skills lay cost per test and per process
-**Proposed** (2026-12-14, by the maintainer, from the candidates D260's review left without evidence). D260 made a
-process the suite starts run once per test process, the lever that took one suite's pipeline from 76 to 40 minutes.
-The same review found other costs a suite may pay on every test or every process, none of them measured:
-
-- `hex-test-integration-setup`: the container graph and the app (`real_app`) built per test; the auth probe taking
-  `real_app` per case, though an anonymous caller never reaches the store; `FLUSHDB` on every test that takes
-  `container`, whatever store its route reaches.
-- `hex-test-app-invariants`: the operation walk building `create_app().openapi()` per case, N+2 builds for N routes.
-- Migrations: the up/down/up round trip in `flat-test-integration-setup`'s fixture running in every worker; the
-  hex `test_migration_round_trip` running the whole chain twice in the gate, which D260's gate rule may move to a
-  scheduled run; Alembic started as a subprocess per worker; a template database cloned per worker instead of
-  migrating each.
-
-The work: time each on a suite laid by the skills (`pytest --durations`, setup against call), the team's one hex
-service and one flat service first. This is a local test run, not a model batch. A cost that is seconds per test,
-or minutes per run, becomes a rule in the owning skill, as D260's did; one in milliseconds closes here. The review
-reports are in the lab's test-suite study, `data/2026-12-14-book-lens/`.
-
-**It worked if** a rule it adds takes measurable time off a suite's run on the runner.
-
-**Close unbuilt if** every item measures in milliseconds per test and seconds per run.
-
 ### 166. Whether a flaky test is first read as a possible defect of the program
 **Proposed** (2026-12-14, by the maintainer, from the same review). In an audit of 155 failed jobs across ten
 repositories, 44 failures were flaky tests nobody fixed. Of those looked into, three were defects of the program: a
@@ -242,4 +219,4 @@ widening the test's tolerance.
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260).
+D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262).
