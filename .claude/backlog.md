@@ -30,41 +30,6 @@ design books they are read against are in. `fluent-python-2nd-edition` and
 and `fundamentals-of-data-engineering`. *On 2026-12-13 none of the three was started; check again before
 starting.*
 
-### 154. An approach for designing applications and systems, backed by the wiki
-**Proposed** (2026-12-12, by the maintainer). The maintainer wants an agreed approach to designing an
-application or a system before its specs: agents or skills that work through a design with the person,
-and that can query the engineering wiki once it is complete so architectural choices rest on the books
-rather than on the model's defaults. An earlier idea of architecture agents or skills was turned down in
-pyhouse (*find that record and its reasons first: a quick search of `DECISIONS.md` and `.lab/external`
-found none*). The maintainer has since allowed the result to live outside pyhouse: a separate marketplace or
-plugin, as long as it is useful.
-
-To answer: what such an approach produces (a design record, contracts, a diagram, see below) and where it
-sits relative to `/pyhouse-delivery:spec` and `architecture-choice`. How would an agent on a team member's
-machine reach the wiki, given that `qmd` runs on this one? And which design sessions on record would it have
-changed?
-
-**Books in the wiki before it starts** (set 2026-12-13; the name is the book's directory in the wiki's
-`raw/books/`, and a book is in once its source page reads `status: ingested`, checked as 151 says). The
-design part waits for `software-architecture-the-hard-parts`, the book on the question a design asks: one
-service or two, who owns the data, a transaction across services. The questions above about what the
-approach produces, where it sits and how the wiki is reached need no book and can be answered first.
-*On 2026-12-13 it was not started; check again before starting.*
-
-`coupling` waits on this item (D253). It answers the question a design asks — one service or two, a module or
-a package, a contract or a shared model — but nothing that designs loads it: design happens in a
-meta-repository's sessions, which load no Python skill, and the one load on record came in a batch an
-implementer took before writing code. Where this item produces a skill or an agent that designs, it loads
-`coupling` and works its three dimensions through each boundary it proposes. The proxy gateway of
-2026-12-02, a separate service proposed with no skill loaded and withdrawn the next day, is the first
-session to replay with it.
-
-Diagrams are this item's, not a rule of their own (D259). Where the approach draws one in a design file, it uses
-Mermaid, the one text notation that renders with no setup on GitHub, the team's GitLab and VS Code, checks it with the
-host's renderer, since one that passed a local renderer once broke on the host and came out too wide to read, and
-draws what one boundary or one scenario turns on, not the whole system. The lab's review of 2026-12-13 on diagrams
-holds the sources.
-
 ### 157. A catalogue for frontend work, and whether the language-free plugins move out
 **Proposed** (2026-12-12, by the maintainer). The team has no frontend developer, yet it writes frontends,
 and the maintainer wants a catalogue for that work like pyhouse is for Python. Frontend repositories
@@ -112,7 +77,7 @@ it lists the repositories outside it, such as the operations team's; over many i
 new project takes is the team's choice, not the base's; the lab's discussion of 2026-12-13 leans to the monorepo
 for one team's new project and says when the choice flips.
 
-Item 154 is the design part of the same base: how an epic goes from a brief to decisions, contracts and specs.
+How an epic goes from a brief to decisions, contracts and specs stays the team's meta-repository's order (D264).
 
 The draft is checked twice before it ships. First, back onto the team's meta-repository: every line finds what in
 that repository fulfils it, or names a gap there or something superfluous here. Second, by an agent that never
@@ -174,4 +139,5 @@ widening the test's tolerance.
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
-D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262).
+D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
+D264).

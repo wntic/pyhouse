@@ -5353,3 +5353,36 @@ change altered.
 **Reverse by:** taking item 158 from `.claude/backlog.md` as of the parent of this entry's commit, once a second
 project needs the same documentation rules (then with 162's meta-repository base), or once agents with the catalogue
 installed are seen writing documentation that restates the code.
+
+### D264 — Designing a system needs no plugin, skill or agent of the catalogue: backlog 154 closed unbuilt
+Taken by the maintainer (2026-12-16). Item 154 asked for an approach to designing an application or a system
+before its specs — agents or skills that work a design through with the person and query the engineering wiki, so
+that choices rest on books rather than on the model's defaults. The earlier idea it named was not the catalogue's:
+a lead-architect command with researcher, designer, critic and diagrammer agents lived in one service's repository
+for six weeks, recorded that service's first decisions, and was removed as tuned to that first design — the
+pipeline, the stack and the checklist were written into it. The team's meta-repository has since written its own
+order for a design: a proposed decision record whose every fact about today's system is checked, read by an agent
+that did not write it, the specs drafted against it before the person accepts it.
+
+The design sessions on record (2026-11-16 to 12-15, about a seventh of one person's turns) held 14 corrections. Two
+were model defaults a book or `coupling` would have caught — a record's settings stored whole in a document column,
+and a provider order written into every service's configuration — and one more weakly; eight were the people's
+priorities and constraints, three facts the agent had not checked. The stalls were questions the person could not
+follow and requirements passed on second-hand. A replay of the provider decision, as of its date, with and without
+`coupling` and the wiki (three Opus runs of the eight planned; the rest stopped for cost) came to the same design in
+every run, repeated neither mistake of the original session, and missed the design the team chose for the same
+reason in every run: an unchecked assumption about what an existing service passes on, not an argument about
+coupling.
+
+So nothing is built. The approach is the wiki itself, which a person connects through their own instructions file
+as its README describes, so that an agent searches it before a choice of schema, boundary or messaging and names the
+page it rested on; where its pages answer a design question, a data model's included, it states the books' rule,
+and it says little about a given stack's own operation. The design's order stays the meta-repository's. `coupling`
+stays as it is: no item waits on it now, and nothing is decided here about removing it. Diagrams keep D259's
+conditions.
+
+**It worked if** a decision a later retro reads names a wiki page whose argument changed it.
+
+**Reverse by:** taking item 154 from `.claude/backlog.md` as of the parent of this entry's commit, once design
+sessions with the wiki connected still show model defaults a book states, or once a second project's design needs
+the same order the team's meta-repository wrote for its own.
