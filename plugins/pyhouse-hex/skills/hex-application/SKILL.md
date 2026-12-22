@@ -158,7 +158,7 @@ consumer partitioned by the record's key), `update` is conditional on the `Foo` 
 one stored — a version the `Foo` carries, which the write checks and advances, a mismatch refused with
 the catalogue's conflict class (`persistence` rule 16). The guard is the repository's
 (`hex-persistence`; on a non-relational store, the conditional put `persistence` rule 16 names), and the
-handler stays load, mutate, write. The version is the one this handler read; a version the caller
+handler stays load, change, write. The version is the one this handler read; a version the caller
 sends is an API contract of its own, never required by this guard. A lock the read takes in the
 writing transaction is the alternative only where every handler that writes the `Foo` from what it
 read takes it: one that reads without it waits at its write, then writes back what it read before the
@@ -378,8 +378,9 @@ per read, and do not bolt timestamps onto the entity to make a read easier.
    satisfy the letter of this rule. Never return the entity, a list or a `*Result`. A "do the work, then
    show the result" use case is still a command returning the affected id — the caller re-reads through
    the matching query. One mutate-and-return-a-view operation would straddle the command/query split.
-2. **No business logic in the handler.** Build and mutate domain entities; let `__post_init__` and domain
-   services enforce the rules. The handler orchestrates: load, mutate, call the repository.
+2. **No business logic in the handler.** Build domain entities and change them only as
+   `hex-domain-model` Entity rule 3 allows, so `__post_init__` and domain services enforce the rules.
+   The handler orchestrates: load, change, call the repository.
    **Normalization — strip, lowercase, reformat — is a domain concern** living in the entity's
    `__post_init__` or a value object. Pass `command.name`, not `command.name.strip()`.
 3. **No `try/except`, with three sanctioned exceptions.** (a) Compensation, below — its `try/except
@@ -413,7 +414,10 @@ per read, and do not bolt timestamps onto the entity to make a read easier.
 2. **The side effect runs outside the `try`, and only the fallible next step inside it.** Validation —
    building the entity, whose invariants run in its constructor — comes before the side effect, so a
    malformed command fails with nothing to undo.
-3. **Catch `Exception`, not specific classes**, so the undo runs whatever the cause.
+3. **Catch `Exception`, not specific classes**, so the undo runs whatever the next step's failure. A
+   cancellation is not caught: it can land after the store write has committed, when an undo would
+   delete what the stored record refers to, so like a crash it propagates and leaves the external write
+   behind.
 4. **The undo is the port's plain reversing method (`delete`, `retract`), which raises like any other
    call, wrapped in its own guard inside the `except`** — `exception-catalog`'s best-effort
    compensation, logging its one warning in `python-logging`'s shape — never a dedicated
