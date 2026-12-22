@@ -106,11 +106,11 @@ the settings check an entrypoint runs at start — and how an add-on binding mer
 
 - **The module a settings class sits in** → `hex-conventions` block A. There is no central settings
   module.
-- **The prefix's stem names the deployable, never a bounded context.** `naming` owns the prefix
+- **The prefix's stem names the deployable, never a subdomain.** `naming` owns the prefix
   (`MYAPP_` plus the integration's segment). What only a hexagonal service adds: a deployable serves
-  every context in it, so a context-named stem becomes wrong the moment a second context shares the
+  every subdomain in it, so a subdomain-named stem becomes wrong the moment a second subdomain shares the
   store — shared settings collapse to one object (`hex-conventions` block C). Working inside one
-  context, that context is the salient name; stem on the deployable anyway.
+  subdomain, that subdomain is the salient name; stem on the deployable anyway.
 
 ### Lifetimes
 
