@@ -149,6 +149,8 @@ does not break the rule above: the **undo's** failure stops in this scope and is
 - A full request or response body → log identifiers and counts only; bodies may carry personal data.
 - A password, bearer token, API key or connection string → log a length or a hash, never the value.
 - A `UUID` object rather than `str(uuid_value)` → some sinks render it poorly.
+- A frame's local values in an attached exception's traceback → render the traceback without them; they
+  hold whatever the frame held, a body or a token included.
 
 The first two reach an exception's `context` as well, because the scope that logs renders `context`
 verbatim into the log line. `exception-catalog` owns that statement of the rule.
