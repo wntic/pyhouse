@@ -22,6 +22,18 @@ three of the four obligations it found were run and not needed; a compatible cha
 waits for a project to run it on; three questions for the maintainer. The
 families are next; all three books `pyhouse-flat` waited for are in.
 
+**Second pass done** (2026-12-22, D266): the `pyhouse-hex` and `pyhouse-flat` skills, test skills excepted.
+What it changed needed no run, the compensation question D265 left open among it; of six obligations it found,
+five were run: two earned, written in `hex-restapi-schema` rule 5 and `flat-entrypoint` rule 17, three not earned; the
+sixth was closed unrun.
+
+**Closed without a rule** (2026-12-22, D266): K3, a public interface's docstring under the no-comment default; T1,
+the image's revision, the build's job under D246; K2, a value the code can choose is not a setting; 5-A2's narrow
+form, an explicit timeout on every network client; 3-H1, a child write advancing its root's version, weak like
+P1, whose first-pass run was clean. **Still open:** P4, C1, A2 and 4-H4, the compatible change to what outlives a
+deploy, wait for a fixture whose store or queue already holds the older shape. 6-F2 written in `flat-entrypoint`
+rule 17 (3 of 4 runs).
+
 **Books in the wiki before each family starts** (set 2026-12-13; each name is the book's directory in the
 wiki's `raw/books/`, and a book is in once its source page reads `status: ingested`; from the wiki's root,
 `grep -l "^raw: raw/books/<directory>/" wiki/sources/*.md | xargs grep '^status:'` prints nothing for a book

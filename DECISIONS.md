@@ -4915,7 +4915,7 @@ lands.
 that repeats a defect D242 lists, or a second team asks for one. Take then only the obligations no such team
 decision contradicts — publishing only from a tag, one build for every registry, a secret written in one operation,
 exact versions, a required image tag, defaults that describe no environment, one source per chart — and leave the
-rest out.
+rest out, adding an image that records the revision it was built from, which the branch does not state.
 
 ### D247 — A reviewer's search is left as it is: backlog 146 closed unbuilt
 Taken by the maintainer (2026-12-12). Item 146 proposed that `change-reviewer` and `spec-reviewer` search with
@@ -5424,5 +5424,78 @@ body — is not run: it needs a project whose data or queue already holds the ol
 questions: whether the no-comment default covers a public interface's
 docstring, whether an image records its revision or CI does, and how compensation treats cancellation. The
 candidates, the verdicts and what was dropped are kept in the lab.
+
+**Reverse by:** reverting the commits this entry's branch carries, from the parent of its merge.
+
+### D266 — What the books corrected in the family skills without a run, second pass of backlog 151
+Taken by the maintainer (2026-12-22). The `pyhouse-hex` and `pyhouse-flat` skills — the test skills excepted,
+reworked in D260 — were read against books on domain-driven design, application architecture, data systems,
+API design, security, reliability, messaging, streams and data pipelines, one reader per group of skills, each
+candidate then put to a reader who had not written it and tried to refute it against the skills, this file,
+the books' text and, where behaviour decides, a run of the code. Of 33 candidates 2 were refuted, one as
+reversing D126's unit of work over several aggregates. What changed now is only what the files themselves
+show to be wrong, with no run:
+
+- An entity's invariants hold after every change, not only at construction: `hex-domain-model` Entity rule 3
+  said "checked at construction", and `hex-application` Command handler rule 2 told a handler to mutate the
+  entity, while assigning a dataclass field skips `__post_init__` and the update template uses `replace` for
+  exactly that reason. A change goes through the constructor again or an entity method that re-runs the
+  constructor's one check (*Secure by Design*, ch. 6; Evans, ch. 6, "Aggregates").
+- `hex-application` Compensation rule 3 said catching `Exception` runs the undo whatever the cause, false for a
+  cancellation. The template's `except Exception` stays: a cancellation can land after the store write has
+  committed, when an undo would delete what the stored record refers to, and under anyio an unshielded undo is
+  cancelled at its first await. Like a crash, it propagates and leaves the external write behind; a probe of
+  nine cancellation cases under asyncio and anyio showed it. This answers D265's open question on how
+  compensation treats cancellation (*Microservices Patterns*, ch. 4, "pivot transaction").
+- `hex-persistence`'s translator reported a data exception, SQLSTATE class 22, as the store unavailable, since
+  SQLAlchemy's asyncpg adapter raises it as a `DataError`, not an `IntegrityError`; a value past a column's
+  range or a NUL byte in text answered 5xx. It is now the catalogue's validation class, as
+  `flat-persistence` already treats it. Shown against Postgres 17, not by a book.
+- `flat-layered`'s import table let no framework wrapper import data access, against its own data-access row
+  and `flat-entrypoint`'s `HTTP.md`; the wrapper imports data-access and client packages to type what it hands
+  a work unit and calls nothing on them (*Fundamentals of Software Architecture*, ch. 10).
+- Sentences that read wrongly: the tunable value object cited value-object rules on methods and field
+  types that do not exist (Evans, ch. 10); an entity was "a thing with a UUID", where `hex-application`
+  Command handler rule 1 allows a natural key (Evans, ch. 5); `hex-conventions` block C and `hex-wiring`
+  called subdomains sharing one model bounded contexts (Evans, ch. 14); the sort enum's lowercase values are
+  the token a caller of the list read sends, the wire format Enum rule 2 allows for.
+
+Not written, because each would add an obligation and none has been run under `meta-skill-author` rule 17:
+a request string or list with no domain bound getting one at first publication, one retry level where the
+trigger already retries with a client's built-in retry counted, a vendor SDK's timeout and retries set from
+settings, a scheduled run taking its period as an argument, overlap and catch-up wherever a schedule is
+declared, and a child-only write advancing its aggregate root's version, which P1's clean run in D265 makes
+unlikely to show. The weaker candidates are recorded only. The candidates, the verdicts and what was dropped
+are kept in the lab.
+
+Five of them were then run, ten Opus runs, two per candidate, without the rule (the lab's
+`experiments/2026-12-22-family-candidates-filter-five/`). A request field with no bound showed the defect in 2
+of 2: an agent with the schema and endpoint skills loaded wrote a create request with a text field and a tag
+list and bounded neither the text's length, the number of tags nor a tag's length, though the starting
+project's own request bodies were unbounded too, so it may have followed the project. That rule is earned and
+written in `hex-restapi-schema` rule 5, with rule 4 no longer forbidding a ceiling the domain does not state. A vendor SDK left at its defaults showed it
+only for the S3 client, in 2 of 2, so the rule as stated is not earned. The period taken as an argument showed
+it in 1 of 2, and two more runs were made to decide it (the same experiment, `run2` and `run4`): asked for a nightly job that aggregates yesterday's orders
+from Postgres into a daily sales table, with `flat-entrypoint` loaded, 3 of the 4 runs read `datetime.now` in
+`__main__` with no way to pass the day, so a missed night cannot be caught up; the one clean run loaded `python-cli`
+and added a date option. It is earned and written as `flat-entrypoint` rule 17: the period is an argument of the run,
+worked out for each run as its default — from the time the scheduler gives where it gives one, and the time the
+run starts where it does not — and the work never reads the clock to choose it (*Fundamentals of Data Engineering*, ch. 5; *Streaming Systems*, ch. 1). Schedule overlap, 0 of 2,
+and retry layers, 0 of 2, are not earned.
+
+What the two passes left open besides is closed here without a rule. No allowance is added for a public interface's
+docstring, and `python-style` stays as it is: no defect was seen, none was run, and an allowance would invite the comment-heavy
+code the catalogue exists to stop, since in a service nearly every function is called from another module (*A
+Philosophy of Software Design*, §12.1, §13.5; *Effective Python*, Item 118); it reopens if a shared interface ships
+with its failure mode undocumented. An image recording the revision it was built from is the build's job: the value
+exists only once the build invocation passes it, and D246 keeps CI outside the catalogue, so it is added to
+D246's reverse condition as an obligation to write, not one to take from the branch (*Continuous Delivery*, ch. 6). That a value the code can choose itself is not a setting, which
+D265 left unrecorded, is closed too, with no defect seen and none run. The vendor SDK candidate's narrow form, an
+explicit timeout on every network client, is not earned: in 2 of 2 runs the agent set the LLM client's timeout
+itself, and only the object-store client kept its library defaults, which are bounded. The compatible change to
+what outlives a deploy stays open until a fixture's store or queue already holds the older shape. The sixth
+candidate, a child write advancing its aggregate root's version, is closed unrun as not earned: it is weak, the
+same as P1, whose run in the first pass was clean; it reopens if a run shows a child write leaving the root's
+version unchanged.
 
 **Reverse by:** reverting the commits this entry's branch carries, from the parent of its merge.
