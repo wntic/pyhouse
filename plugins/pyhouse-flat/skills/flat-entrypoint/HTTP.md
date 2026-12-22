@@ -49,7 +49,7 @@ def _render(exc: MyappError) -> JSONResponse:
 
 def _log_and_render(exc: MyappError) -> JSONResponse:
     if _status_for(exc) >= 500:
-        log.error("request_failed", code=exc.code, context=exc.context)
+        log.error("request_failed", code=exc.code, context=exc.context, exc_info=exc)
     else:
         log.warning("request_failed", code=exc.code, context=exc.context)
     return _render(exc)

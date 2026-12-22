@@ -204,15 +204,15 @@ class InfrastructureProvider(Provider):
 
 ### Exception translation
 
-8. **The library's exception type never escapes the adapter, and neither does a bare `Exception`** — each
-   is raised as a catalogue class `from` its cause (`exception-catalog` rule 8). No SDK error, HTTP status
-   error or parse error crosses into `application/` or an entrypoint — the application layer catches only
-   `MyappError`. Where the request does not say which external errors a method raises, derive the mapping
-   from the library's documented exception family: the specific cases are judgement, the broad
-   catch-and-translate fallback (rule 9) is not — no method is left able to raise an untranslated
-   external exception. Nor does the upstream's vocabulary escape: the domain type's values are the
-   domain's own, the adapter maps the upstream's labels onto them wherever the two differ, and a label it
-   cannot map is a malformed body.
+8. **The library's exception type never escapes the adapter, and the adapter never raises a bare
+   `Exception`** — each library failure is raised as a catalogue class `from` its cause
+   (`exception-catalog` rules 8 and 10). No SDK error, HTTP status error or parse error crosses into
+   `application/` or an entrypoint — the application layer catches only `MyappError`. Where the request
+   does not say which external errors a method raises, derive the mapping from the library's documented
+   exception family: the specific cases are judgement, the catch-and-translate fallback over that family
+   (rule 9) is not — no method is left able to raise an untranslated external exception. Nor does the
+   upstream's vocabulary escape: the domain type's values are the domain's own, the adapter maps the
+   upstream's labels onto them wherever the two differ, and a label it cannot map is a malformed body.
 9. **Which class, the fallback, `context` and never swallowing are `exception-catalog`'s rules 9–12, 14
    and 15, unchanged.** In an adapter: `ValidationError` only when the upstream rejected the inputs as
    malformed, never when the domain type refuses what the upstream sent back; `NotFoundError` when the

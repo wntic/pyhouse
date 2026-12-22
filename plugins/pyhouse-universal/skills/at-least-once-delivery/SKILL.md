@@ -95,12 +95,16 @@ not such a reader.
    accept with one it does not, where the sender distinguishes them.
 3. **A redelivery changes nothing.** Because delivery is at least once, the unit's effect is
    idempotent under redelivery — **a second delivery of a unit already applied changes nothing.** The
-   identity of what it creates and every value it writes come from the unit, **never the clock or a
-   mint per delivery**: an identifier minted on receipt makes each delivery a new record, and a time
-   read on receipt makes each one a different write. A unit already applied is acknowledged as done, or
-   answered as a success — never failed as a conflict, which sends a unit that succeeded to the dead
-   letter. An effect on a system the program does not own is made under a key derived from the unit,
-   wherever that system accepts one.
+   identity of what it creates comes from the unit, and so does every value that would otherwise differ
+   between deliveries, **never the clock or a mint per delivery**: an identifier minted on receipt makes
+   each delivery a new record, and a time read on receipt makes each one a different write. A value the
+   handling computes and a redelivery would compute differently — an answer a model gave — is written
+   once under the unit's key, and a redelivery that finds it there keeps it rather than computing it
+   again; the source's current state is the one value a later delivery may overwrite, under rule 4's
+   guard. A unit already applied is
+   acknowledged as done, or answered as a success — never failed as a conflict, which sends a unit that
+   succeeded to the dead letter. An effect on a system the program does not own is made under a key
+   derived from the unit, wherever that system accepts one.
 4. **Arrival order is not the record's order.** A returned unit comes back after units delivered
    behind it, and two consumers take units for one key at once, so where units for one key can reach
    the store out of order, the write is the store's to guard — `persistence` rule 16, by an ordering

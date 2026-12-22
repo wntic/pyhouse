@@ -17,6 +17,11 @@ not.
 **It worked if** a change it leads to catches something in generated code that the catalogue let
 through before.
 
+**First pass done** (2026-12-22, D265): the universal skills, test skills excepted. What it changed needed no run;
+three of the four obligations it found were run and not needed; a compatible change to what outlives a deploy
+waits for a project to run it on; three questions for the maintainer. The
+families are next; all three books `pyhouse-flat` waited for are in.
+
 **Books in the wiki before each family starts** (set 2026-12-13; each name is the book's directory in the
 wiki's `raw/books/`, and a book is in once its source page reads `status: ingested`; from the wiki's root,
 `grep -l "^raw: raw/books/<directory>/" wiki/sources/*.md | xargs grep '^status:'` prints nothing for a book

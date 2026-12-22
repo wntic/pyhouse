@@ -225,7 +225,8 @@ modules against the work they call, several services sharing one store, and two 
    fixed, or the distance lowered; it is never bypassed.
 7. **Duplicated knowledge is coupling even with zero imports.** A rule implemented twice must
    change twice; that is functional coupling wearing camouflage, and grep will not find it for you.
-   A business rule is owned once and shared, never written a second time.
+   A business rule is owned once and shared, never written a second time, wherever its source can
+   change; one whose source does not change may stand in two places under rule 5's licence.
 8. **A boundary must have nameable encapsulated knowledge and survive its change vectors.** The
    two-sentence test at creation time: knowledge that cannot be written in one sentence is only a
    category word, and a boundary every plausible change crosses is drawn where change does not stop.

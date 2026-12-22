@@ -146,15 +146,17 @@ def register_error_handlers(app: FastAPI) -> None:
     async def _handle_domain_error(request: Request, exc: MyappError) -> JSONResponse:
         status = status_for(exc)
         body = ErrorResponse(code=exc.code, message=str(exc), context=exc.context).model_dump(mode="json")
-        level = log.warning if status < 500 else log.error
-        level(
-            "request_failed",
-            code=exc.code,
-            status=status,
-            path=request.url.path,
-            method=request.method,
-            context=body["context"],
-        )
+        event = {
+            "code": exc.code,
+            "status": status,
+            "path": request.url.path,
+            "method": request.method,
+            "context": body["context"],
+        }
+        if status < 500:
+            log.warning("request_failed", **event)
+        else:
+            log.error("request_failed", **event, exc_info=exc)
         return JSONResponse(status_code=status, content=body)
 
     @app.exception_handler(RequestValidationError)
