@@ -91,8 +91,8 @@ two semantically equal values compare unequal.
 ### Value object — tunable variant (configuration the domain consumes)
 
 A value object can serve as the domain-shaped view of an environment-tunable threshold (max upload
-size, max page size, retention days). The form is identical — frozen dataclass, primitive fields, no
-methods. For the file and class names, see `naming`.
+size, max page size, retention days). The form is a value object's — frozen dataclass, primitive
+fields — with no methods. For the file and class names, see `naming`.
 
 ```python
 from dataclasses import dataclass
@@ -124,7 +124,8 @@ class FoosProvider(Provider):
 
 - Injected into domain services and application handlers, never into entities. Entities do not read
   tunables; services do.
-- Every value-object rule still applies: frozen, no methods, primitive or VO fields only. Which
+- Frozen, with any invariant checked at construction, like every value object; unlike an ordinary one
+  it has no methods, since a knob has no behaviour. Which
   builtin each primitive field takes — an exact decimal quantity, an instant with an offset, an
   identifier — is `python-style`'s.
 
@@ -155,7 +156,8 @@ A set whose values are genuinely numeric is a plain `Enum` of the same form (`py
 
 `domain/foos/foo_sort.py`, beside the filter that imports it (`hex-conventions`). One member per ordering
 the list read offers, each naming a column and a direction; the repository maps every member to its
-ordered column (`hex-persistence`).
+ordered column (`hex-persistence`). The values are lowercase because each is the token a caller of the
+list read sends — the wire format Enum rule 2 allows for.
 
 ```python
 from enum import StrEnum
@@ -193,7 +195,8 @@ class FooListFilter:
 
 Inside this skill, pick by what the thing *is*:
 
-- A thing with a UUID and a lifecycle → **Entity**.
+- A thing with an identity — a minted UUID, or the natural key where the aggregate has no surrogate — and
+  a lifecycle → **Entity**.
 - An immutable type defined by its content, or a primitive that carries a constraint, a unit or a rule → **Value object**.
 - A closed set of named values → **Enum**. A set whose values are loaded at runtime, from
   configuration or a store, is not closed → a **Value object**, with a lookup repository behind a port
@@ -210,15 +213,17 @@ rules forbid.
 ### Entity
 
 1. **An entity is mutable and stays mutable** — a plain `@dataclass`, never frozen. An entity has a
-   lifecycle; freezing it forces every state change through a copy, and the copy is a different object to
-   everything holding the old one.
-2. **Identity equality is mandatory.** Two entities are equal when their `id` is equal and for no other
+   lifecycle: a change reaches it through its constructor again or through one of its own methods that
+   changes it in place (rule 3), and freezing it would forbid the second.
+2. **Identity equality is mandatory.** Two entities are equal when their identity is equal and for no other
    reason, and the hash agrees. Field-wise equality makes a loaded row and the same row after an edit two
    different foos, so a set or a dict keyed by entity silently grows duplicates.
 3. **Invariants are checked at construction, in one place** — `__post_init__` under the dataclass
    substrate — one raise per rule, using `exception-catalog` for the error class. A rule enforced at the
    call site instead is a rule the next call site forgets; omit the hook entirely when there are no
-   invariants.
+   invariants. They hold after every change too: a change reaches the entity through its constructor
+   again or through a method of the entity that re-runs the constructor's one check rather than
+   restating it — never through a field assigned from outside the entity, which skips the hook.
 4. **Cross-aggregate rules do not go here.** Uniqueness, authorization, "does referenced X exist" → a
    domain service (`hex-domain-service`). Tunable thresholds → the tunable variant above. An entity only
    checks invariants it can see from its own fields.
