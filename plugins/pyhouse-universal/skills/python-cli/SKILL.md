@@ -70,7 +70,10 @@ def _command_boundary[**P](command: Callable[P, None]) -> Callable[P, None]:
         try:
             command(*args, **kwargs)
         except MyappError as exc:
-            log.error("command_failed", code=exc.code, context=exc.context)
+            if exit_code_for(exc) == EXIT_CODE_BY_ERROR[MyappError]:
+                log.error("command_failed", code=exc.code, context=exc.context, exc_info=exc)
+            else:
+                log.warning("command_failed", code=exc.code, context=exc.context)
             typer.echo(f"{exc.code}: {exc}", err=True)
             raise typer.Exit(exit_code_for(exc)) from exc
 
@@ -99,7 +102,9 @@ catalogue error has no map; its boundary only sets up logging.
 `_command_boundary` wraps every command. It runs `configure_logging` first — the project's one logging
 setup, wherever it writes it (`python-logging` rule 3), routed to stderr (rule 1) — and it is the scope
 that stops a catalogue failure: one log event, one message on stderr read off the exception, the mapped
-code. Any other exception passes through it to the interpreter. `pretty_exceptions_enable=False` keeps
+code. A code of its own marks an outcome the caller handles, so it logs at warning with no traceback; a
+failure whose cause someone must read stays on the root's code, which logs at error with the exception
+attached. Any other exception passes through it to the interpreter. `pretty_exceptions_enable=False` keeps
 that traceback the interpreter's own: typer otherwise renders it, where rich is installed, as a boxed
 panel quoting the source around each frame.
 
