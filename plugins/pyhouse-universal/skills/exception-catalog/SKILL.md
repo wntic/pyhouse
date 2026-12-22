@@ -243,7 +243,9 @@ that stops it — never dropped. A translation's unmatched branch raises; it doe
    existing class is a reuse, not a new entry.
 10. **The fallback is mandatory.** A translation that matches some failures still raises a catalogue
     class for the ones it does not — never the raw exception returned or re-raised, never a `pass`. A
-    partial translation is an untranslated leak with extra steps.
+    partial translation is an untranslated leak with extra steps. What it catches is the library's own
+    exceptions, and the errors of reading its answer, never `Exception`: a defect in the project's own
+    code would come out as the library failing.
 11. **`context` carries the operation's stable identifying inputs**, plus the upstream code or status
     where there is one — never the library exception's class name, which names the dependency rather
     than the failure and changes when it does. The raise site and its test agree on that key set and it does not churn, because
