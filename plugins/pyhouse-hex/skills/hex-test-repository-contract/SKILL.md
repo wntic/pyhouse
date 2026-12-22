@@ -62,7 +62,7 @@ the table has a natural key (`hex-persistence`, `TABLE.md`).
 
 ```python
 import uuid
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 
 import pytest
@@ -113,8 +113,7 @@ async def test_update_persists_the_new_values(session_factory: async_sessionmake
     repository = FooRepository(session_factory=session_factory)
     foo = _foo(name="alpha")
     await repository.create(foo)
-    foo.name = "beta"
-    foo.note = "another note"
+    foo = replace(foo, name="beta", note="another note")
 
     await repository.update(foo)
 
@@ -206,7 +205,7 @@ async def test_update_writes_updated_at(session_factory: async_sessionmaker[Asyn
     async with session_factory() as session:
         await session.execute(update(foos_table).where(foos_table.c.id == foo.id).values(updated_at=_PLANTED))
         await session.commit()
-    foo.name = "beta"
+    foo = replace(foo, name="beta")
 
     await repository.update(foo)
 
