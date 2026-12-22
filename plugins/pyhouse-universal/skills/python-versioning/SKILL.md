@@ -175,9 +175,10 @@ equal the import package's) rather than a second literal, when asked and never a
     kept deliberately — owes its consumers that sentence where they will read it before upgrading, not
     in a commit message.
 
-15. **The release note is written for the consumer deciding whether to upgrade** — what changed to the
-    declared surface, what a break asks of them, what is deprecated — never generated from the commit
-    log, which records how the work was done and does not answer that question.
+15. **The release note is written for the consumer deciding whether to upgrade** — what changed for
+    them, whatever they can observe and not only the declared surface the number follows (an order, an
+    output format, a message), what a break asks of them, what is deprecated — never generated from
+    the commit log, which records how the work was done and does not answer that question.
 
 ## Hard stops
 
