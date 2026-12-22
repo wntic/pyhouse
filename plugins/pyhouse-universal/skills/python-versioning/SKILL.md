@@ -165,6 +165,8 @@ equal the import package's) rather than a second literal, when asked and never a
 13. **Members of one repository version independently.** Lockstep is correct only where a single
     artifact ships them all. A shared library several distributions depend on carries its own number,
     and bumping it is a release its consumers choose to take — which is the whole reason it has one.
+    A dependant that takes it through a workspace edge chooses nothing: it builds against the library
+    as it stands.
     A tag names exactly one released thing, in rule 5's spelling: one `<member>-v<version>` tag per
     member where members are released separately, and one `v<version>` naming an aggregate number where
     one artifact ships every member. That aggregate moves whenever a member does, because its tag is never reused — by a minor
