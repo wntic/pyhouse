@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.51.1 — 2026-12-22
+
+Plugin versions in this release: `pyhouse-universal` 0.34.2 (from 0.34.1), `pyhouse-hex` 0.19.2 (from 0.19.1) and
+`pyhouse-flat` 0.16.1 (from 0.16.0); `pyhouse-delivery` 0.15.0, `pyhouse-git` 0.14.0, `pyhouse-secrets` 0.2.0 and
+`pyhouse` 0.5.0 are unchanged.
+
+This release corrects templates and rules that read wrongly. Nothing needs changing in a project that uses the
+catalogue. Code written from the old templates logs an unexpected failure without its traceback; a review can add it.
+
+### Fixed
+
+- **A failure a template stops and logs at error now carries its exception.** The hexagonal REST app's error
+  handler and the flat HTTP wrapper attach it to a 5xx's log event, and `python-cli` attaches it to a failure on
+  the root's exit code. An expected failure still logs at warning without a traceback. In `python-cli` an error
+  class gets an exit code of its own only for an outcome the caller handles. A failure whose cause someone must
+  read stays on the root's code.
+- **A traceback in a log line leaves out the frames' local values** (`python-logging`). They hold whatever the
+  frame held, a request body or a token included.
+- **No fallback catches, and no adapter raises, a bare `Exception`** (`exception-catalog` rule 10,
+  `hex-capability-adapter` rule 8). The fallback catches the library's own exceptions and the errors of reading
+  its answer. A defect in the project's own code no longer comes out as the library failing.
+- **A value a message handler computes is written once** (`at-least-once-delivery` rule 3). An answer a model gave
+  is stored under the message's key, and a redelivery keeps it rather than computing it again.
+- **`python-versioning`**: a release note covers whatever a user can observe, an order or an output format, not
+  only the declared surface (rule 15). A member that takes a shared library through a workspace edge builds
+  against the library as it stands and chooses no release of it (rule 13).
+- **`coupling` rule 7** bars writing a rule twice only where its source can change, so it no longer contradicts
+  the skill's own licence for a stable duplicate.
+- **`architecture-choice`** no longer says a flat service can wait cheaply to become hexagonal. Every rule written
+  flat is carried across by the move, so the move is made when its signal appears.
+
 ## 0.51.0 — 2026-12-15
 
 Plugin versions in this release: `pyhouse-delivery` 0.15.0 (from 0.14.0), `pyhouse-universal` 0.34.1 (from 0.34.0)
