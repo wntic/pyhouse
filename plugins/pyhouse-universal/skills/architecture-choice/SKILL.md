@@ -202,7 +202,8 @@ Move incrementally rather than rewriting: extract the rule, then the protocol it
 orchestration above it, leaving the concrete clients in place as adapters. The step-by-step procedure
 is `hex-architecture`'s `## Moving code between layers`, which arrives with `pyhouse-hex`; the
 signal above is what this skill owns, and it is enough to know that the migration is due. Do not take the structure before the rule arrives — flat → hexagonal is additive,
-which is exactly what makes waiting cheap.
+but not free: every rule written flat before the move is carried across by it, so the move is made at
+the signal, never put off past it.
 
 ### A monorepo holding both
 
