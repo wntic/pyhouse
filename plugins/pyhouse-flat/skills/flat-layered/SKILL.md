@@ -75,7 +75,7 @@ names it for that role, and declares which kind it is when it creates it.
 |---|---|---|---|
 | **data access** | one package per store: its table definitions, its write path, and the mapping from its rows back to this service's own types. **The only role that constructs a statement or opens a connection.** | payload packages, and the settings values handed to it | work units, the framework wrapper, process definitions |
 | **work unit** | one plain function per complete run — whatever one invocation of the trigger is for. Takes every dependency as a parameter, imports no framework, returns an aggregate rather than its individual results. | client, payload and data-access packages | the framework wrapper, process definitions |
-| **framework wrapper** | the framework's own decorators, classes or handlers adapting a work unit to a trigger. **The only role that imports the framework, and it holds no logic of its own.** | work units, plus payload packages | process definitions |
+| **framework wrapper** | the framework's own decorators, classes or handlers adapting a work unit to a trigger. **The only role that imports the framework, and it holds no logic of its own.** | work units and payload packages, plus data-access and client packages only to type the dependencies it hands a work unit, never to call them | process definitions |
 | **process definition** | builds every settings object once, builds the dependencies, wires them, runs one process. | everything | nothing |
 
 The **columns are the contract**; a service that can fill this table for its own packages has applied
