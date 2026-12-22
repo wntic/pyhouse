@@ -5386,3 +5386,43 @@ conditions.
 **Reverse by:** taking item 154 from `.claude/backlog.md` as of the parent of this entry's commit, once design
 sessions with the wiki connected still show model defaults a book states, or once a second project's design needs
 the same order the team's meta-repository wrote for its own.
+
+### D265 — What the books corrected in the universal skills without a run, first pass of backlog 151
+Taken by the maintainer (2026-12-22). Fifteen universal skills — the test skills excepted, reworked in D260 — were
+read against twenty-six books on data systems, messaging, reliability, architecture, code design and delivery, one
+reader per group of skills, each candidate then put to a reader who had not written it and tried to refute it
+against the skills, this file and the books' text. Of 33 candidates 7 were refuted, mostly as already stated or
+already decided (D166, D252). What changed now is only what the files themselves show to be wrong, with no run:
+
+- Three templates that log a stopped failure at `error` attach the exception, so the cause `from exc` chains
+  reaches a reader (*Observability Engineering*, ch. 6, "Errors"): `hex-restapi-app`, `flat-entrypoint`'s
+  `HTTP.md` and `python-cli`, which logged code and context alone, as `hex-application` already asks of a side
+  effect's event. `python-cli` logs an expected failure at `warning` with none, since a traceback on a
+  terminal reads as a bug. `python-logging` states no new rule for it: attaching the exception is what an
+  agent does by default, and only the templates taught otherwise. It does gain the ban on a frame's local
+  values in a rendered traceback, which both of `structlog`'s renderings print by default — D150's way a
+  secret is printed.
+- `python-versioning` rule 15 named the declared surface where its twin in `/release-notes` names what a user can
+  observe; the rule is worded as its twin (*Software Engineering at Google*, ch. 1, "Hyrum's Law").
+- `at-least-once-delivery` rule 3 forbade any value that did not come from the unit, against rule 4 and a worker
+  that stores a model's answer; a value a redelivery would compute differently is written once under the
+  unit's key and kept, and only the source's current state is overwritten, under rule 4 (*Streaming Systems*,
+  ch. 5, "Addressing Determinism").
+- Five sentences that read wrongly: `exception-catalog` rule 10's fallback as leave to catch `Exception`
+  (*Effective Python*, Item 83), and `hex-capability-adapter` rule 8 the same way; `python-versioning` rule 13's
+  consumer choosing a release, for a dependant through a workspace edge (*Software Engineering at Google*,
+  ch. 16); `coupling` rule 7 against its own balance rule (*Balancing Coupling*, ch. 11);
+  `architecture-choice`'s waiting being cheap (*Clean Architecture*, ch. 25).
+
+What would add an obligation was run first, under `meta-skill-author` rule 17: eight Opus runs with the catalogue
+installed, two a candidate, showed no defect, so none of these is written. A library and a three-command CLI tool
+came out as modules of at most 124 lines, each split by what it knows (one responsibility per module); a limit of
+open tasks per project locked the project's row before counting (write skew over a set of rows); a consumer told to
+take twenty messages at a time committed its offset only once the whole batch was handled (an offset past a unit
+still in hand). A compatible change to what outlives a deploy — a record stored whole, a queued message, a response
+body — is not run: it needs a project whose data or queue already holds the older shape. Three are the maintainer's
+questions: whether the no-comment default covers a public interface's
+docstring, whether an image records its revision or CI does, and how compensation treats cancellation. The
+candidates, the verdicts and what was dropped are kept in the lab.
+
+**Reverse by:** reverting the commits this entry's branch carries, from the parent of its merge.
