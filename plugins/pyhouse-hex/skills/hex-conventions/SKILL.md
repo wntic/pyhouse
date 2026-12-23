@@ -152,9 +152,9 @@ relational engine and session factory are `hex-persistence`'s; a client-style st
 
 ## C. Multi-context apps
 
-A deployable app may hold more than one bounded context in ONE package — contexts as sibling subpackages
-keyed by subdomain (`domain/foos/` + `domain/bars/`, `application/foos/` + `application/bars/`, …). A
-single-context app is the degenerate case. Two rules govern the rest:
+A deployable app may hold more than one subdomain in ONE package, sharing one model — contexts, below,
+as sibling subpackages keyed by subdomain (`domain/foos/` + `domain/bars/`, `application/foos/` +
+`application/bars/`, …). A single-context app is the degenerate case. Two rules govern the rest:
 
 **A cross-context reference is a cross-subdomain reference.** Where a name is written
 `<subdomain>:<Name>` — a `bars` service depending on `foos:IFooRepository`, its body referencing

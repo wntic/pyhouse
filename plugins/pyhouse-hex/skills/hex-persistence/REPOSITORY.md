@@ -143,6 +143,10 @@ def _row_to_entity(row: RowMapping) -> Foo:
 def _translate(exc: DBAPIError | OSError | PoolTimeoutError, context: dict[str, object]) -> Exception:
     if isinstance(exc, IntegrityError):
         return _map_integrity_error(exc)
+    original = exc.orig if isinstance(exc, DBAPIError) else None
+    sqlstate = getattr(original, "pgcode", None) or getattr(original, "sqlstate", None)
+    if sqlstate is not None and sqlstate.startswith("22"):
+        return ValidationError("the datastore refused the value", {**context, "sqlstate": sqlstate})
     return UpstreamError("the datastore could not complete the operation", context)
 
 
@@ -234,17 +238,23 @@ form for `Bar` — a second aggregate written in the same transaction, not a sec
     rule 4): the whole session block sits inside the `try`, catching `DBAPIError`, `OSError` — asyncpg
     reports a refused connection as the socket's `OSError`, which SQLAlchemy lets through unwrapped —
     and the pool's own `TimeoutError`, raised when no connection frees within the pool's timeout, which
-    is neither. An `IntegrityError` goes through `_map_integrity_error`; anything else becomes the
-    catalogue's unavailable class with the key it was addressing. `_map_integrity_error`'s closing
+    is neither. An `IntegrityError` goes through `_map_integrity_error`. A refusal of the value — an
+    SQLSTATE in the data-exception class, `22`, such as a number past its column's range or a NUL byte
+    in text, which SQLAlchemy's asyncpg adapter does not raise as an `IntegrityError` — becomes the
+    catalogue's validation class with that SQLSTATE, matched on the SQLSTATE and never on the error's
+    text. Anything else, a failed read and a failed connection among them, becomes the catalogue's
+    unavailable class with the key it was addressing. `_map_integrity_error`'s closing
     return is the fallback `exception-catalog` rule 10 requires. A second repository on this store moves
     `_DRIVER_ERRORS`, `_translate` and `_map_integrity_error`'s closing fallback into one module both
     import, `repositories/errors.py`; only an adapter's own constraint branches stay with it
     (`persistence` rule 5).
-13. **`context` carries `"field"` and `"constraint": constraint`**, the name the driver reports, which is
-    the full conventional one (`persistence` rule 6).
+13. **An integrity branch's `context` carries `"field"` and `"constraint": constraint`**, the name the
+    driver reports, which is the full conventional one (`persistence` rule 6). A data exception's carries
+    its SQLSTATE and the key it was addressing, since the driver reports no field.
 14. **A branch compares `constraint` with the full name the `Table`'s convention generates — `==`, never
     `in`** (`persistence` rule 7).
-15. **Driver assumption:** the mapper reads `exc.orig.__cause__.constraint_name` and `exc.orig.pgcode`.
+15. **Driver assumption:** the mapper reads `exc.orig.__cause__.constraint_name`, and it and `_translate`
+    read `exc.orig.pgcode`.
     The project is locked to one async driver plus Postgres; changing driver means changing this access
     path.
 

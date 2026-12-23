@@ -147,8 +147,9 @@ sees it. `python -m myapp` runs the one process; a service with several defines 
 modules written `..` — declares one console script per module in
 `[project.scripts]` (`python-toolchain`), and has no `__main__.py`. A run started by hand from the
 command line is this process: its entry function is the composition root, and a value its caller picks
-per invocation is an argument parsed there, never a setting (`python-settings` rules 13 and 15). Its
-command line is `python-cli`'s; where a run is started both by a command and by a scheduler, the
+per invocation is an argument parsed there, never a setting (`python-settings` rules 13 and 15). A run
+started on a schedule over a period takes the period the same way (rule 17). Its command line is
+`python-cli`'s; where a run is started both by a command and by a scheduler, the
 scheduler runs that same command (`python-cli` rule 7).
 
 **The process definition builds every settings object and hands concrete values down** — it is
@@ -377,6 +378,11 @@ for rule 9.
     **The wait ends when the process is asked to stop; the run in flight does not.** Both the termination
     and the interrupt signal set one stop request, installed before anything is built and checked before
     each run, so a stop finishes the current run and exits 0 with one event rather than a traceback.
+17. **A run over a period — yesterday, the last hour — takes the period as an argument.** The process
+    definition works it out for each run — from the time the scheduler gives where it gives one, and the
+    time the run starts where it does not — as the argument's default, and passes it in. The work takes
+    the period as a parameter and never reads the clock to choose it, so a rerun or the backfill of a
+    missed period is the same command with the period given.
 
 ### Once a durable-execution engine is earned
 
