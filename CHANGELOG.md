@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.52.0 — 2026-12-23
+
+Plugin versions in this release: `pyhouse-hex` 0.20.0 (from 0.19.2) and `pyhouse-flat` 0.17.0 (from 0.16.1);
+`pyhouse-universal` 0.34.2, `pyhouse-delivery` 0.15.0, `pyhouse-git` 0.14.0, `pyhouse-secrets` 0.2.0 and `pyhouse`
+0.5.0 are unchanged. `pyhouse-universal`'s skills index only rewords its `hex-restapi-schema` line.
+
+This release bounds what a hexagonal service accepts in a request, makes a flat service's scheduled run over a
+period rerunnable, and corrects hexagonal rules and templates that read wrongly. Nothing needs changing in a
+project that uses the catalogue. A review will now ask for an upper bound on an unbounded request field, a
+period argument on a scheduled run that reads the clock to choose its period, and a data exception translated as
+a refused value rather than the store being down.
+
+### Added
+
+- **Every string and list in a request body has an upper bound** (`hex-restapi-schema`, rule 5): a maximum
+  length on a string, a maximum number of items on a list, and a maximum length on each string item. Where the
+  domain states a limit, the bound restates it; where it states none, the ceiling is the service's own, a named
+  module-level constant in the schema module shared by the create and update bodies. A field whose type already
+  bounds it, such as an enum, a UUID or a date, needs none. The later rules move up by one.
+- **A run over a period takes the period as an argument** (`flat-entrypoint`, rule 17). The process definition
+  works the period out, from the time the scheduler gives or else the time the run starts, as the argument's
+  default and passes it in; the work never reads the clock to choose it. Rerunning a period or backfilling a
+  missed one is the same command with the period given.
+
+### Fixed
+
+- **A hexagonal entity keeps its invariants after every change** (`hex-domain-model` Entity rule 3). A change
+  goes through the entity's constructor again or a method of its own that re-runs the constructor's check,
+  never through a field assigned from outside, which skips `__post_init__`. `hex-application`'s handler rules
+  now defer to it, and the update tests in `hex-test-repository-contract` build the changed entity with
+  `dataclasses.replace` rather than assigning its fields. An entity's identity may be the natural key of an
+  aggregate with no surrogate, not only a minted UUID.
+- **Compensation leaves a cancellation uncaught** (`hex-application`). A cancellation can land after the store
+  write has committed, when an undo would delete what the stored record refers to, so like a crash it
+  propagates and leaves the external write behind. The template is unchanged.
+- **A value the database refuses is a validation error, not the store being down** (`hex-persistence`
+  `REPOSITORY.md`). An SQLSTATE in the data-exception class, `22` — a number past its column's range, a string
+  past its length, a NUL byte in text — becomes the catalogue's validation class carrying that SQLSTATE,
+  matched on the SQLSTATE. It used to answer as the unavailable class: a 5xx logged at error, and a delivered
+  unit redelivered until it dead-letters.
+- **Several contexts in one hexagonal package are subdomains sharing one model** (`hex-conventions` block C),
+  not bounded contexts, and a settings prefix's stem never names a subdomain (`hex-wiring`). An agent asked for
+  a second bounded context no longer lets it share the first's model freely.
+- **A flat service's framework wrapper may import data-access and client packages** to type the dependencies it
+  hands a work unit, never to call them (`flat-layered`). An architecture test written from the old table went
+  red on the family's own HTTP template.
+- **`hex-domain-model`** no longer cites rules that do not exist for the tunable value object, and says why the
+  sort enum's values are lowercase.
+
 ## 0.51.1 — 2026-12-22
 
 Plugin versions in this release: `pyhouse-universal` 0.34.2 (from 0.34.1), `pyhouse-hex` 0.19.2 (from 0.19.1) and
