@@ -53,6 +53,7 @@ before reading the rules:
 | a schema this program owns | rules 10–13, 19, 20 — they are the owner's; the program declares only what it reads, with the owner's types (rule 23), and carries no migration history for it |
 | a schema versioned by migrations | rules 19, 20 |
 | two versions of the program running against it at once — a rolling deploy, or processes of different releases sharing one store | rule 19's expand-then-contract split and the data change's own revision — a single process upgrades the store where it starts, before its first statement, and one revision carries the whole change; such a program refuses to open a store stamped with a revision it does not know |
+| records written whole — a document, a value under a key, a payload column, a row a merge replaces with its newest version | rule 24 — an update that names its columns leaves the others alone |
 
 **Rules 3–6, 8, 9, 14, 16–18, 21 and 22 hold whatever kind of store it is**, SQL or not — a columnar store,
 a document store, a key-value store or a vendor-managed index. A store answering *no* to every question
@@ -255,6 +256,16 @@ is not a poor fit for this skill: the rules that lapse lapse because their subje
     the owner's is invisible to every test and fails only against the real store: a closed set the
     owner keeps as a database enum, declared as text, compares cleanly in the suite and may have no
     comparison with a text parameter in the store itself.
+
+### Records stored whole
+
+24. **An update to a record stored whole keeps the fields it does not know.** A record rewritten from
+    only the fields this version declares loses, with no error, any field another version wrote: during
+    a rolling deploy, after a rollback, or where another program shares the store. Either the store is
+    told to change only the named fields, or the update starts from the stored value and replaces what it
+    changed in it, under rule 16's guard. A field the program retires is removed by name, in a later release,
+    once nothing running reads it. A record rebuilt whole from its source — a projection, a cache entry —
+    keeps nothing.
 
 ## Hard stops
 
