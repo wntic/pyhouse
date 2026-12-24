@@ -98,11 +98,12 @@ def adopt_section(family: str | None, repo: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def prepare(run: Run, setup: bool, fixtures: dict, listing_fraction: float | None) -> Path:
+def prepare(run: Run, setup: bool, fixtures: dict, listing_fraction: float | None, fixtures_dir: Path) -> Path:
     work = Path(tempfile.mkdtemp(prefix="skill-run-"))
     fixture = run.prompt.get("fixture")
     if fixture:
-        shutil.copytree(FIXTURES / fixture, work, dirs_exist_ok=True)
+        shutil.copytree(fixtures_dir / fixture, work, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns("__pycache__", ".*_cache", ".venv"))
     fraction = SETUP_LISTING_FRACTION if setup else None
     if listing_fraction is not None:
         fraction = listing_fraction
@@ -131,7 +132,7 @@ def is_write(name: str, tool_input: dict) -> bool:
 
 
 def execute(run: Run, args: argparse.Namespace, spec: dict, plugins: list[Path], out: Path) -> dict:
-    work = prepare(run, args.setup, spec.get("fixtures", {}), args.listing_fraction)
+    work = prepare(run, args.setup, spec.get("fixtures", {}), args.listing_fraction, args.fixtures)
     text = run.prompt["text"] + spec["levels"][run.level]
     cmd = [
         "claude", "-p", text,
@@ -144,6 +145,9 @@ def execute(run: Run, args: argparse.Namespace, spec: dict, plugins: list[Path],
     ]
     for plugin in plugins:
         cmd += ["--plugin-dir", str(plugin)]
+    if plugins:
+        # The plugins lie outside the working directory: without this a skill's sibling file is refused.
+        cmd += ["--allowedTools", f"Read(/{PLUGINS}/**)"]
     raw = out / "raw" / f"{run.run_id}.jsonl"
     stopped = False
     timed_out = threading.Event()
@@ -194,6 +198,14 @@ def tool_uses(event: dict) -> list[dict]:
     return [c for c in content if isinstance(c, dict) and c.get("type") == "tool_use"]
 
 
+def failed_results(event: dict) -> list[str]:
+    if event.get("type") != "user":
+        return []
+    content = event.get("message", {}).get("content", [])
+    return [c["tool_use_id"] for c in content
+            if isinstance(c, dict) and c.get("type") == "tool_result" and c.get("is_error")]
+
+
 def catalogue_file(path: str) -> str | None:
     """A file of a catalogue plugin read directly, as `<plugin>/<path inside it>`."""
     match = re.search(r"/plugins/(pyhouse[\w-]*)/(.+)$", path)
@@ -202,7 +214,7 @@ def catalogue_file(path: str) -> str | None:
 
 def summarise(raw: Path, meta: dict) -> dict:
     skills: list[dict] = []
-    reads: list[dict] = []
+    reads: dict[str, dict] = {}
     first_write = None
     init: dict = {}
     result: dict = {}
@@ -223,6 +235,9 @@ def summarise(raw: Path, meta: dict) -> dict:
         elif event.get("type") == "assistant" and (message := event.get("message", {})).get("id") not in messages:
             messages.add(message.get("id"))
             usage.update({k: v for k, v in (message.get("usage") or {}).items() if isinstance(v, int)})
+        for failed in failed_results(event):
+            if failed in reads:
+                reads[failed]["failed"] = True
         sub = event.get("parent_tool_use_id") is not None
         for use in tool_uses(event):
             name, tool_input = use["name"], use.get("input", {})
@@ -230,7 +245,7 @@ def summarise(raw: Path, meta: dict) -> dict:
             if name == "Skill":
                 skills.append({"skill": tool_input.get("skill", "?"), "before_write": before, "subagent": sub})
             elif name == "Read" and (found := catalogue_file(tool_input.get("file_path", ""))):
-                reads.append({"file": found, "before_write": before, "subagent": sub})
+                reads[use["id"]] = {"file": found, "before_write": before, "subagent": sub, "failed": False}
             if first_write is None and is_write(name, tool_input):
                 target = tool_input.get("file_path") or tool_input.get("notebook_path") or tool_input.get("command", "")
                 first_write = {"tool": name, "target": target[:200], "subagent": sub}
@@ -243,7 +258,7 @@ def summarise(raw: Path, meta: dict) -> dict:
         "skills": skills,
         "skills_before_write": [s["skill"] for s in skills if s["before_write"]],
         "skills_after_write": [s["skill"] for s in skills if not s["before_write"]],
-        "catalogue_reads": reads,
+        "catalogue_reads": list(reads.values()),
         "first_write": first_write,
         "permission_denied": denied,
         "turns": result.get("num_turns") or len(messages),
@@ -272,7 +287,7 @@ def write_report(out: Path, summaries: list[dict], manifest: dict) -> None:
     for s in summaries:
         before = ", ".join(short(x) for x in s["skills_before_write"]) or "—"
         after = ", ".join(short(x) for x in s["skills_after_write"]) or "—"
-        read = ", ".join(r["file"].split("/skills/", 1)[-1] for r in s["catalogue_reads"]) or "—"
+        read = ", ".join(r["file"].split("/skills/", 1)[-1] + (" (failed)" if r["failed"] else "") for r in s["catalogue_reads"]) or "—"
         fw = s["first_write"]
         first = f"{fw['tool']} `{Path(fw['target']).name if fw['tool'] != 'Bash' else fw['target'][:40]}`" if fw else "none"
         if s.get("timed_out"):
@@ -312,6 +327,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--out", required=True, type=Path, help="directory for raw streams and the report")
     parser.add_argument("--prompts", type=Path, default=ROOT / "tools" / "skill_prompts.json")
+    parser.add_argument("--fixtures", type=Path, default=FIXTURES, help="directory of starting projects")
     parser.add_argument("--only", help="comma-separated prompt ids; required unless --all-prompts")
     parser.add_argument("--all-prompts", action="store_true", help="run every prompt in the file")
     parser.add_argument("--levels", help="comma-separated levels; default every level in the prompt file")
