@@ -5499,3 +5499,29 @@ same as P1, whose run in the first pass was clean; it reopens if a run shows a c
 version unchanged.
 
 **Reverse by:** reverting the commits this entry's branch carries, from the parent of its merge.
+
+### D267 — An update to a record stored whole keeps the fields it does not know, and the book review closes
+Taken by the maintainer (2026-12-24). D265 and D266 left one candidate open, the compatible change to what outlives a
+deploy, until a project existed whose store or queue already holds the older shape. Two were written, and four Opus
+runs made on them without the rule (the lab's `experiments/2026-12-24-older-shape-filter-five/`); each result was
+judged by giving old data to the finished code.
+
+- **A record stored whole.** Asked to add tags to an aggregate kept as one JSON value in Redis and to let it be
+  renamed, with `persistence` and `hex-store-repository` loaded, the agent read the old records correctly in 2 of 2
+  runs, and in 2 of 2 its update rewrote the record from the fields the code declares: a field it did not know was
+  gone after a rename that answered 200, and neither reply mentioned it. Nothing is lost in that release; the loss
+  comes with the next added field, when a replica of the earlier release updates a record the later one wrote. It is
+  earned and written as `persistence` rule 24, for the update alone (*Designing Data-Intensive Applications*, 2nd ed.,
+  ch. 5). Reading an older record is not written: no run got it wrong.
+- **A queued message.** Asked to add a field to an event whose queue and dead letter hold events without it, the agent
+  made the field optional, tested an old event and gave the rollout order in 2 of 2, once with the backlog described
+  in the project's README and once without. Not earned; it reopens if a run or a project shows queued messages refused
+  after a field was added.
+- **A published body**, closed unrun: a field removed or given another type, where D245 found no such break that reached
+  a consumer; and a new required request field, judged weak by its verifier, whose prompt would have ordered the
+  defect. They reopen on a break that reaches a consumer.
+
+The rule is numbered last so that no citation of the others moves. With it the review of the skills against the
+engineering books, backlog 151, is finished.
+
+**Reverse by:** reverting the commits this entry's branch carries, from the parent of its merge.

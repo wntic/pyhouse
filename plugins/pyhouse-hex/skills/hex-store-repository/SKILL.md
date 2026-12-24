@@ -230,7 +230,7 @@ src/myapp/infrastructure/<store-kind>/   # the profile's kind token — infrastr
 ### Records ↔ entities
 
 6. **Private, pure mapping helpers** (`_record_to_entity` / `_entity_to_record`, and the key builder beside them; module functions by `python-packaging` rule 2, pure by `persistence` rule 8). Where rule 5 makes the prefix a setting, the key builder takes it as a parameter. IDs serialize as strings unless the SDK is UUID-native. **Annotate the SDK's own record type on the parameter and narrow with `isinstance` or `typing.cast`** — never `object` plus a row of `# type: ignore[attr-defined]`. An inline ignore is `python-style`'s last resort, for code the checker is wrong about that cannot be restated (its type suppressions); an adapter is the one place the vendor type is allowed, so the code can always be restated and there is nothing to silence.
-7. **The record shape is `persistence` rule 10's**; the aggregate's access patterns and the store's semantics guide it.
+7. **The record shape is `persistence` rule 10's**, and what an update keeps of it is rule 24's; the aggregate's access patterns and the store's semantics guide it.
 8. **An entity is reconstructed from its own stored data.** Never substitute query-side values for stored ones (e.g. an entity rebuilt from a record is built from the record's fields, never patched with the key or the arguments the caller looked it up by); when the read path doesn't consume a stored field, omit it explicitly rather than faking it.
 
 ### Exception translation

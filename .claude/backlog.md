@@ -5,48 +5,6 @@ Remove an entry in the change that does it; record the decision in `DECISIONS.md
 
 ## Proposed
 
-### 151. Review the catalogue's skills against the engineering wiki
-**Proposed** (2026-12-12, by the maintainer). The maintainer's engineering wiki (books on architecture, data
-and testing, still growing, read-only, searched through `qmd`) is now available. Read it beside each skill,
-owner first, for an obligation a book states and the skill lacks, or for a rule a book contradicts. D207
-governs what may come in: a book is a lens on the owning skill and never ships, and a point passes its five
-filters only when an agent without it is seen to get it wrong. The test skills were reworked in D260. The rest can go a
-family at a time, the universal skills first. Every point considered gets a line in the lab, taken or
-not.
-
-**It worked if** a change it leads to catches something in generated code that the catalogue let
-through before.
-
-**First pass done** (2026-12-22, D265): the universal skills, test skills excepted. What it changed needed no run;
-three of the four obligations it found were run and not needed; a compatible change to what outlives a deploy
-waits for a project to run it on; three questions for the maintainer. The
-families are next; all three books `pyhouse-flat` waited for are in.
-
-**Second pass done** (2026-12-22, D266): the `pyhouse-hex` and `pyhouse-flat` skills, test skills excepted.
-What it changed needed no run, the compensation question D265 left open among it; of six obligations it found,
-five were run: two earned, written in `hex-restapi-schema` rule 5 and `flat-entrypoint` rule 17, three not earned; the
-sixth was closed unrun.
-
-**Closed without a rule** (2026-12-22, D266): K3, a public interface's docstring under the no-comment default; T1,
-the image's revision, the build's job under D246; K2, a value the code can choose is not a setting; 5-A2's narrow
-form, an explicit timeout on every network client; 3-H1, a child write advancing its root's version, weak like
-P1, whose first-pass run was clean. **Still open:** P4, C1, A2 and 4-H4, the compatible change to what outlives a
-deploy, wait for a fixture whose store or queue already holds the older shape. 6-F2 written in `flat-entrypoint`
-rule 17 (3 of 4 runs).
-
-**Books in the wiki before each family starts** (set 2026-12-13; each name is the book's directory in the
-wiki's `raw/books/`, and a book is in once its source page reads `status: ingested`; from the wiki's root,
-`grep -l "^raw: raw/books/<directory>/" wiki/sources/*.md | xargs grep '^status:'` prints nothing for a book
-not started).
-The universal skills and `pyhouse-hex` need nothing more: the Python, design, data and domain-driven
-design books they are read against are in. `fluent-python-2nd-edition` and
-`python-concurrency-with-asyncio` would add a second pass over the universal skills, not a reason to wait.
-`pyhouse-flat` waits for the books on messaging, streams and pipelines its workers and
-`at-least-once-delivery` are read against:
-`enterprise-integration-patterns-designing-building-and-deploying-messaging-solutions`, `streaming-systems`
-and `fundamentals-of-data-engineering`. *On 2026-12-13 none of the three was started; check again before
-starting.*
-
 ### 157. A catalogue for frontend work, and whether the language-free plugins move out
 **Proposed** (2026-12-12, by the maintainer). The team has no frontend developer, yet it writes frontends,
 and the maintainer wants a catalogue for that work like pyhouse is for Python. Frontend repositories
@@ -157,4 +115,4 @@ widening the test's tolerance.
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
 D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
-D264).
+D264, D265, D266, D267).
