@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.53.0 — 2026-12-24
+
+Plugin versions in this release: `pyhouse-universal` 0.35.0 (from 0.34.2) and `pyhouse-hex` 0.20.1 (from 0.20.0);
+`pyhouse-flat` 0.17.0, `pyhouse-delivery` 0.15.0, `pyhouse-git` 0.14.0, `pyhouse-secrets` 0.2.0 and `pyhouse` 0.5.0
+are unchanged.
+
+This release keeps an update from silently erasing data another version of the program wrote. Nothing needs changing
+in a project that uses the catalogue. A review will now ask that an update to a record stored whole keep the fields
+the code does not know.
+
+### Added
+
+- **An update to a record stored whole keeps the fields it does not know** (`persistence`, rule 24). It binds where
+  the store holds a record as one value: a document, a value under a key, a payload column, or a row a merge replaces
+  with its newest version. An update that rewrites such a record from only the fields the running version declares
+  erases, with no error, a field another version added, during a rolling deploy, after a rollback, or where another
+  program shares the store. The update now either has the store change only the named fields, or starts from the stored
+  value and replaces what it changed. A retired field is removed by name, in a later release, once nothing running
+  reads it. A record rebuilt whole from its source, such as a projection or a cache entry, is exempt, and so is an
+  update that names its columns. No existing rule changes its number.
+
+### Changed
+
+- **`hex-store-repository` rule 7 points at the new rule** for what an update keeps of a stored record. Its template,
+  which has no update, is unchanged.
+
 ## 0.52.0 — 2026-12-23
 
 Plugin versions in this release: `pyhouse-hex` 0.20.0 (from 0.19.2) and `pyhouse-flat` 0.17.0 (from 0.16.1);
