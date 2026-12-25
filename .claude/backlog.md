@@ -155,6 +155,20 @@ In this order, each step measured against that count before the next:
    The runs spend the usage window, so the batch is the maintainer's call. What is found about each tool goes to
    `.lab/external`, taken or refused.
 
+**Studied 2026-12-25**, over 51 main sessions; nothing is changed yet, each point below awaits the maintainer.
+- **The start** is about 79 thousand tokens: 24 the skill listing, 16 memory, 12 the built-in tools' schemas. It grew
+  by 13 when memory moved to the account. 61 of the 106 listed skills were used by no session. About 12 can go
+  by settings, without touching memory or the catalogue.
+- **The growth** is not code: 5–8% of a typical session's, against 27–28% for documents. The supposition does not hold for
+  main sessions. An epic's entry file alone was enough in none of five sessions read closely.
+- **Delegation.** The rule to use subagents was never loaded there; an older one asking for as few agents as possible
+  was. Handing over reading done only for its conclusion would cut the growth by about 30%, at a higher total cost.
+- **Compactions.** 22 of 41 came from an hour's idleness, not a full context. Of the nine sessions with two or more, five
+  held several tasks and four one epic with separable stages.
+- **A code graph tool**: proposed not to try one, since code is a small part of the growth.
+- **For this catalogue:** `change-reviewer` lists `Skill` among its tools and so pays about 24 thousand tokens a run for
+  the listing; one run in 50 loaded a skill. Taking it out loses the skill it may load to cite an obligation.
+
 **It worked if** the median session of the same kind of work starts lower and reaches its 21st call with clearly
 less in context, and sessions with more than one compaction become rare.
 
