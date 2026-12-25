@@ -110,6 +110,56 @@ widening the test's tolerance.
 
 **Close unbuilt if** the tests made more tolerant hid no defect.
 
+### 167. Do agents use the engineering wiki now?
+**Proposed** (2026-12-25, by the maintainer). **Not before 2027-01-08**: the check needs two weeks of sessions. Until
+2026-12-25 agents saw the instruction to consult the maintainer's engineering wiki before a design decision and
+rarely did: of seven decision records written in the team's meta-repository since 2026-12-16, two had a search of
+their own, and no subagent searched. On 2026-12-25 a personal instructions file there tied the search to the steps
+that write a decision record or a spec, and asked for a line in the reply saying what the wiki gave.
+
+To count, from the transcripts of 2026-12-25 on: the decision records and specs written, how many had a search
+before the decision was settled, whether the pages found were opened or only listed, whether subagents searched,
+and how many times a page changed the decision or its reasons. The last is the one that matters; a search made only
+to fill the line in the reply is a miss. A reminder hook was refused and is not proposed again.
+
+**It worked if** most of the period's decision records had a search first, and at least one decision or its reasons
+changed because of a page.
+
+**If not**, say which failed: the search was not made, it found nothing useful, or what it found changed nothing.
+Each has a different remedy, and the last may mean the instruction is not worth its place.
+
+### 168. What fills a session's context, and whether a code graph tool would help
+**Proposed** (2026-12-25, by the maintainer). The maintainer wants one task per session and at most one
+auto-compaction in it. In the team's meta-repository a session is often half full within minutes: "read this epic
+and look at that" is enough, a design discussion is held wholly in the main session, and work that could go to
+subagents is done there too. The maintainer supposes that agents read the whole code base each time, and asks
+whether a tool that indexes code as a graph of symbols and their uses, queried instead of reading files, solves it.
+
+A first count, over 38 main sessions of that repository in the 14 days to 2026-12-25, says code is not the main
+cause. The median session starts at about 65 thousand tokens before any work, is at 109 thousand by its 11th model
+call and 159 thousand by its 21st. Of the characters that shell commands and file reads returned, about 46% came
+from commands naming documents only, 16% documents and code together, 14% code only, 9% git and the git host, 14%
+the rest. The sorting is by the command's text, so it is rough.
+
+In this order, each step measured against that count before the next:
+1. **The start.** What the 65 thousand tokens are — instructions, skill descriptions, connected tools' schemas,
+   memory — and which of them these sessions never use.
+2. **The documents.** Which are read whole and how large they are; whether an epic's entry file can be enough to
+   begin from, with the rest opened by section.
+3. **Delegation.** Why the main session reads by itself although the maintainer's standing rule is to hand reading
+   to subagents: whether the rule is loaded there at all, and whether the workflows name the steps to hand over.
+   A design discussion stays in the main session; the reading it rests on need not.
+4. **A code graph tool, as a trial.** Compare the candidates, a language server among them, on what they cost the
+   context themselves, Python and TypeScript, several repositories at once, and how the index stays fresh. Then the
+   same few questions about the code, with the tool and without it: tokens spent and whether the answer was right.
+   The runs spend the usage window, so the batch is the maintainer's call. What is found about each tool goes to
+   `.lab/external`, taken or refused.
+
+**It worked if** the median session of the same kind of work starts lower and reaches its 21st call with clearly
+less in context, and sessions with more than one compaction become rare.
+
+**Close step 4 unbuilt if** steps 1–3 bring that, or the trial saves little or answers worse than search does.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
