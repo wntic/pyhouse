@@ -5585,3 +5585,26 @@ traced" is weaker than "none there".
 
 **Reverse by:** taking item 163 from `.claude/backlog.md` as of the parent of this entry's commit, once a defect is
 traced to a test written by a subagent that loaded no Python skill.
+
+### D272 — Seeded rows are there for every test of a flat suite or for none
+Taken by the maintainer (2026-12-27). Corrects `flat-test-integration-setup` rule 6, which wipes the schema after each
+test and said that the next test therefore starts empty.
+
+Where a migration seeds rows that is false for the first test of each process: it finds them, and no later test does. In
+one service, whose fixture is older than the catalogue and has the same gap, this cause took three separate fixes
+in the retro of 2026-12-13 – 12-26, two of them to neighbouring tests in one file.
+
+- **Two ways, both of them alike for every test**, chosen for each seeded table. One that only the migrations write and
+  that references no wiped table is spared from the wipe, which cascades; for any other, the wipe also runs once
+  after migrating.
+- **`test-principles` reliability rule 2 allows the first way.** It asked for an empty store at the start of every test
+  and outranks the family skill, so read literally it forbade sparing a table, which the template's text already
+  allowed. It now excepts rows the schema path seeds alike for every test.
+- **Telling the test to arrange its rows is not enough**, though the backlog item proposed it as the smallest change:
+  the first test still finds the seeds, so its own rows may collide with them and its counts are off.
+- **The wipe after migrating takes nothing from a project**, which the item feared: the wipe after each test already
+  removes the seeds, so only the first test could have relied on them.
+- **The template does not change.** Most services seed nothing, so the rule states the condition and the text beside the
+  template says where each addition goes. The hexagonal setup isolates by rollback and is not touched.
+
+**Reverse by:** reverting the commit that adds this entry.
