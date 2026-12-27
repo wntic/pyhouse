@@ -118,7 +118,7 @@ of secrets. Like `pyhouse-git` it depends on nothing, and no skill may require i
 **`pyhouse` takes no skill.** It exists so one install brings the whole catalogue, and nothing depends
 on it, so no skill may name it. No prefix maps to it, and a skill is never added to it.
 
-**The review artifacts state no rules.** `/pyhouse-delivery:change-review` and the `change-reviewer` subagent behind it review a change for what it breaks and restate no rule a skill owns: their lenses say where to look, each finding stands on a concrete failure scenario, and a skill is cited only where it states the obligation the scenario breaks — never swept for findings. The `spec-reviewer` subagent that reads a feature's spec does the same: its questions say where to look, and each finding stands on two statements that disagree or on a scenario.
+**The review artifacts state no rules.** `/pyhouse-delivery:change-review` and the `change-reviewer` subagent behind it review a change for what it breaks and restate no rule a skill owns: their lenses say where to look, and each finding stands on a concrete failure scenario, never on a skill's rule. The reviewer loads no skill. The `spec-reviewer` subagent that reads a feature's spec does the same: its questions say where to look, and each finding stands on two statements that disagree or on a scenario.
 
 A new skill's directory goes under that plugin's `skills/`, beside its siblings. The plugin's own
 manifest is the single file `.claude-plugin/plugin.json`; nothing else belongs in that directory, and

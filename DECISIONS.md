@@ -3316,6 +3316,7 @@ row and schema-table wording in `persistence`, *A defect's test*, the rule 8 wor
 clause and the two index lines in `test-principles`, and the last sentence of `git-commit-message` rule 5.
 
 ### D187 — A change is reviewed for what it breaks by `/change-review`, whose findings stand on a scenario rather than a rule
+**That a finding cites the skill whose obligation it breaks ended by D268.**
 **That it ships in `pyhouse-universal` ended by D226.**
 **That `/pyhouse-universal:code-review` stays an audit run on request ended by D200.**
 Taken by the maintainer (2026-11-04). Revisits D53 in one respect: D53 and `CLAUDE.md` held that a review
@@ -4363,6 +4364,7 @@ the caller cannot help being made to hand back. Not yet seen on a real gate.
 Code lets an agent wait for a child that is waiting on a command, or delivers the child's report to it.
 
 ### D226 — The review moves to `pyhouse-delivery`, which stops depending on Python
+**That `change-reviewer` cites a Python skill where one is installed ended by D268.**
 Taken by the maintainer (2026-11-30), doing backlog item 130 and the first step of 126. Specs are now
 implemented in repositories that are not Python: 37 of them in a TypeScript frontend, where delivery and
 `change-reviewer` worked unchanged. Installing them brought eighteen Python skills along, and 34 of 71
@@ -5525,3 +5527,21 @@ The rule is numbered last so that no citation of the others moves. With it the r
 engineering books, backlog 151, is finished.
 
 **Reverse by:** reverting the commits this entry's branch carries, from the parent of its merge.
+
+### D268 — The change reviewer loads no skill
+Taken by the maintainer (2026-12-27). Ends one part of D187, that a finding cites the installed skill whose obligation
+its scenario breaks, loading that one skill, and D226's condition on such citations.
+
+An agent that may call `Skill` is given the listing of every installed skill, about 24 thousand tokens where the whole
+catalogue is installed. The reviewer started at a median of 45 thousand; `spec-reviewer`, without the tool, at 19. In
+the 50 review runs of one adopted repository between 2026-12-11 and 2026-12-25, one run loaded a skill, and of 40
+findings three named one and none quoted a rule. The lenses are written in the agent's own text, so what it looks for
+does not change, but for one thing: it no longer compares a break in a published surface with the declared version,
+which moves at the release and not with the change. The pointer to a rule is lost with it.
+
+`Skill` leaves the agent's tools, and with it the sentences that told it to load one and the report's `Cites` line.
+`delivery-implementer` keeps the tool: it writes the code the skills govern, and loaded one in all 44 of its runs.
+
+It reopens if a review misses a defect that a skill's rule, loaded, would have shown.
+
+**Reverse by:** reverting the commit that adds this entry.
