@@ -2,7 +2,8 @@
 
 Topic file of `flat-persistence`. The mechanism-free obligations are rules 1 and 7 in `SKILL.md`, and
 `persistence` rules 1, 2, 4–8 and 15–17; what follows is the **SQLAlchemy async + asyncpg** binding
-that satisfies them, and one paragraph on what `persistence` rule 21 comes to here.
+that satisfies them, and one paragraph on what `persistence` rule 21 comes to here for a
+batched write.
 
 The class that owns a write and builds its statements, the translator that turns the driver's error
 into the service's own, the pure function that maps rows back into the service's declared types.
