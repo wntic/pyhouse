@@ -5677,3 +5677,37 @@ not found why the first run hung; the defect was tagged within the hour. Another
 It reopens if agents stop for failures whose output already names an outage.
 
 **Reverse by:** reverting the commit that adds this entry.
+
+### D275 — No catalogue for frontend work, and the marketplace is not split: backlog 157 closed unbuilt
+Taken by the maintainer (2026-12-27). Item 157 proposed skills for frontend code like the Python ones, and with
+them the split D230 had closed. It was to close if the language-free plugins and a project's own instructions
+already caught the frontend defects on record. Five agents read the code, history and sessions of the team's one
+TypeScript frontend, outside skills and measurements, and this repository; a sixth attacked their findings.
+
+**The item's own condition was not met, and it closes for other reasons.** Three structural defects are caught by
+nothing until they break behaviour: a mechanism copied where it should have been shared, state with more than one
+owner, and folders that import each other in a circle. `change-reviewer` does not look for them, by its brief.
+Against building:
+
+- **They have cost little so far.** About 8 of 73 fixes had a structural cause, some 0.4% of the lines changed. The
+  strongest case is state without one owner: five defects in six weeks, all found without a catalogue.
+- **The rules they need are not about frontends**: share at the second use, one owner for a piece of state, imports
+  one way.
+- **Nothing shows that a skill would hold them.** In all four copies checked the agent had opened the original
+  minutes before, so not knowing of it was not the cause. No measurement of a skill on frontend structure was
+  found, and a frontend skill enabled in that project was loaded by one agent in 139.
+
+The three rules go into that project's `CLAUDE.md`. Whether they hold is not known.
+
+**The split stays closed** (D230): it would buy a name that does not say Python, for eight paired rules held across
+repositories and settings changed by hand in every project that installs the plugins. That also answers what D255
+left waiting: a rule on comments in files no Python skill reaches stays with the project.
+
+Against it: that frontend rests on a detailed `CLAUDE.md`, which a new one starts without. A second, small one in
+plain JavaScript had none, and one of its files, grown from a prototype, passed 1,700 lines. The sessions of one of
+the main authors could not be read.
+
+It reopens if copies keep appearing in that project under the three rules, or a frontend started afresh drifts the
+same way.
+
+**Reverse by:** taking item 157 from `.claude/backlog.md` as of the parent of this entry's commit.
