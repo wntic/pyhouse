@@ -50,7 +50,7 @@ earlier in the session still counts.
 
 | Before you… | Load |
 |---|---|
-| create a branch, or decide how a change reaches `main` | `pyhouse-git:git-branching` |
+| create a branch, land a change, or decide how changes reach `main` | `pyhouse-git:git-branching` |
 | write a commit message, or a request's title or description | `pyhouse-git:git-commit-message` |
 | cut a release | `/pyhouse-git:release` |
 | write a release note | `/pyhouse-git:release-notes` |
