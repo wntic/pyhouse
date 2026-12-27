@@ -173,11 +173,12 @@ start no container and pay for no wipe (reliability rule 2).
 **The wipe asks the store which tables the schema holds**, never the metadata: a `MetaData` knows only
 the tables whose modules the session happened to import, so a test run that never imported one leaves
 its rows behind for the next test. The migration's own version table is spared, so the schema keeps
-the revision it was migrated to. Rows a revision seeds are wiped with the rest; a table whose rows the
-migrations own is spared by name beside the version table, or a test arranges the rows it needs. A
-history that creates tables in a further schema lists that schema beside `current_schema()`. It empties
-them in one statement, one round trip however many tables the schema holds, so asking first which hold
-rows would add a query and save nothing measurable (`test-principles` reliability rule 2).
+the revision it was migrated to. Where a revision seeds rows, rule 6 decides for each such table
+between two additions: its name beside the version table's, or the wipe's statements in a function
+`truncate_all` calls and `engine` calls once before it yields. A history that creates tables in a further
+schema lists that schema beside `current_schema()`. The wipe empties the tables in one statement, one
+round trip however many the schema holds, so asking first which hold rows would add a query and save
+nothing measurable (`test-principles` reliability rule 2).
 
 No placeholder `MYAPP_POSTGRES_` variables are set for collection: nothing in the service builds
 settings or an engine at import (`python-packaging` rule 8), so an unset variable fails only the code
@@ -237,8 +238,12 @@ pure-unit collection pays nothing for it.
    pass it explicitly to whatever needs one.
 6. **The whole-schema wipe has one body, and it runs after the test rather than before.** Cleaning up
    afterwards means a failing test leaves the datastore inspectable under a debugger, and the next test
-   still starts empty. One body wherever it is defined — a second copy is two behaviours waiting to
-   diverge. Shared across distributions, it loses autouse (`## Other bindings`).
+   still starts clean. One body wherever it is defined — a second copy is two behaviours waiting to
+   diverge. Shared across distributions, it loses autouse (`## Other bindings`). **Where a revision seeds
+   rows, the first test of a process would find them and every later one would not** (`test-principles`
+   reliability rule 2). So for each seeded table: one that only the migrations write and that references
+   no wiped table is spared by name, and every test finds its rows; for any other, the same body also runs
+   once between the migration and the first test, and a test arranges the rows it needs.
 7. **Do not request the wipe by name in a test that only uses the rollback connection.** The rollback
    already covers it, and a by-name request loses the autouse ordering that keeps the wipe's exclusive
    table lock from meeting the connection's still-open transaction.

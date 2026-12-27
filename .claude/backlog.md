@@ -160,28 +160,9 @@ In this order, each step measured against that count before the next:
 **It worked if** the median session of the same kind of work starts lower and reaches its 21st call with clearly
 less in context, and sessions with more than one compaction become rare.
 
-### 170. The first test of a process does not start on empty tables where a revision seeds rows
-**Proposed** (2026-12-27, by the maintainer, from the same retro). `flat-test-integration-setup` rule 6 wipes the
-schema after each test and says that "the next test still starts empty". Where a migration seeds rows, that is false
-for the first test of each process: it sees the seeds, and every later one does not, so a test passes or fails by its
-place in the order. In one service this cause took three separate fixes in the period, two of them to neighbouring
-tests in one file, days apart. Its fixture is older than the catalogue, so the template did not cause them; it has the
-same gap.
-
-The smallest change: correct the sentence in rule 6, and say there what the template's text already says of such rows —
-the test arranges those it needs, or the table is spared by name. The larger one: the session fixture runs the same
-wipe once after migrating. Against the larger: a project whose tests rely on seeded rows must then spare those tables,
-and the service that had the failures looked at its fixture and left it as it was. The hexagonal setup isolates by
-rollback and is not touched.
-
-**It worked if** no further test is fixed for having run first.
-
-**Close unbuilt if** the correction only repeats what the template's text says and no test is written wrong for want
-of it.
-
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
 D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
-D264, D265, D266, D267, D270, D271).
+D264, D265, D266, D267, D270, D271, D272).
