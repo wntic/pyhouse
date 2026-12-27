@@ -131,11 +131,13 @@ no push straight to it, and no request merged until its checks pass.
    branch. Precondition: something runs or depends on a version other than the latest.
 
 Rule 4 in git: a fix to unlanded work is committed with `git commit --fixup=<sha>` and folded before
-the request lands by `git -c sequence.editor=: rebase -i --autosquash $(git merge-base origin/<mainline> HEAD)`
-after `git fetch`; the no-op editor accepts the folded plan without opening one. Take
-`git rev-parse HEAD` before the fold and `git diff <before> HEAD` after it: empty, the tree is the one
-already checked; not empty, the fold changed the tree. Before git 2.44, `--autosquash` without `-i` is
-silently ignored and the fixups land as they are.
+the request lands by `git -c sequence.editor=: rebase -i --autosquash $(git merge-base <remote>/<mainline> HEAD)`
+after `git fetch <remote>`, `<remote>` being the one the request lands in — `origin` in a plain clone,
+never a contributor's own fork, whose stale mainline would have the fold rewrite others' commits. The
+no-op editor accepts the folded plan without opening one. Take `git rev-parse HEAD` before the fold and
+`git diff <before> HEAD` after it: empty, the tree is the one already checked; not empty, the fold
+changed the tree. Before git 2.44, `--autosquash` without `-i` is silently ignored and the fixups land
+as they are.
 
 ## Hard stops
 
