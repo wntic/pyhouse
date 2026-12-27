@@ -5545,3 +5545,26 @@ which moves at the release and not with the change. The pointer to a rule is los
 It reopens if a review misses a defect that a skill's rule, loaded, would have shown.
 
 **Reverse by:** reverting the commit that adds this entry.
+
+### D269 — `/kickoff` is removed, and what only it said moves to `CLAUDE.md`
+Taken by the maintainer (2026-12-27). The command started a session: it had the agent read `CLAUDE.md`, the rules on
+skills, the review questions and the backlog, then report where things stood, and it carried the catalogue's purpose,
+the lessons and the way of working.
+
+Most of that is stated where it applies. `CLAUDE.md` loads by itself, `.claude/rules/catalogue.md` when a file under
+`plugins/` is opened, and `QUESTIONS.md` is read by a review and holds the lessons. The command and what it read came to
+about 56 KB, a second reading of `CLAUDE.md` among them, whatever the task was; and 24 commits touched it in three
+months, mostly to follow a change made elsewhere. The maintainer typed it in 18 of the 20 sessions here from 2026-12-12
+to 2026-12-16, and in one of the six from 2026-12-17 to 2026-12-26. Whether the sessions without it went worse was not
+checked.
+
+Four things it alone told a session are now in `CLAUDE.md`: whom the catalogue is for, that committed work is pushed
+without asking while a merge to `main` is the maintainer's, that `.lab/external/` is read before an outside idea is
+considered and written to after, and that the last report in `.lab/retro/` is read before a change to how the work goes
+is proposed. A shorter command that only read the backlog and the log was not taken: a plain question gets the same.
+
+Earlier entries name `kickoff.md` among the files to restore; that part of them no longer applies.
+
+It reopens if sessions start work without what the command told them, and it shows in the result.
+
+**Reverse by:** reverting the commit that adds this entry.
