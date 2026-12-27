@@ -5632,3 +5632,48 @@ in the retro of 2026-12-13 – 12-26, two of them to neighbouring tests in one f
   template says where each addition goes. The hexagonal setup isolates by rollback and is not touched.
 
 **Reverse by:** reverting the commit that adds this entry.
+
+### D273 — No rule that a flaky test is first read as the program's defect: backlog 166 closed unbuilt
+Taken by the maintainer (2026-12-27). Item 166 proposed that a test failing now and then be read as a possible defect of
+the program before it is made more tolerant. It was to close if the tests made more tolerant had hidden no defect.
+
+Forty cases from the history of nine repositories, 2026-11-15 – 12-27, were read by three agents and their verdicts attacked by a
+fourth. No tolerant fix hid a defect nobody knew of. In 30 the test or its environment was at fault; four flaky tests
+showed a defect of the program, and it was fixed; two tolerated a weakness written down at the time; three were never
+explained; one was no case. Whether `test-principles` was loaded did not separate the good fixes from the bad: one
+that failed again was made with it, and two of the four defects were found without it.
+
+Against it: thirteen of the forty came from one session told to reproduce each failure first, so they say little of an
+agent not told; and a tolerance added silently inside a large change could have been missed.
+
+It reopens if a test made more tolerant is found to have hidden a defect.
+
+**Reverse by:** taking item 166 from `.claude/backlog.md` as of the parent of this entry's commit.
+
+### D274 — A passing rerun does not clear a failed check
+Taken by the maintainer (2026-12-27). Widens `git-branching` rule 1, which said that nothing skips the checks before
+landing and was silent on a check that fails once and then passes.
+
+The study behind D273 found what did hide defects. Three of the four that flaky tests showed had first been rerun or
+put down to timing by the agent landing a change. One of those changes was merged with the agent writing that it had
+not found why the first run hung; the defect was tagged within the hour. Another stood for five days after the rerun.
+
+- **The cause, not a count of green runs.** All three passed on the rerun, one after eight passes on the agent's own
+  machine as well.
+- **"The change does not touch that code" is no answer.** It was the reason given twice. The defect was on the
+  mainline already.
+- **A rerun is not forbidden, and an outage does not hold a change.** Where the output shows a runner or a registry at
+  fault, the cause is known.
+- **A person may still land it**, told that it is unexplained: a rare failure can cost more to explain than to accept,
+  and that is not the agent's to weigh.
+- **It is a rule on landing, so it sits here and not in `test-principles`.** `delivery-implementer` already refuses to
+  retry a failed gate as flaky, but binds only itself.
+- **Timing or load is not a cause until something shows it.** Timing was the reason given in two of the three; in the
+  third the runner's memory or CPU was blamed when the test hung again, after the release. A test that timed out says
+  only that it ran out of time, so the rule names this beside the other two assumptions.
+- **None of the three sessions had loaded `git-branching`**, so the rule's text alone would not have reached them. The
+  template block carries it too, since that block is what a project copies into its own instructions.
+
+It reopens if agents stop for failures whose output already names an outage.
+
+**Reverse by:** reverting the commit that adds this entry.

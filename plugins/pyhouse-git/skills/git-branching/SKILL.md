@@ -1,6 +1,6 @@
 ---
 name: git-branching
-description: Use when starting a branch, deciding how a change reaches the mainline, cleaning a branch's history before it lands, or choosing whether a repository needs more than one long-lived branch — in a repository of any language. Owns the one mainline releases are cut from, recording the branching and merge method and the branch-name pattern once per repository, the short-lived one-change branch, folding a fix to unlanded work into the commit it fixes, never rewriting history someone else may have built on, and when a released version earns a maintenance branch. What each commit's message says is `git-commit-message`; computing and cutting the release is `/release`. - Also when asked about GitHub Flow, GitFlow or trunk-based development, a develop or release branch, squash versus merge commit versus rebase merging, force-pushing, rebasing a branch, fixup commits, cleaning up work-in-progress commits, branch names, deleting a merged branch, or hotfixing a released version.
+description: Use when starting a branch, deciding how a change reaches the mainline, cleaning a branch's history before it lands, or choosing whether a repository needs more than one long-lived branch — in a repository of any language. Owns the one mainline releases are cut from, recording the branching and merge method and the branch-name pattern once per repository, the short-lived one-change branch, folding a fix to unlanded work into the commit it fixes, never rewriting history someone else may have built on, and when a released version earns a maintenance branch. What each commit's message says is `git-commit-message`; computing and cutting the release is `/release`. - Also when asked about GitHub Flow, GitFlow or trunk-based development, a develop or release branch, squash versus merge commit versus rebase merging, force-pushing, rebasing a branch, fixup commits, cleaning up work-in-progress commits, branch names, deleting a merged branch, landing a change whose failed check passed on a rerun, or hotfixing a released version.
 ---
 
 # Git — Branching
@@ -40,6 +40,9 @@ file — writing its own default branch for `main`, its forge's word (merge requ
 - `main` is the mainline. It always builds and passes.
 - Releases are tags on `main`.
 - Every change reaches `main` through a request whose checks pass.
+- A check that failed and then passed with nothing fixed still holds the change, until the failure's
+  output or a reproduction shows the cause — not a guess at timing or load — or a person, told it is
+  unexplained, says to land it.
 - A request lands with a merge commit, keeping every commit, so each is cleaned up before it lands —
   fixups folded, work in progress reworded. Squash and rebase merging are off.
 - A branch carries one change, starts from current `main`, and is deleted once it lands.
@@ -74,6 +77,12 @@ no push straight to it, and no request merged until its checks pass.
    cut from it and nowhere else, so a change too large for one short branch lands in steps that each
    pass, or behind a switch that keeps it inert. Where no environment stands between the mainline and
    production, the checks a change passes before landing are the only gate, and nothing skips them.
+   A check that failed and then passed, with no commit between that explains it, has not cleared the
+   change: the fault may be the program's, and may already be on the mainline. It holds the change until
+   the cause is known — shown by the failure's own output or by reproducing it, never assumed from the
+   rerun passing, from the change not touching that code, or from timing or load: a test that timed out
+   shows that it ran out of time, not why — or until a person, told what failed and that nobody knows
+   why, says to land it.
 2. **The strategy is chosen once per repository and recorded where contributors read.** How a change
    reaches the mainline, and the merge method a request lands with, are one decision — not a choice
    per request, because `git-commit-message` puts the convention's check in a different place under
