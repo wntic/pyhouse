@@ -85,7 +85,8 @@ layout. Only this file is loaded automatically, so open the one you need:
   rules 7, 9 and 13.
 - **Read `REPOSITORY.md`** before writing the repository class, its error translator, its row mapper or
   a write that spans statements — it binds rules 1 and 7, and `persistence` rules 1, 2, 4–8 and
-  15–17, and says in prose what `persistence` rule 21 comes to on this stack.
+  15–17, and says in prose what `persistence` rule 21 comes to on this stack for a
+  batched write.
 
 ## Other bindings
 

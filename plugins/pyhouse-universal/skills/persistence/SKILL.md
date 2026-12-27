@@ -1,6 +1,6 @@
 ---
 name: persistence
-description: Use when code reads or writes a datastore, written or reviewed, in any project whatever its architecture — beside the family's data-access skill whenever its templates are written, since the obligations they satisfy are stated here — who owns a transaction, where a driver error is translated and what its context carries, how constraint and table names are derived, how rows map back, which stored type a value gets, how a conflicting, older or concurrent write is resolved, how a batched write is sized, how a paged read orders, how a schema change ships safely, and whether data-access code logs. Owns these store-generic rules and which of them bind given the store's properties; it binds no library and writes no file. The data-access files that satisfy them are the architecture family's — `flat-persistence` in the `pyhouse-flat` plugin, `hex-persistence` or `hex-store-repository` in the `pyhouse-hex` plugin — and the error classes, translation with the cause chained and its fallback are `exception-catalog`'s. - Also when asked whether a repository may commit, why a partial write happened, what a constraint should be named, whether to use a database enum type, whether a timestamp column needs a timezone, how to stop a stale update overwriting a newer one, how to deduplicate writes, how large a batched write's chunks may be, how to page through a table without skipping rows, whether a migration is safe to deploy, whether a repository should log, how a migration chain starts, or whether a cache may take writes.
+description: Use when code reads or writes a datastore, written or reviewed, in any project whatever its architecture — beside the family's data-access skill whenever its templates are written, since the obligations they satisfy are stated here — who owns a transaction, where a driver error is translated and what its context carries, how constraint and table names are derived, how rows map back, which stored type a value gets, how a conflicting, older or concurrent write is resolved, how a batch or long list is sized, how a paged read orders, how a schema change ships safely, and whether data-access code logs. Owns these store-generic rules and which of them bind given the store's properties; it binds no library and writes no file. The data-access files that satisfy them are the architecture family's — `flat-persistence` in the `pyhouse-flat` plugin, `hex-persistence` or `hex-store-repository` in the `pyhouse-hex` plugin — and the error classes, translation with the cause chained and its fallback are `exception-catalog`'s. - Also when asked whether a repository may commit, why a partial write happened, what a constraint should be named, whether to use a database enum type, whether a timestamp column needs a timezone, how to stop a stale update overwriting a newer one, how to deduplicate writes, how large a batched write's chunks may be, how to page through a table without skipping rows, whether a migration is safe to deploy, whether a repository should log, how a migration chain starts, or whether a cache may take writes.
 ---
 
 # Persistence — the store-generic obligations
@@ -226,7 +226,7 @@ is not a poor fit for this skill: the rules that lapse lapse because their subje
     into an empty chain, and each existing store marked at it rather than run through it — or the chain
     stops being replayable from zero.
 
-### Batched writes
+### Batched writes and long lists
 
 21. **Where a write takes a batch — because the volume, the memory bound or the store calls for it,
     never by default — it is one statement per chunk, never a statement per row in a loop, and each
@@ -241,6 +241,15 @@ is not a poor fit for this skill: the rules that lapse lapse because their subje
     small one to cross a chunk edge (`test-principles`, *Datastore contract* rule 7). A statement per
     row turns ten thousand rows into ten thousand round trips; on a store that penalises small writes
     instead — a columnar store merging parts — the constant is a floor.
+
+    **A read, or any other statement, that binds a list stays within the same limit, by the measure the
+    store counts in** — the values bound, or the bytes of the statement, which a short list of long
+    values also crosses. A list that can reach it is split into statements of that size, or handed over
+    in a form the limit does not count — one array value, a temporary or external table — whichever the
+    store offers; a list of what to leave out is never split, since each statement would take the rows
+    the others name. A split read collapses repeated values first, and applies any order, limit or total
+    it promises to the joined result, never only to each chunk. A list whose length and whose values are
+    both bounded far below the limit — a closed set, a page of short keys — is bound as it is.
 
 ### Logging
 

@@ -160,24 +160,6 @@ In this order, each step measured against that count before the next:
 **It worked if** the median session of the same kind of work starts lower and reaches its 21st call with clearly
 less in context, and sessions with more than one compaction become rare.
 
-### 169. The store's request limit, where a read binds a list
-**Proposed** (2026-12-27, by the maintainer, from the retro of 2026-12-13 – 12-26). `persistence` rule 21 and
-`test-principles`, *Datastore contract* rule 7, ask that a statement stay within the store's per-statement limit "where
-a write takes a batch", and say nothing of a read. In that period three repositories, on two kinds of store, had a
-read that bound a list without regard to the limit. One failed in production. One was found on a full export: its list
-was capped at a page, but the values were long and the limit was on the statement's bytes. The third was caught by the
-change review: the write beside it was chunked to respect the limit, and the read of the same ids was not.
-
-The smallest change: a clause in each rule. Any statement that binds a list, a read's included, stays within the
-store's limit, which may be a count or a size in bytes; the test crosses it by the measure the store uses, so with
-long values where that is bytes. Against it: the remedy differs by store — chunks in one, a temporary or external
-table in another — so only the obligation is general, and a list whose length and values are both bounded far below
-the limit needs neither chunks nor a test, which the clause has to say.
-
-**It worked if** the next reads agents write over a caller's list are chunked, or bounded with the bound named.
-
-**Close unbuilt if** the rule cannot be worded without asking for chunks where a list is plainly small.
-
 ### 170. The first test of a process does not start on empty tables where a revision seeds rows
 **Proposed** (2026-12-27, by the maintainer, from the same retro). `flat-test-integration-setup` rule 6 wipes the
 schema after each test and says that "the next test still starts empty". Where a migration seeds rows, that is false
@@ -202,4 +184,4 @@ of it.
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
 D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
-D264, D265, D266, D267, D270).
+D264, D265, D266, D267, D270, D271).

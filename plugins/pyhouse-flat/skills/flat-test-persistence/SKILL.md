@@ -95,9 +95,10 @@ itself — a NUL character, which a Postgres text value cannot hold, is SQLSTATE
 data-exception class — so no constraint had to be invented for the test.
 
 Where a write resolves a conflict by doing nothing, the file gains the no-op test of rule 5; where it
-spans statements, the atomicity test of rule 10; where a method takes a batch, the two tests of rule 6;
-where writes for one key can arrive out of order, the test of rule 13; and, wherever the class reads, a test
-of what each read returns (rule 14) and the forced error on a read (rule 7).
+spans statements, the atomicity test of rule 10; where a method takes a batch, or a read binds a list that
+can reach the store's limit, its tests of rule 6; where writes for one key can arrive out of order, the test
+of rule 13; and, wherever the class reads, a test of what each read returns (rule 14) and the forced error on
+a read (rule 7).
 
 ## Other bindings
 
@@ -130,7 +131,8 @@ of what each read returns (rule 14) and the forced error on a read (rule 7).
    no-op that raises nothing and changes nothing; a write that meets a key already recorded and must
    leave it alone relies on exactly that.
 6. **Where a method takes a batch, it carries the two tests `test-principles`, *Datastore contract*
-   rule 7, states** — a chunk edge crossed and two inputs sharing one key in one call.
+   rule 7, states** — a chunk edge crossed and two inputs sharing one key in one call. A read that binds
+   a list that can reach the store's limit carries the one that rule states for it.
 7. **A forced driver error asserts the catalogue exception the data-access package produces, on a write
    and on a read, each where the class has one** — `test-principles`, *Datastore contract* rule 4. A
    translator the class's methods share is proven once for each, and one several classes on the store

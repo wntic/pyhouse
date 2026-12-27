@@ -5585,3 +5585,27 @@ traced" is weaker than "none there".
 
 **Reverse by:** taking item 163 from `.claude/backlog.md` as of the parent of this entry's commit, once a defect is
 traced to a test written by a subagent that loaded no Python skill.
+
+### D271 — A read that binds a list stays within the store's statement limit
+Taken by the maintainer (2026-12-27). Widens `persistence` rule 21 and `test-principles`, *Datastore contract* rule 7,
+which asked that a statement stay within the store's limit only where a write takes a batch.
+
+In the retro of 2026-12-13 – 12-26 three repositories, on two kinds of store, had a read that bound a list without
+regard to the limit. One failed in production. One was found on a full export: its list was capped at a page, but the
+values were long and the limit was on the statement's bytes. The third was caught by a change review: the write beside
+it was chunked to respect the limit, and the read of the same ids was not.
+
+- **Only the obligation is general.** The remedy is the store's: chunks in one, an array value or a temporary table in
+  another. The rule names the choice and binds none.
+- **A list plainly small is bound as it is.** Without that sentence the rule would ask for chunks around a closed set
+  or a page of short keys. It holds only where the length and the values are both bounded, which the second of the
+  three was not.
+- **A list of what to leave out is never split.** Each part of a split "delete what is not named" deletes the rows the
+  other parts name.
+- **The test crosses the real limit**, where the batch write's crosses a small chunk edge. The mistake seen in a read is
+  a limit nobody thought of, or one counted in the wrong measure, and a small chunk size shows neither. The values
+  need no rows, so the size costs little.
+
+It reopens if agents chunk lists that are plainly small.
+
+**Reverse by:** reverting the commit that adds this entry.
