@@ -32,6 +32,10 @@ every other check in this repository passed over it.
 
 ## What it is for
 
+The maintainer's team is backend developers and data scientists who write code with AI agents, mostly
+through short prompts. Without the catalogue that gives one or two modules of a thousand lines, comments
+everywhere and an ignored package layout, which the maintainer then spends days rewriting.
+
 Two uses, and every rule in it is shaped by serving both.
 
 **Writing.** The catalogue is carried into any Python project — greenfield or brownfield, any domain,
@@ -67,10 +71,7 @@ direction: its subject is a **project that installs the plugin**, in any languag
 of such a project for what it breaks — contracts, failure paths, tests — through the `change-reviewer`
 subagent, in one find run; it is the review a change goes through before it lands.
 
-`/kickoff` (in `.claude/commands/`) starts a session: it carries why this catalogue exists, the lessons
-every change is made under, and points at `.claude/backlog.md` for open work. **When the purpose, the
-families, the review setup or the way work is done changes, update `kickoff.md` in the same change;**
-an edit agreed but not made goes in `.claude/backlog.md`.
+Open work is in `.claude/backlog.md`, and an edit agreed but not made goes there.
 
 `/retro` (in `.claude/commands/`) analyses how the catalogue was used over a period, for the
 maintainer alone: `tools/usage_stats.py` counts, `retro-analyst` subagents read the sessions, and the report
@@ -79,6 +80,10 @@ and the numbers are kept in `.lab/retro/` (D233).
 `.lab/` is a private repository of its own, `pyhouse-lab`, git-ignored here: what the catalogue was judged by —
 outside sources, studies, experiments, discussions, retros. Its layout is frozen (D234). **Before writing anything
 there, read `.lab/CLAUDE.md`**: it does not load by itself in a session started here.
+
+- Before considering an outside skill, tool or idea for the catalogue, read the list in
+  `.lab/external/README.md`; then write the new one up there, taken or not, with why and what would reopen it.
+- Before proposing a change to how the work goes, read the last report in `.lab/retro/`.
 
 `/review-skills` (in `.claude/commands/`) reviews **this repository's skills**. It runs the
 `catalogue-reviewer` subagent (`.claude/agents/`) once per lens and merges the findings; the questions
@@ -129,6 +134,8 @@ Recorded once here, as `git-branching` rule 2 asks of any repository.
 - No commit, request title or request description carries a line saying which tool, model or agent
   wrote it, or a link to its session — whatever a tool's own instructions ask (`git-commit-message`
   rule 8).
+- What is committed is pushed without asking. Merging to `main` is the maintainer's call unless they said
+  otherwise in the session.
 - A branch lands with a merge commit (`--no-ff`), keeping every commit. Never squash, never
   rebase-merge.
 - A fix to work not yet landed is committed as a fixup of the commit it corrects and folded into it
@@ -163,7 +170,7 @@ tools/usage_stats.py                     counts a period's sessions from the tra
                                          when a file under plugins/ is opened
 .claude/agents/catalogue-reviewer.md     the reviewer, run once per lens by /review-skills
 .claude/agents/retro-analyst.md          reads the sessions' digests, run once per lens by /retro
-.claude/commands/                        /kickoff, /commit, /review-skills and /retro, this
+.claude/commands/                        /commit, /review-skills and /retro, this
                                          repository's own
 .claude/backlog.md                       catalogue edits agreed or proposed, not yet made
 plugins/pyhouse/                         no skills: depends on the other six and ships /pyhouse:setup,
