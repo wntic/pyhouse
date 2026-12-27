@@ -155,24 +155,28 @@ In this order, each step measured against that count before the next:
    The runs spend the usage window, so the batch is the maintainer's call. What is found about each tool goes to
    `.lab/external`, taken or refused.
 
-**Studied 2026-12-25**, over 51 main sessions; nothing is changed yet, each point below awaits the maintainer.
+**Studied 2026-12-25**, over 51 main sessions; decided by the maintainer 2026-12-27.
 - **The start** is about 79 thousand tokens: 24 the skill listing, 16 memory, 12 the built-in tools' schemas. It grew
-  by 13 when memory moved to the account. 61 of the 106 listed skills were used by no session. About 12 can go
-  by settings, without touching memory or the catalogue.
+  by 13 when memory moved to the account. 61 of the 106 listed skills were used by no session. On
+  2026-12-27 local settings there hid the bundled and account-synced skills and one tool; about 12 should go.
 - **The growth** is not code: 5–8% of a typical session's, against 27–28% for documents. The supposition does not hold for
   main sessions. An epic's entry file alone was enough in none of five sessions read closely.
 - **Delegation.** The rule to use subagents was never loaded there; an older one asking for as few agents as possible
   was. Handing over reading done only for its conclusion would cut the growth by about 30%, at a higher total cost.
+  The older rule goes, its reason (a tighter usage limit) being gone; that repository's memory is audited in a session
+  of its own.
 - **Compactions.** 22 of 41 came from an hour's idleness, not a full context. Of the nine sessions with two or more, five
-  held several tasks and four one epic with separable stages.
-- **A code graph tool**: proposed not to try one, since code is a small part of the growth.
+  held several tasks and four one epic with separable stages. An epic is to be worked one stage to a session;
+  the rule is proposed to that repository.
+- **A code graph tool**: refused without a trial (step 4 closed), since code is a small part of the growth.
 - **For this catalogue:** `change-reviewer` lists `Skill` among its tools and so pays about 24 thousand tokens a run for
-  the listing; one run in 50 loaded a skill. Taking it out loses the skill it may load to cite an obligation.
+  the listing; one run in 50 loaded a skill. Of 40 findings in those runs, three named a skill and none quoted a
+  rule. Whether to take `Skill` out is **open**.
+
+**Left:** the reviewer's `Skill`, and from 2027-01-10 the same count again over the sessions since 2026-12-27.
 
 **It worked if** the median session of the same kind of work starts lower and reaches its 21st call with clearly
 less in context, and sessions with more than one compaction become rare.
-
-**Close step 4 unbuilt if** steps 1–3 bring that, or the trial saves little or answers worse than search does.
 
 ## Agreed
 
