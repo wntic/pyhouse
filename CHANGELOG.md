@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.53.1 — 2026-12-27
+
+Plugin versions in this release: `pyhouse-delivery` 0.15.1 (from 0.15.0) and `pyhouse-universal` 0.35.1 (from 0.35.0);
+`pyhouse-hex` 0.20.1, `pyhouse-flat` 0.17.0, `pyhouse-git` 0.14.0, `pyhouse-secrets` 0.2.0 and `pyhouse` 0.5.0 are
+unchanged. `pyhouse-universal` only rewords what `meta-skill-author` says about the reviewer.
+
+This release makes each review of a change cheaper. Nothing needs changing in a project that uses the catalogue.
+
+### Fixed
+
+- **The change reviewer no longer carries the listing of every installed skill.** `/pyhouse-delivery:change-review`,
+  and the review inside `/pyhouse-delivery:implement`, paid about 24 thousand tokens for it on every run where the whole
+  catalogue is installed, and almost never loaded a skill. What the reviewer looks for is written in its own text and
+  stays, with two differences: a finding no longer has a `Cites` line naming a skill's rule, and the reviewer no longer
+  compares a break in a published surface with the version the project declares. The break itself is still reported.
+
 ## 0.53.0 — 2026-12-24
 
 Plugin versions in this release: `pyhouse-universal` 0.35.0 (from 0.34.2) and `pyhouse-hex` 0.20.1 (from 0.20.0);
