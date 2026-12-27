@@ -5,27 +5,6 @@ Remove an entry in the change that does it; record the decision in `DECISIONS.md
 
 ## Proposed
 
-### 157. A catalogue for frontend work, and whether the language-free plugins move out
-**Proposed** (2026-12-12, by the maintainer). The team has no frontend developer, yet it writes frontends,
-and the maintainer wants a catalogue for that work like pyhouse is for Python. Frontend repositories
-already install `pyhouse-delivery`, `pyhouse-git` and `pyhouse-secrets`, which hold in any language. A
-frontend catalogue would be the first skills for a second language, and that is the condition D230 set for
-reopening the split it closed: the language-free plugins in a marketplace of their own, the Python
-skills in another and the frontend skills in a third, each with a name that does not say Python.
-
-To answer, in this order. First: what agents get wrong in the team's frontend code, read from its
-repositories and sessions as the Python catalogue was, with the same lessons (generic over sample, a
-defect becomes a rule, templates are copied verbatim). Second: which stack the skills bind, and whether
-`meta-skill-author` and `QUESTIONS.md` hold for them as written. Third: where the skills live. D230's costs
-are the list to settle: the four rules stated for git and Python both, `/pyhouse:setup`'s dependency list,
-which part `tools/` goes with, and moving the plugins already installed.
-
-Item 148's count (D255) is evidence for the first question: from 2026-10-12 to 2026-12-13 agents wrote 154 blocks
-of three or more comment lines in TypeScript files, with no skill on comments loaded.
-
-**Close unbuilt if** the frontend defects on record are ones the language-free plugins and a project's
-own instructions already catch.
-
 ### 162. A base for a meta-repository: its skeleton, its schemas and its obligations
 **Proposed** (2026-12-13, by the maintainer; reopens what D258 left to wait). The team starts every task in one
 meta-repository, and the maintainer wants that approach written down so a new project can start from it. D258 had
@@ -65,9 +44,9 @@ plugin.
 **Where it lives — to be decided, not assumed.** Weigh whether a plugin inside this marketplace is the rational
 home at all. For: the language-free plugins (`pyhouse-git`, `pyhouse-delivery`, `pyhouse-secrets`) already sit
 here outside the Python graph, the base would rely on delivery for each change, and one install sets a project up.
-Against: the base is about how a team organises work, not about writing Python, and item 157 already asks whether
-the language-free plugins move out; a template repository a project is created from, a marketplace of its own, or
-the team's meta-repository itself are the alternatives. Say which, and why, before the first file is written.
+Against: the base is about how a team organises work, not about writing Python, though the language-free plugins
+stay here too (D275); a template repository a project is created from, a marketplace of its own, or the team's
+meta-repository itself are the alternatives. Say which, and why, before the first file is written.
 
 **It worked if** a new project, or the agent of the second check, gets a working meta-repository from the base with
 no line of the team's own content in it, and the team's meta-repository needs no change to satisfy it beyond the
@@ -149,4 +128,4 @@ less in context, and sessions with more than one compaction become rare.
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
 D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
-D264, D265, D266, D267, D270, D271, D272, D273).
+D264, D265, D266, D267, D270, D271, D272, D273, D275).
