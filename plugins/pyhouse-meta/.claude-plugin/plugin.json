@@ -1,0 +1,23 @@
+{
+  "name": "pyhouse-meta",
+  "displayName": "pyhouse — meta-repository",
+  "version": "0.1.0",
+  "description": "The repository every task on a system starts from: the root of a monorepo, or a repository of its own over the repositories of the system's parts. Ships /pyhouse-meta:setup, which lays the base into a new or an existing repository — a manifest of the system's parts, the folders for its map, contracts, decision records, environments, epics and tasks, how each of those is written and when it is closed, and one script that clones the parts, makes and removes worktrees, builds the indexes and checks that everything keeps its form — and, run again, shows where the project's copy of the script differs and replaces it only on a yes. Holds in a system of any language. Installs pyhouse-git and pyhouse-delivery, which own how a change branches and lands and how one change is specified, implemented and reviewed.",
+  "author": {
+    "name": "Yegor Vorobyev"
+  },
+  "homepage": "https://github.com/wntic/pyhouse",
+  "repository": "https://github.com/wntic/pyhouse",
+  "license": "MIT",
+  "keywords": [
+    "meta-repository",
+    "monorepo",
+    "workflow",
+    "setup"
+  ],
+  "commands": "./commands",
+  "dependencies": [
+    "pyhouse-git",
+    "pyhouse-delivery"
+  ]
+}

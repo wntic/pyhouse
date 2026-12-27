@@ -1,0 +1,31 @@
+# The parts of the system: what each is, where it lives, and how to work on it. `scripts/workspace.py check` compares
+# this file with what is on disk and refuses a field that is not listed here. A part is a service, a library, an
+# application, or anything else that is changed and released as one thing. A field with nothing to say is left out.
+#
+# A part lives in one of two places:
+#   path            in this repository: the folder it lies in
+#   default_branch  in a repository of its own, cloned to repos/<name>: the branch a change starts from and lands in
+#     url           its git remote, where it is not <defaults.remote_base>/<name>.git
+#
+# Fields of every part:
+#   role      required: one line, what the part is in the system
+#   lands     who lands changes to it, where that is not the team working here; a session prepares a change for them
+#             or asks them, and never lands it itself
+#   commands  its own entry points, run from its own folder, only these: setup, check (everything a change must pass
+#             before it lands), test (the fast tests), run, other (a table of name → command, for what work on
+#             another part needs)
+#   deploy    one line: how a release reaches the people who use it
+#   docs      where it keeps its decisions, specs and agent instructions: a list of paths inside the part
+#   notes     what a reader would otherwise get wrong
+
+[root]
+name = "<this repository's name>"
+default_branch = "<the branch a change to this repository starts from and lands in>"
+# records_from = "0001"        # decision records with a lower number predate this form, and are not held to it
+
+# [defaults]
+# remote_base = "git@<host>:<group>"
+
+# [parts.<name>]
+# path = "<folder>"            # or default_branch = "main", for a part in a repository of its own
+# role = "<what it is in the system>"

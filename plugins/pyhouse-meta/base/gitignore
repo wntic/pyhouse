@@ -1,0 +1,17 @@
+# Clones of the parts' own repositories, and worktrees
+/repos/
+/worktrees/
+
+# Secrets
+.env
+.env.*
+*.env
+.envrc
+!.env.example
+!.env.sample
+!.env.template
+!.env.dist
+
+# Personal settings
+CLAUDE.local.md
+.claude/settings.local.json

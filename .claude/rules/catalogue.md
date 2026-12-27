@@ -11,7 +11,7 @@ says what is easy to break, and does not replace them.
 
 ## The invariants that are easy to break
 
-**Seven plugins, one-way dependency.** The prefix decides the plugin: unprefixed and `meta-*` →
+**Eight plugins, one-way dependency.** The prefix decides the plugin: unprefixed and `meta-*` →
 `pyhouse-universal`; `hex-*` → `pyhouse-hex`; `flat-*` → `pyhouse-flat`. Family plugins depend on
 `pyhouse-universal`, so a `hex-*`/`flat-*` skill may reference a universal skill freely. A universal
 skill may name a family skill only as an *example* and must still read correctly with that plugin
@@ -58,9 +58,18 @@ hook absent. It refuses by default; the plugin's `mode` option set to `log` only
 `tools/test_secret_files_hook.py` holds the cases it must allow and refuse — run it after any change to
 the hook.
 
-`pyhouse` sits above all six: it depends on each and nothing depends on it, so it may require any of
+`pyhouse-meta` holds no skill: only `/pyhouse-meta:setup` and `base/`, the files it lays into the repository every task on
+a system of several parts starts from, in any language. It depends on `pyhouse-git` and `pyhouse-delivery`, whose rules
+its texts point at rather than restate, and nothing depends on it, `pyhouse` included, since most projects have no use
+for it (D276). A line of `base/` answers the question a template does: would most such repositories have it, whatever
+their product, stack, git host and layout? The project owns the texts once they are laid; `base/scripts/workspace.py`
+stays the plugin's, so a change to a form it reads breaks projects that carry it. The texts and the script state the
+same forms: change both, and run `tools/test_workspace_script.py`. The templates are named `CLAUDE.template.md` and
+`README.template.md` so that no session here loads the first as its own instructions.
+
+`pyhouse` sits above the first six: it depends on each and nothing depends on it, so it may require any of
 them and none of them may name it. It holds **no skill and no rule** — only the dependency list that
-makes the whole catalogue one install, and `/pyhouse:setup`, which runs the other plugins' setup
+brings every skill in one install, and `/pyhouse:setup`, which runs the other plugins' setup
 commands in order and does none of their work itself. A rule or a step written into it is a second copy
 of one its owner already states; it goes in the owning plugin's command instead, and `/pyhouse:setup`
 calls that. Its one step of its own raises the skill-listing budget, which only the whole catalogue

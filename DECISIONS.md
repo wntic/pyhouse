@@ -5143,7 +5143,7 @@ without a person, and a classifier that decides which change needs one.
 
 The maintainer wants the approach described so that a new project can start from it. A plugin or a template for the
 meta-repository still waits on a second one (the lab's study of 2026-11-29): with one, it would copy one
-application's layout. How applications and systems are designed is item 154.
+application's layout *(superseded by D276: written from one, and checked on two systems unlike it)*. How applications and systems are designed is item 154.
 
 **Reverse by:** taking item 152 from its text as of the parent of this entry's commit, when a second project starts
 from the approach, or when a session shows a practice above costing work inside the catalogue's scope.
@@ -5711,3 +5711,39 @@ It reopens if copies keep appearing in that project under the three rules, or a 
 same way.
 
 **Reverse by:** taking item 157 from `.claude/backlog.md` as of the parent of this entry's commit.
+
+### D276 — The base of a meta-repository ships as a plugin of its own, `pyhouse-meta`
+Taken by the maintainer (2026-12-27), closing backlog 162. The team starts every task in one repository that holds what
+concerns the system as a whole, and a new project should be able to start the same way. D258 had this wait for a second
+such repository. There is none, so the risk of copying one application was answered by sorting its content and by two
+checks before landing.
+
+- **A plugin in this marketplace, outside the Python graph, and not a dependency of `pyhouse`**, since most projects have
+  no use for it. A template repository only starts a new project and carries no later fix to it. A marketplace of its own
+  was refused with the split (D275), and would make its dependencies cross marketplaces.
+- **One base for both layouts.** A part lives in a folder of this repository or in a repository of its own, so one manifest
+  describes a monorepo, a repository over many, and a mix. The setup command says when each fits and leaves the choice
+  to the person.
+- **One script with no dependency beyond Python.** It is copied, since CI and people without the plugin run it. A TOML
+  manifest and a script of its own, where the team has YAML and a Makefile, spare a project a package and a clash with
+  its own Makefile. The cost: the team's repository and the base are now two tools, and a fix to one does not reach the
+  other.
+- **The project owns the texts, the plugin the script.** Running the command again replaces the script on a yes and only
+  lists what the texts now lack.
+- **Rules for agents stay in the base.** Whoever installs a Claude Code plugin works with agents, so one stage to a
+  session, what an agent's prompt says and how to get current are general here. A worktree for every change is asked
+  for only where several work on one machine.
+- **The order in which an epic goes from brief to specs is not in it** (D264).
+
+**The checks.** Over the team's own files, with their fields renamed, 8 epics lacked a State heading, two accepted records
+still held open points and one task had no header; the rest passed. Two agents told to look at no other repository laid
+the base for an ML system in four repositories and for a web application in a monorepo. They found the script's worst
+defects, a removal that deleted ignored files in silence among them, and that a team with a tracker needs less of it.
+
+**What stands against it.** Both systems were stubs, and no real project has started from it. The script reads English
+headings and field names only.
+
+It is worth a second look when a real project has worked from it for a month: what it deleted, and what it added.
+
+**Reverse by:** reverting the commit that adds this entry, which removes the plugin; a repository it was laid into keeps
+its files.
