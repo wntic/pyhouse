@@ -43,7 +43,7 @@ Copy from `${CLAUDE_PLUGIN_ROOT}/base/` to the same path, except:
 |---|---|
 | `CLAUDE.template.md` | `CLAUDE.md`; where one exists, add its opening paragraph and the sections it lacks, and under a heading both have, the lines it lacks; change nothing it says |
 | `README.template.md` | `README.md`; where one exists, add *Set up* and *Where to look* if it lacks them |
-| `gitignore` | `.gitignore`; where one exists, append the lines it lacks, the *Secrets* block whole and in its order, since a later line undoes an earlier exception |
+| `gitignore` | `.gitignore`; where one exists, append the lines it lacks, the *Secrets* block whole and in its order, then the repository's own `!` lines for such files again after it, since a later line undoes an earlier exception |
 | `scripts/workspace.py` | the same path, unchanged, with its executable bit set |
 
 - A file that already exists at any other path is shown beside the base's and the person chooses.

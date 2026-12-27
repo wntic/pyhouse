@@ -9,11 +9,12 @@ Needs git and Python 3.11 or later.
 
 ```
 git clone <this repository> && cd <its folder>
-scripts/workspace.py clone      # the parts that live in repositories of their own, into repos/
+scripts/workspace.py clone
 scripts/workspace.py check
 ```
 
-`scripts/workspace.py --help` lists the commands.
+`clone` brings the parts that live in repositories of their own into `repos/`; `scripts/workspace.py --help` lists
+the commands.
 
 ## Where to look
 
