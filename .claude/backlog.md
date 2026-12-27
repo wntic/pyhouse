@@ -169,11 +169,11 @@ In this order, each step measured against that count before the next:
   held several tasks and four one epic with separable stages. An epic is to be worked one stage to a session;
   the rule is proposed to that repository.
 - **A code graph tool**: refused without a trial (step 4 closed), since code is a small part of the growth.
-- **For this catalogue:** `change-reviewer` lists `Skill` among its tools and so pays about 24 thousand tokens a run for
+- **For this catalogue:** `change-reviewer` listed `Skill` among its tools and so paid about 24 thousand tokens a run for
   the listing; one run in 50 loaded a skill. Of 40 findings in those runs, three named a skill and none quoted a
-  rule. Whether to take `Skill` out is **open**.
+  rule. `Skill` is taken out (D268).
 
-**Left:** the reviewer's `Skill`, and from 2027-01-10 the same count again over the sessions since 2026-12-27.
+**Left:** from 2027-01-10, the same count again over the sessions since 2026-12-27.
 
 **It worked if** the median session of the same kind of work starts lower and reaches its 21st call with clearly
 less in context, and sessions with more than one compaction become rare.

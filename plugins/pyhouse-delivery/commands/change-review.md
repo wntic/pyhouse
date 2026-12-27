@@ -35,9 +35,9 @@ State the resolved range and its `--shortstat` in one line.
 
 ## 2. Find
 
-Start one `change-reviewer` in **find** mode, given the target, the repository root, the plugin root
-(`${CLAUDE_PLUGIN_ROOT}`) and the `--tests-at` commit where one was named. There is no second run to
-refute its findings: a wrong one is answered by whoever fixes the change, or by the person landing it.
+Start one `change-reviewer` in **find** mode, given the target, the repository root and the `--tests-at`
+commit where one was named. There is no second run to refute its findings: a wrong one is answered by
+whoever fixes the change, or by the person landing it.
 
 If a subagent type named `change-reviewer` is not available in this session, start a general-purpose
 subagent instead and tell it to read `${CLAUDE_PLUGIN_ROOT}/agents/change-reviewer.md` and act as it
