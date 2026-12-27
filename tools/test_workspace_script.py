@@ -230,6 +230,19 @@ class Check(System):
         self.ok("index")
         self.ok("check")
 
+    def test_two_records_cannot_both_supersede_one(self) -> None:
+        for number, state in (("0001", "superseded by ADR-0003"),
+                              ("0002", "accepted, 2026-01-03, by Ann; supersedes ADR-0001"),
+                              ("0003", "accepted, 2026-01-04, by Ann; supersedes ADR-0001")):
+            self.write(self.root / f"docs/adr/{number}-x.md", RECORD.replace("ADR-0001:", f"ADR-{number}:").replace(
+                "accepted, 2026-01-02, by Ann", state))
+        self.ok("index")
+        self.refused("check", says="whose own does not name ADR-0002")
+        amends = self.root / "docs/adr/0002-x.md"
+        self.write(amends, amends.read_text().replace("supersedes ADR-0001", "amends ADR-0001 §1"))
+        self.ok("index")
+        self.ok("check")
+
     def test_a_status_ends_at_the_next_heading_or_field(self) -> None:
         for after in ("## Notes\n", "Deciders: Ann\n"):
             with self.subTest(after):
@@ -238,11 +251,11 @@ class Check(System):
                 self.assertIn("by Ann |", (self.root / "docs/adr/README.md").read_text())
 
     def test_records_older_than_the_form_are_not_held_to_it(self) -> None:
-        self.write(self.root / "docs/adr/0001-old.md", "# Old\n\nWe chose it.\n")
+        self.write(self.root / "docs/adr/0001-old.md", "# Old\n\n## Status\n\nAccepted\n\nWe chose it.\n")
         self.write(self.root / "docs/adr/0002-one-queue.md", RECORD.replace("ADR-0001:", "ADR-0002:"))
         self.ok("index")
         self.refused("check", says="0001-old.md")
-        self.assertIn("| Old |", (self.root / "docs/adr/README.md").read_text())
+        self.assertIn("| Old | Accepted |", (self.root / "docs/adr/README.md").read_text())
         self.edit_manifest('name = "system"\n', 'name = "system"\nrecords_from = "0002"\n')
         self.ok("check")
 

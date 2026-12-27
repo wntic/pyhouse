@@ -552,11 +552,12 @@ def record_problems(manifest: Manifest) -> list[str]:
         problems += [f"no «## {section}», or nothing in it" for section in RECORD_SECTIONS if not sections.get(section)]
         if "Open points" in sections and not state.startswith("proposed"):
             problems.append("has Open points, though it is no longer proposed")
-        for other in re.findall(r"(?:by|supersedes|amends) ADR-(\d{4})", state, re.IGNORECASE):
+        for verb, other in re.findall(r"(by|supersedes|amends) ADR-(\d{4})", state, re.IGNORECASE):
             if other not in texts or other == number:
                 problems.append(f"its Status names ADR-{other}, not another record")
             elif (not state.startswith(("proposed", "rejected")) and other >= manifest.records_from
-                  and not status_of(texts[other]).startswith("superseded")  # its Status now names only its successor
+                  # a superseded record names only its successor, so one that amended it is no longer named there
+                  and (verb.lower() == "supersedes" or not status_of(texts[other]).startswith("superseded"))
                   and f"ADR-{number}" not in status_of(texts[other])):
                 problems.append(f"its Status names ADR-{other}, whose own does not name ADR-{number}")
         found += [f"{shown(path)}: {problem}" for problem in problems]
@@ -569,7 +570,10 @@ def records_index() -> str:
     rows = []
     for path in records():
         text = path.read_text()
-        rows.append(f"| [{path.name[:4]}]({path.name}) | {re.sub(r'^ADR-[0-9]+: ', '', title_of(text))} | {status_of(text)} |")
+        title = re.sub(r"^ADR-[0-9]+: ", "", title_of(text))
+        # a record older than this form may keep its status under a heading
+        status = status_of(text) or next(iter(sections_of(text).get("Status", "").strip().splitlines()), "")
+        rows.append(f"| [{path.name[:4]}]({path.name}) | {title} | {status} |")
     return "\n".join(out + (["| ADR | Decision | Status |", "| --- | --- | --- |", *rows] if rows else ["None yet."])) + "\n"
 
 
