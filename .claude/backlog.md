@@ -76,24 +76,6 @@ gaps the first check names.
 **Close unbuilt if** the first check finds that most of the skeleton and the schemas are particular to the team's
 system rather than to how a meta-repository works.
 
-### 163. A row of its own for tests in `/pyhouse-universal:adopt`'s table
-**Proposed** (2026-12-13, by the maintainer, from the retro of 2026-12-02 – 12-12). The table the command writes
-into a project's instructions file names the git skills by name and covers Python with one row, "every pyhouse
-skill whose description matches the code you are writing". In that period every run of `delivery-implementer` that
-edited Python loaded a Python skill (26 of 26), and of 14 general-purpose subagents that edited a project's Python
-— mostly fixing tests outside `/pyhouse-delivery:implement` — 8 loaded none, while 12 of them loaded
-`git-commit-message`. No defect was traced to the skill being missed; most of the cases come from one session.
-
-The smallest change: a row "write, change or fix a test, a flaky one included | `pyhouse-universal:test-principles`",
-beside the Python row. Against it: D158 keeps one row for Python so the table does not grow with the catalogue, and
-an orchestrator can name the skill in the brief it gives a subagent instead, at no cost to the catalogue. The test
-skills this row would point at were reworked in D260.
-
-**It worked if** subagents that fix tests outside `/pyhouse-delivery:implement` load `test-principles` in the next
-retro's count.
-
-**Close unbuilt if** the next count shows the misses again with no defect in the tests they wrote.
-
 ### 166. Whether a flaky test is first read as a possible defect of the program
 **Proposed** (2026-12-14, by the maintainer, from the same review). In an audit of 155 failed jobs across ten
 repositories, 44 failures were flaky tests nobody fixed. Of those looked into, three were defects of the program: a
@@ -178,9 +160,46 @@ In this order, each step measured against that count before the next:
 **It worked if** the median session of the same kind of work starts lower and reaches its 21st call with clearly
 less in context, and sessions with more than one compaction become rare.
 
+### 169. The store's request limit, where a read binds a list
+**Proposed** (2026-12-27, by the maintainer, from the retro of 2026-12-13 – 12-26). `persistence` rule 21 and
+`test-principles`, *Datastore contract* rule 7, ask that a statement stay within the store's per-statement limit "where
+a write takes a batch", and say nothing of a read. In that period three repositories, on two kinds of store, had a
+read that bound a list without regard to the limit. One failed in production. One was found on a full export: its list
+was capped at a page, but the values were long and the limit was on the statement's bytes. The third was caught by the
+change review: the write beside it was chunked to respect the limit, and the read of the same ids was not.
+
+The smallest change: a clause in each rule. Any statement that binds a list, a read's included, stays within the
+store's limit, which may be a count or a size in bytes; the test crosses it by the measure the store uses, so with
+long values where that is bytes. Against it: the remedy differs by store — chunks in one, a temporary or external
+table in another — so only the obligation is general, and a list whose length and values are both bounded far below
+the limit needs neither chunks nor a test, which the clause has to say.
+
+**It worked if** the next reads agents write over a caller's list are chunked, or bounded with the bound named.
+
+**Close unbuilt if** the rule cannot be worded without asking for chunks where a list is plainly small.
+
+### 170. The first test of a process does not start on empty tables where a revision seeds rows
+**Proposed** (2026-12-27, by the maintainer, from the same retro). `flat-test-integration-setup` rule 6 wipes the
+schema after each test and says that "the next test still starts empty". Where a migration seeds rows, that is false
+for the first test of each process: it sees the seeds, and every later one does not, so a test passes or fails by its
+place in the order. In one service this cause took three separate fixes in the period, two of them to neighbouring
+tests in one file, days apart. Its fixture is older than the catalogue, so the template did not cause them; it has the
+same gap.
+
+The smallest change: correct the sentence in rule 6, and say there what the template's text already says of such rows —
+the test arranges those it needs, or the table is spared by name. The larger one: the session fixture runs the same
+wipe once after migrating. Against the larger: a project whose tests rely on seeded rows must then spare those tables,
+and the service that had the failures looked at its fixture and left it as it was. The hexagonal setup isolates by
+rollback and is not touched.
+
+**It worked if** no further test is fixed for having run first.
+
+**Close unbuilt if** the correction only repeats what the template's text says and no test is written wrong for want
+of it.
+
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
 D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
-D264, D265, D266, D267).
+D264, D265, D266, D267, D270).
