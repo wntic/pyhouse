@@ -76,22 +76,6 @@ gaps the first check names.
 **Close unbuilt if** the first check finds that most of the skeleton and the schemas are particular to the team's
 system rather than to how a meta-repository works.
 
-### 166. Whether a flaky test is first read as a possible defect of the program
-**Proposed** (2026-12-14, by the maintainer, from the same review). In an audit of 155 failed jobs across ten
-repositories, 44 failures were flaky tests nobody fixed. Of those looked into, three were defects of the program: a
-cancelled batch that kept its demand, a report with no page, a quadratic delete plan. The rest were "fixed" with a
-longer wait or more slack in the test. *Software Engineering at Google* (ch. 23) reads a flaky test as possibly a
-defect first. `test-principles` has reliability rules on waits and deadlines, but no rule says a flaky test is
-first read as a defect of the program before the test is made more tolerant.
-
-To answer first: how many of the tests "fixed" by more time hid a defect, and whether a catalogue skill was loaded
-in the sessions that fixed them. Only a defect seen this way earns the rule (`meta-skill-author` rule 17).
-
-**It worked if** the next flaky tests agents fix name the program's defect where there is one, rather than only
-widening the test's tolerance.
-
-**Close unbuilt if** the tests made more tolerant hid no defect.
-
 ### 167. Do agents use the engineering wiki now?
 **Proposed** (2026-12-25, by the maintainer). **Not before 2027-01-08**: the check needs two weeks of sessions. Until
 2026-12-25 agents saw the instruction to consult the maintainer's engineering wiki before a design decision and
@@ -165,4 +149,4 @@ less in context, and sessions with more than one compaction become rare.
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
 D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
-D264, D265, D266, D267, D270, D271, D272).
+D264, D265, D266, D267, D270, D271, D272, D273).

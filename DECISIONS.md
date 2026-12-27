@@ -5632,3 +5632,20 @@ in the retro of 2026-12-13 – 12-26, two of them to neighbouring tests in one f
   template says where each addition goes. The hexagonal setup isolates by rollback and is not touched.
 
 **Reverse by:** reverting the commit that adds this entry.
+
+### D273 — No rule that a flaky test is first read as the program's defect: backlog 166 closed unbuilt
+Taken by the maintainer (2026-12-27). Item 166 proposed that a test failing now and then be read as a possible defect of
+the program before it is made more tolerant. It was to close if the tests made more tolerant had hidden no defect.
+
+Forty cases from the history of nine repositories, 2026-11-15 – 12-27, were read by three agents and their verdicts attacked by a
+fourth. No tolerant fix hid a defect nobody knew of. In 30 the test or its environment was at fault; four flaky tests
+showed a defect of the program, and it was fixed; two tolerated a weakness written down at the time; three were never
+explained; one was no case. Whether `test-principles` was loaded did not separate the good fixes from the bad: one
+that failed again was made with it, and two of the four defects were found without it.
+
+Against it: thirteen of the forty came from one session told to reproduce each failure first, so they say little of an
+agent not told; and a tolerance added silently inside a large change could have been missed.
+
+It reopens if a test made more tolerant is found to have hidden a defect.
+
+**Reverse by:** taking item 166 from `.claude/backlog.md` as of the parent of this entry's commit.
