@@ -5568,3 +5568,20 @@ Earlier entries name `kickoff.md` among the files to restore; that part of them 
 It reopens if sessions start work without what the command told them, and it shows in the result.
 
 **Reverse by:** reverting the commit that adds this entry.
+
+### D270 — No row of its own for tests in the adopt command's table: backlog 163 closed unbuilt
+Taken by the maintainer (2026-12-27). Item 163 proposed a row naming `test-principles` in the table
+`/pyhouse-universal:adopt` writes into a project's instructions file, because subagents that fix tests outside
+`/pyhouse-delivery:implement` often loaded no Python skill: 8 of 14 in the retro of 2026-12-02 – 12-12. It was to close if
+the next count showed the misses again with no defect in the tests they wrote.
+
+The retro of 2026-12-13 – 12-26 counted five such subagents. Four loaded no Python skill; three of the four wrote tests
+for a one-off script and for measuring tools, and one worked in a service. No defect was traced to a miss. All 49
+runs of `delivery-implementer` that wrote tests loaded `test-principles`, each before its first test. So D158's one row
+for Python stays, and the table does not grow with the catalogue.
+
+Against it: one case in a service is little evidence, and nobody read those tests looking for a defect, so "none
+traced" is weaker than "none there".
+
+**Reverse by:** taking item 163 from `.claude/backlog.md` as of the parent of this entry's commit, once a defect is
+traced to a test written by a subagent that loaded no Python skill.

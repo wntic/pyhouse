@@ -76,24 +76,6 @@ gaps the first check names.
 **Close unbuilt if** the first check finds that most of the skeleton and the schemas are particular to the team's
 system rather than to how a meta-repository works.
 
-### 163. A row of its own for tests in `/pyhouse-universal:adopt`'s table
-**Proposed** (2026-12-13, by the maintainer, from the retro of 2026-12-02 – 12-12). The table the command writes
-into a project's instructions file names the git skills by name and covers Python with one row, "every pyhouse
-skill whose description matches the code you are writing". In that period every run of `delivery-implementer` that
-edited Python loaded a Python skill (26 of 26), and of 14 general-purpose subagents that edited a project's Python
-— mostly fixing tests outside `/pyhouse-delivery:implement` — 8 loaded none, while 12 of them loaded
-`git-commit-message`. No defect was traced to the skill being missed; most of the cases come from one session.
-
-The smallest change: a row "write, change or fix a test, a flaky one included | `pyhouse-universal:test-principles`",
-beside the Python row. Against it: D158 keeps one row for Python so the table does not grow with the catalogue, and
-an orchestrator can name the skill in the brief it gives a subagent instead, at no cost to the catalogue. The test
-skills this row would point at were reworked in D260.
-
-**It worked if** subagents that fix tests outside `/pyhouse-delivery:implement` load `test-principles` in the next
-retro's count.
-
-**Close unbuilt if** the next count shows the misses again with no defect in the tests they wrote.
-
 ### 166. Whether a flaky test is first read as a possible defect of the program
 **Proposed** (2026-12-14, by the maintainer, from the same review). In an audit of 155 failed jobs across ten
 repositories, 44 failures were flaky tests nobody fixed. Of those looked into, three were defects of the program: a
@@ -183,4 +165,4 @@ less in context, and sessions with more than one compaction become rare.
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
 D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
-D264, D265, D266, D267).
+D264, D265, D266, D267, D270).
