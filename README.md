@@ -30,8 +30,8 @@ claude plugin marketplace add wntic/pyhouse
 claude plugin install pyhouse@pyhouse
 ```
 
-`pyhouse` holds no skills of its own. It depends on the other six plugins, so Claude Code installs
-all of them with it, and it ships `/pyhouse:setup`, which sets a repository up for them in one run.
+`pyhouse` holds no skills of its own. It depends on every other plugin but `pyhouse-meta`, so Claude Code
+installs them with it, and it ships `/pyhouse:setup`, which sets a repository up for them in one run.
 
 Each plugin installs and works on its own, but the catalogue is written as one piece and the plugins
 lean on each other beyond what their manifests declare:
@@ -46,6 +46,8 @@ flowchart LR
     pyhouse --> secrets["pyhouse-secrets"]
     hex --> universal
     flat --> universal
+    meta["pyhouse-meta"] --> git
+    meta --> delivery
     universal <-.-> git
 ```
 
@@ -67,15 +69,19 @@ commands yourself.
   in any language: it depends on nothing.
 - **`pyhouse-secrets` alone.** The guard on files of secrets, for a repository in any language: it
   depends on nothing.
+- **`pyhouse-meta`, for a system of several parts.** The base of the repository every task on it starts from. Installed
+  on its own, `claude plugin install pyhouse-meta@pyhouse`, since most projects have no use for it; it brings
+  `pyhouse-git` and `pyhouse-delivery`.
 
 | Plugin | Skills | What it covers |
 |---|---|---|
-| `pyhouse` | 0 | The whole catalogue in one install, and `/pyhouse:setup`, which runs the other plugins' setup commands in order. States no rule of its own. |
+| `pyhouse` | 0 | Every plugin here but `pyhouse-meta` in one install, and `/pyhouse:setup`, which runs the other plugins' setup commands in order. States no rule of its own. |
 | `pyhouse-universal` | 18 | Naming, typing and logging, packaging and re-exports, settings from the environment, the data-access obligations every store meets, what a program owes a message or a webhook delivered at least once and what a relay of a recorded effect owes, the lint, type-check and dependency configuration every distribution carries once, what a version promises and what changes it, the error catalogue, the testing constitution, the workspace root when one repository holds several distributions, the container image a runnable program ships in, a command-line interface's commands, exit codes and test, the architecture chooser, and `/pyhouse-universal:adopt`, which tells a repository's agents which skill governs each kind of Python work. |
 | `pyhouse-hex` | 23 | Ports and adapters: layer boundaries, the composition root, entities and value objects, CQRS handlers, persistence with paired migrations, the REST family, eight test families. |
 | `pyhouse-git` | 2 | `git-commit-message`, the Conventional Commits convention an agent follows whenever it writes a commit message. `git-branching`, how a change reaches the mainline: one merge method per repository, short-lived branches, history cleaned before it lands and never rewritten after. A language-independent `/commit`: stages the named files and reviews the staged diff, then writes a Conventional Commits message whose type carries the release the change earns. `/pyhouse-git:adopt` records in the repository's agent instructions how its changes branch, land and are committed, and turns off the agent's own authorship line. `/install-commit-hook` adds a `commit-msg` hook that refuses a malformed message at commit time. `/release` proposes the next version from the commit types since the last tag, per plugin or package, and cuts it only on an explicit yes. `/release-notes` then drafts the release note for the people using the project — what changed for them, what a break asks of them — from the changes themselves rather than the commit subjects. Depends on nothing; install it on its own. |
 | `pyhouse-delivery` | 2 | How one change is delivered rather than how its code is written. `delivery-spec`, the spec a change is implemented from: short enough to review in one sitting, contracts limited to what other code depends on, and the behaviour its tests are written from; what it says about today's system is checked before any code exists, and its goal, scope and contracts are frozen once it is ready. `/pyhouse-delivery:spec` writes it with you, checks those statements and has a feature's spec read by an agent that did not write it before marking it ready. `delivery-change-contract`, what implementing it may not change without you — a short frozen list, every edit to it caught by a diff rather than forbidden. `/pyhouse-delivery:implement` implements a ready spec through one implementer agent that writes the tests from the spec before the code, then the code, and checks its own work by the gate and, where the change shows only in a running process, a live check; then come the change review and one round of fixes, and you get the merge commit's body, with the spec marked implemented on the branch. `/pyhouse-delivery:change-review` reviews any change, with or without a spec, for what it breaks before it lands. Holds in a repository of any language; depends on nothing. |
 | `pyhouse-secrets` | 0 | A guard that keeps an agent from reading a file of secrets — `.env`, `.env.*`, `*.env`, `.envrc`, never a template such as `.env.example` — or destroying one. Its hook reads what a command does to the file rather than whether it names it: a mention, an existence check, a check that prints no value, appending, editing in place, loading into a process and a copy to a new path git ignores are allowed; reading the content, removing it, writing over it, and a `git clean` or worktree removal that would take it are refused. It runs while the plugin is enabled, with no setup step. It refuses by default; set its `mode` option to `log` in `/plugin` to have it only record what it would refuse, in `decisions.jsonl` in the plugin's data directory. Needs `python3`; depends on nothing. |
+| `pyhouse-meta` | 0 | The repository every task on a system starts from: the root of a monorepo, or a repository of its own over the repositories of the system's parts, in any language. `/pyhouse-meta:setup` lays it into a new or an existing repository: a manifest of the parts, the folders for the system's map, contracts, decision records, environments, epics and tasks, how each is written and closed, and one script that clones the parts, makes and removes worktrees, builds the indexes and checks the forms. Run again, it shows where the project's files differ and replaces the script only on a yes. The script needs Python 3.11 or later. Depends on `pyhouse-git` and `pyhouse-delivery`. |
 | `pyhouse-flat` | 8 | Package-by-technical-role for workers, pipelines and ETL: the package layout and its import contract, the one-time project setup, one package per store owning a service's data access, trigger choice from loop to durable execution, four test families. |
 
 ## Setting up a repository
