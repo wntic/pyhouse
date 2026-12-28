@@ -13,7 +13,8 @@ settings class is shown beside the adapter that reads it: the relational store's
 in `hex-persistence`, `FooClassifierSettings` in `hex-capability-adapter`, `RedisSettings` in
 `hex-store-repository`, `JwtSettings` in `hex-restapi-auth`. The composition roots of that rule are,
 in this catalogue's layout, `src/myapp/containers.py` (the process's container), `migrations/env.py`
-(the migration environment, `hex-project-setup`) and `TestInfrastructureProvider` with its fixtures in
+(the migration environment, `hex-project-setup`), `create_app` for a middleware's settings the container
+cannot hand it in time (`hex-restapi-app` rule 7), and `TestInfrastructureProvider` with its fixtures in
 `tests/integration/conftest.py` (the test infrastructure, `hex-test-integration-setup`), which
 constructs settings with explicit values (`test-principles`).
 
@@ -36,7 +37,7 @@ constructs settings with explicit values (`test-principles`).
 
 `src/myapp/containers.py` is the only file this skill touches. Bindings are grouped into provider classes
 by layer and by subdomain; `create_container` assembles them. **Every dependency is resolved by type** —
-no binding is reached by its attribute name, so renaming a class cannot silently break a call site. The
+no binding is reached by its attribute name. The
 template is the **base** a project extends — the provider classes and the handlers — and binds no
 store, no optional adapter and no feature. **A store's or an add-on's binding lives with what it
 binds**: the relational engine, session factory and repository in `hex-persistence`, the HTTP gateway
@@ -52,9 +53,8 @@ the settings check an entrypoint runs at start — and how an add-on binding mer
 - **`dependency-injector`.** The obligations are identical; what changes is the spelling and one extra
   rule. A `containers.DeclarativeContainer` subclass replaces the provider classes, `providers.*`
   replace the factories, and — the rule dishka does not need — **a binding is reached at the call site
-  by its attribute name, which must be the snake_case form of the class** — the call site writes
-  `<root>.<snake_case_attribute>()`. That name-based contract is unenforced: rename the class and the call
-  site breaks at runtime. Test substitution differs in kind, and its trap is
+  by its attribute name**, by convention the snake_case form of the class: `<root>.<attribute>()`. Nothing
+  enforces that contract: rename the attribute and the call site breaks at runtime. Test substitution differs in kind, and its trap is
   `hex-test-integration-setup`'s.
 
   | dishka | dependency-injector |
@@ -65,9 +65,9 @@ the settings check an entrypoint runs at start — and how an add-on binding mer
   | `provides=IFooRepository` | `providers.Provider[IFooRepository]` annotation |
   | constructor arguments resolved by annotation | each argument passed explicitly |
   | generator factory + `container.close()` | `providers.Resource`, or teardown in the entrypoint |
-  | `FromDishka[T]` at the call site | `container.<snake_case_attribute>()` |
+  | `FromDishka[T]` at the call site | `container.<attribute>()` |
   | an extra provider with `override=True`, before the container is built | `.override()` / `.reset_override()` on a built container |
-  | `resolve_settings` over `SettingsProvider`'s declarations | each provider of the settings sub-container, walked with `.traverse()`, called once at start |
+  | `resolve_settings` over `SettingsProvider`'s declarations | each settings provider, found with `.traverse()`, called once at start |
 
 - **Manual composition — a plain factory module.** A service small enough not to want a framework
   writes `create_container()` as a function that constructs each object and returns a frozen dataclass
@@ -82,7 +82,8 @@ the settings check an entrypoint runs at start — and how an add-on binding mer
 1. **Settings are constructed only at a composition root and bound there by type** (`python-settings`
    rule 13) — never in a handler, an adapter, an entrypoint module or another settings class. An adapter
    receives the whole settings object it reads, by type, as a constructor parameter; nothing below the
-   root reads the environment.
+   root reads the environment. Where an HTTP middleware needs its settings before the container can
+   resolve them, `create_app` is the root that builds them (`hex-restapi-app` rule 7).
 2. **Every settings class the composition root provides is built when the process starts, before it
    serves or takes work** (`python-settings` rule 13). Under a graph that resolves lazily every
    entrypoint takes that step once at start — the REST shell in its lifespan (`hex-restapi-app`), a
