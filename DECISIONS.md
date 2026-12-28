@@ -5839,3 +5839,16 @@ and metrics are contracts. The secrets hook follows the common forms of the Node
 `--env-file`; it stays a best-effort guard (D208). The rest is text deleted or shortened.
 
 **Reverse by:** reverting the commits of the branch that added this entry, each a subject of its own.
+
+### D280 — Alembic's comparison of check constraints stays off in the setup files: backlog 172 closed unbuilt
+Closed by the maintainer (2026-12-28). Item 172 proposed that the setup files switch on `alembic.ext.checkconstraint_byname`,
+with which `alembic check` reports a check constraint added or removed.
+
+It compares names only, so a changed expression passes, and the test at head (D236) that sees one is needed either way.
+Switching it on would add a floor on Alembic's version and invite a reader to take it for that test's replacement.
+
+Against it: where nobody wrote the test at head, a forgotten constraint goes unseen.
+
+It reopens if Alembic compares the expression too, or if a forgotten constraint reaches a deployed schema.
+
+**Reverse by:** taking item 172 from `.claude/backlog.md` as of the parent of this entry's commit.
