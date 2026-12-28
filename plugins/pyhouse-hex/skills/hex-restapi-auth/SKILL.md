@@ -1,6 +1,6 @@
 ---
 name: hex-restapi-auth
-description: Use when an HTTP entrypoint must authenticate its caller or gate a route on a role. Owns the caller identity, the token-verifier port and adapter, the `get_current_user` / `require_role` route dependencies, the role-rank gate, the RFC-7235 challenge, and the 401/403 codes a route advertises because of them — a route's other error codes are `hex-restapi-endpoint`'s. - Adding auth to a REST service, choosing between an authenticated and a role-gated route, wiring a token verifier, or deciding what an authenticated route advertises in OpenAPI.
+description: Use when an HTTP entrypoint must authenticate its caller or gate a route on a role. Owns the caller identity, the token-verifier port and adapter, the `get_current_user` / `require_role` route dependencies, the role gate, the RFC-7235 challenge, and the 401/403 codes a route advertises because of them — a route's other error codes are `hex-restapi-endpoint`'s. - Adding auth to a REST service, choosing between an authenticated and a role-gated route, wiring a token verifier, or deciding what an authenticated route advertises in OpenAPI.
 ---
 
 # Hex REST — Auth
@@ -20,7 +20,7 @@ absence of the feature rather than "skipping auth".
 The principle this binds: **the entrypoint authenticates the caller, resolves a caller identity, and
 passes it inward as ordinary data on a command or query DTO.** No layer below the entrypoint knows how
 authentication happened. Authorization that is a *business* rule is a domain concern; authorization that
-is a *transport* rule — a single role-rank check — belongs here.
+is a *transport* rule — whether the caller's role is one the route allows — belongs here.
 
 ## When to use vs. neighbours
 
@@ -35,7 +35,7 @@ is a *transport* rule — a single role-rank check — belongs here.
 - Adapter form in general — constructor injection, secrets, no logging, no business logic →
   `hex-capability-adapter`; this skill carries only the verifier instance of it.
 - What a settings class declares → `python-settings`; binding lifetimes and composition-root declaration order → `hex-wiring`.
-- Authorization finer than a single role-rank check → `hex-application`; the handler raises
+- Authorization finer than which roles a route allows → `hex-application`; the handler raises
   `ForbiddenError`.
 - The fixtures that mint tokens, the `authenticated_client`, and the unauthenticated-probe invariant →
   `hex-test-restapi-auth`.
@@ -62,7 +62,7 @@ class CurrentUser:
 
 `id` is the credential's subject exactly as the issuer states it. It is converted to the app's own id
 type only where the issuer guarantees that form; otherwise a subject the app did not mint would fail
-to parse and lock a valid caller out. A rank app adds a `role` (*Rank apps only*, below); a tenant is
+to parse and lock a valid caller out. A role app adds a `role` (*Role apps only*, below); a tenant is
 added the same way, and which DTO fields are stamped from the identity, and how a handler scopes by
 them, are `hex-application`'s.
 
@@ -144,7 +144,7 @@ way. The library is declared with that floor, `pyjwt>=2.10`, wherever this verif
 the library checks `exp` only when the claim is present, so the verifier requires it.
 
 **`reason` is one of a fixed set the app owns** — `expired`, `invalid`, `missing_credentials`, and
-`invalid_claims` in a rank app — never the library's exception class name: `context` reaches the
+`invalid_claims` in a role app — never the library's exception class name: `context` reaches the
 response body verbatim, where a client keys on it, and a library upgrade renames its classes
 (`exception-catalog` rule 11).
 
@@ -225,39 +225,34 @@ required here even though the routers carry `route_class=DishkaRoute`**: that ro
 functions, not the `Depends` functions behind them (`hex-restapi-endpoint`). The verifier arrives typed,
 so nothing is cast.
 
-### Rank apps only — the role gate
+### Role apps only — the role gate
 
-Where some route gates on rank, four things are added; an app whose routes only authenticate has none
+Where some route gates on a role, four things are added; an app whose routes only authenticate has none
 of them. `CurrentUser` gains `role: Role`. The verifier requires the claim (`"require": ["exp",
 "sub", "role"]`), builds `CurrentUser(id=claims["sub"], role=Role(claims["role"]))`, and gains one arm —
 `except ValueError` → `UnauthorizedError("invalid token claims", {"reason": "invalid_claims"})` —
 because a role the app does not declare is an unverifiable credential, never a 500.
-`domain/auth/role.py` holds the ladder:
+`domain/auth/role.py` holds the roles:
 
 ```python
 from enum import StrEnum
 
 __all__ = ["Role"]
 
-_RANK = {"LOWER": 0, "HIGHER": 1}
-
 
 class Role(StrEnum):
-    LOWER = "LOWER"
-    HIGHER = "HIGHER"
-
-    def satisfies(self, required: "Role") -> bool:
-        return _RANK[self.value] >= _RANK[required.value]
+    ALPHA = "ALPHA"
+    BETA = "BETA"
 ```
 
-The self-reference is quoted because the name is not bound until the class statement finishes and the
-catalogue bans `from __future__ import annotations` (`python-style`). `LOWER` and `HIGHER` are
-**placeholder ranks**, the way `Foo` is the placeholder aggregate: substitute the app's own members,
-however many it has; a route template names the slot — `Role.<MIN_RANK>` — never a member. Its unit
-test covers `satisfies` at, above and below the bar (`hex-test-domain`).
+`ALPHA` and `BETA` are **placeholder roles**, the way `Foo` is the placeholder aggregate: substitute the
+app's own members, however many it has; a route template names the slot — `Role.<ROLE>` — never a member.
+Roles carry no order here: where the app's do, a route still names each one it allows. An identity that
+carries several roles holds a `frozenset` of those the app declares, ignoring the rest, and the gate
+tests for an overlap; scopes are held the same way, and a route requires every one it names.
 
 `restapi/dependencies.py` gains the gate below `get_current_user`, and `require_role` joins its
-`__all__`. The gate is a callable class, not a closure, so the role it gates on is a typed attribute:
+`__all__`. The gate is a callable class, not a closure, so the roles it allows are a typed attribute:
 
 ```python
 from fastapi import Depends
@@ -267,20 +262,20 @@ from myapp.domain.exceptions import ForbiddenError
 
 
 class _RoleDependency:
-    def __init__(self, required: Role) -> None:
-        self.required_role = required
+    def __init__(self, allowed: frozenset[Role]) -> None:
+        self.allowed_roles = allowed
 
     def __call__(self, user: CurrentUser = Depends(get_current_user)) -> CurrentUser:
-        if not user.role.satisfies(self.required_role):
+        if user.role not in self.allowed_roles:
             raise ForbiddenError(
-                "Insufficient role",
-                {"required": self.required_role.value, "actual": user.role.value},
+                "Role not allowed",
+                {"allowed": sorted(role.value for role in self.allowed_roles), "actual": user.role.value},
             )
         return user
 
 
-def require_role(required: Role) -> _RoleDependency:
-    return _RoleDependency(required)
+def require_role(*allowed: Role) -> _RoleDependency:
+    return _RoleDependency(frozenset(allowed))
 ```
 
 ## The error-handler auth branch
@@ -391,16 +386,16 @@ ordering and the settings lifecycle follow `hex-wiring`.
 3. **Identity is resolved once, at one place.** A route never parses the authorization header, decodes a
    token, or constructs a verifier. The verifier reaches the dependency from the composition root, by
    its port type, like anything else.
-4. **The gate is a declared dependency, not code in the route body.** No hand-rolled rank comparison
-   after the identity is bound. A rule more nuanced than a single role rank is a handler concern; the
+4. **The gate is a declared dependency, not code in the route body.** No hand-rolled role check
+   after the identity is bound. A rule more nuanced than which roles are allowed is a handler concern; the
    handler raises the forbidden class.
-5. **The required rank is visible at the call site.** `require_role(Role.X)` is called inline at each
-   route; do not memoize it at module level (`_gate = require_role(Role.HIGHER)`) — the role is the most
+5. **The allowed roles are visible at the call site.** `require_role(Role.X)` is called inline at each
+   route; do not memoize it at module level (`_gate = require_role(Role.BETA)`) — the role is the most
    important detail in a route review.
-6. **Two dependencies, and they are exhaustive**: authenticate-only, and authenticate-plus-rank. Do not
-   combine the authenticate-only form with a role check — use the rank form.
+6. **Two dependencies, and they are exhaustive**: authenticate-only, and authenticate-plus-role. Do not
+   combine the authenticate-only form with a role check — use the role form.
 7. **The advertised codes match the chosen dependency.** Authenticate-only advertises the
-   unauthenticated code; rank-gated advertises the unauthenticated **and** the forbidden code; no
+   unauthenticated code; role-gated advertises the unauthenticated **and** the forbidden code; no
    dependency advertises neither. A code no route can produce is a lie in the published document
    (`hex-restapi-endpoint`).
 8. **A challenge, where the scheme defines one, carries the scheme and nothing else.** The realm is
@@ -410,8 +405,9 @@ ordering and the settings lifecycle follow `hex-wiring`.
 9. **In an app that has auth, authentication is the default for a non-public route.** A "trusted
     internal" route that skips auth is forbidden; internal-only access is enforced at the network or
     gateway layer. This does **not** manufacture auth on an app that has none.
-10. **A rank ladder is the app's own** — a rank-ordered enum with a rank-satisfaction method, whose
-    members and their number belong to the app; a route template names the slot, never a member.
+10. **The roles are the app's own** — a closed set whose members and their number belong to the app, and
+    a gate names every role it allows rather than assuming an order among them; a route template names the
+    slot, never a member.
 11. **Auth-derived values come from the resolved identity, never from the request.** Which DTO fields
     they are, and how a handler scopes by them, are `hex-application`'s.
 12. **The identity type is a domain type.** The verifier returns it; the credential's own wire shape —
@@ -434,7 +430,7 @@ ordering and the settings lifecycle follow `hex-wiring`.
 ## Package wiring
 
 `domain/auth/` is a subdomain package — its `__init__.py` re-exports `CurrentUser` and
-`ICanVerifyToken` (and `Role` in a rank app), which every `from myapp.domain.auth import ...` above resolves against — and
+`ICanVerifyToken` (and `Role` in a role app), which every `from myapp.domain.auth import ...` above resolves against — and
 `infrastructure/jwt/` an infrastructure one; both follow `python-packaging`, with the layer placement
 in `hex-architecture`. `restapi/dependencies.py` sits in the entrypoint package `hex-restapi-app` creates, under that package's entrypoint carve-out.
 
@@ -448,5 +444,5 @@ in `hex-architecture`. `restapi/dependencies.py` sits in the entrypoint package 
 - The translator is asked to branch on more than the unauthorized class → stop, use `hex-restapi-app`
   (rule 3).
 - The verifier is asked to log, retry or cache → stop, use `hex-capability-adapter`; an adapter is thin.
-- Asked for authorization finer than a single role rank — per-row ownership, a policy matrix, a third
+- Asked for authorization finer than which roles a route allows — per-row ownership, a policy matrix, a third
   kind of auth dependency → stop, use `hex-application`; the handler raises `ForbiddenError`.

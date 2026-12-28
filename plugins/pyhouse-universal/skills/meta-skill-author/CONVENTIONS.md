@@ -54,7 +54,7 @@ too. The counts in every heading are the number of directories on disk.
 - `hex-restapi-app` — Establish the shared shell before adding resource routers; the shell it lays presumes no authentication and no declared middleware, CORS included; the status each error class answers with, and a status a middleware emits, are registered here.
 - `hex-restapi-endpoint` — Maps transport inputs to application calls while keeping domain logic out of the route body, and keeps the errors the route advertises aligned with what it can actually produce; a route that carries a file moves the bytes and nothing else.
 - `hex-restapi-schema` — Match the domain filter's chosen pagination shape and the command DTO's partial-update contract.
-- `hex-restapi-auth` — Add only when a route needs its caller's identity; a service whose routes need none, behind a gateway or not, declares no auth and skips it. The caller is an opaque subject, and a rank exists only where a route gates on one.
+- `hex-restapi-auth` — Add only when a route needs its caller's identity; a service whose routes need none, behind a gateway or not, declares no auth and skips it. The caller is an opaque subject, and a role exists only where a route gates on one.
 
 ### Hex tests (8)
 
@@ -226,8 +226,8 @@ Vocabulary only the `hex-*` skills use:
 - Protocol `IFooRepository` in `i_foo_repository.py`; capability `ICan<Verb>` in `i_can_<verb>.py`
 - Commands/queries `CreateFooCommand`, `ListFoosQuery`, `CreateFooHandler`, `ListFoosResult`
 - REST `FooResponse`, `FooListResponse`, `FooCreateRequest`, `FooUpdateRequest`, router `restapi/routers/foos.py`
-- Auth `Role.LOWER` / `Role.HIGHER` — the placeholder rank ladder, two positional members, lower first,
-  which a project replaces with its own
+- Auth `Role.ALPHA` / `Role.BETA` — the placeholder roles, two members with no order between them, which a
+  project replaces with its own
 
 ## Banned vocabulary
 

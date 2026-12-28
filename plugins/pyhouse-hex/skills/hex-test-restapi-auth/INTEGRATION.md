@@ -112,7 +112,7 @@ def authenticated_client(
     return _factory
 ```
 
-A rank app adds `role: Role | None = None` before `**extra_claims`, importing `Role` from
+A role app adds `role: Role | None = None` before `**extra_claims`, importing `Role` from
 `myapp.domain.auth`, and sets `claims["role"] = role.value` when one is given.
 
 ## The `container` substitution this skill adds
@@ -271,8 +271,8 @@ async def test_create_foo_returns_the_created_foo(authenticated_client: Callable
     assert response.json()["name"] == "alpha"
 ```
 
-A rank app passes `role=` and adds the below-the-bar case (rule 17), asserting `ForbiddenError.code`;
+A role app passes `role=` and adds the refused-role case (rule 17), asserting `ForbiddenError.code`;
 on a mutation that rejection also shows nothing was written — read it back as an allowed caller
-(`authenticated_client(...)` twice, rule 6). Its `Role.LOWER` / `Role.HIGHER` are the catalogue's
+(`authenticated_client(...)` twice, rule 6). Its `Role.ALPHA` / `Role.BETA` are the catalogue's
 **placeholder** pair (`hex-restapi-auth`) — substitute the app's own members, however many it has.
 

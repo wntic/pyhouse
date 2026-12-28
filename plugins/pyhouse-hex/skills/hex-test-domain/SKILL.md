@@ -113,9 +113,6 @@ def test_values() -> None:
     assert FooStatus.BETA == "BETA"
 ```
 
-An enum may carry a pure method over its own values; its test adds that method at, above and below
-the bar. The rank-ordered `Role` in `hex-restapi-auth` is the worked one.
-
 ### Domain service — orchestrator, on the fake of its port
 
 ```python

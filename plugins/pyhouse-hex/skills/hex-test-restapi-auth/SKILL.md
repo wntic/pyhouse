@@ -102,7 +102,7 @@ Consult `test-principles` for the testing constitution.
    test's credential.** Tokens are not reused across tests, calls, or roles; a test that needs two roles
    in one body calls `authenticated_client(...)` twice.
 7. **Mint only what the identity type declares; pass everything else via `extra_claims`.** The factory
-   bakes in the subject, and the rank where the app has one, and nothing more (`hex-restapi-auth`).
+   bakes in the subject, and the role where the app has one, and nothing more (`hex-restapi-auth`).
    Anything further this app's identity carries (a tenant id, a display name, …) is the caller's to
    pass via `extra_claims`, pinned only when a test must share it with a fixture row (don't reuse such
    a value across unrelated tests). Never hardcode one app's identity
@@ -150,9 +150,9 @@ Consult `test-principles` for the testing constitution.
 
 ### Endpoint-level assertions
 
-17. **A role-gated route is tested from below the bar as well as above it.** A happy path at the
-    required rank, and a rejection at a lower one; a route whose gate is never exercised from below is
-    a gate nothing proves.
+17. **A role-gated route is tested from outside the gate as well as inside it.** A happy path under a
+    role it allows, and a rejection under one it does not; a route whose gate never refuses anyone in
+    the suite is a gate nothing proves.
 18. **Where a resource is tenant-scoped, a test reads another tenant's row and asserts 404** —
     `hex-application` caller-derived rule 1; 403 would leak existence.
 
@@ -162,7 +162,7 @@ Consult `test-principles` for the testing constitution.
   and `myapp.infrastructure.jwt.*`; no `myapp.application.*` and no `myapp.restapi.*` — it drives the
   adapter directly.
 - The api conftest adds `httpx2`, `jwt` (PyJWT), `cryptography.hazmat.*` and
-  `myapp.infrastructure.jwt`, and `myapp.domain.auth` in a rank app; full annotations on the factory and its `_factory` closure.
+  `myapp.infrastructure.jwt`, and `myapp.domain.auth` in a role app; full annotations on the factory and its `_factory` closure.
 - The probe adds `pytest`, `fastapi`, `fastapi.routing`, `httpx2`, `myapp.restapi.main`,
   `myapp.domain.exceptions` for the `UnauthorizedError.code` constant it asserts against, and
   `myapp.infrastructure.jwt` with `tests.helpers.jwt` for the untrusted credential. It never imports `myapp.containers`: `create_app()` builds the real

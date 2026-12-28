@@ -111,11 +111,11 @@ subject-format case to test. An absent claim lands on the library's own invalid-
 carry a valid signature and still not describe a caller. Every case on that arm asserts the same stable
 `reason`, never the library's class name (`hex-restapi-auth`).
 
-### Rank apps only — the role claim
+### Role apps only — the role claim
 
-Where a route gates on rank (`hex-restapi-auth`), the verifier also requires and parses `role`, which
+Where a route gates on a role (`hex-restapi-auth`), the verifier also requires and parses `role`, which
 adds a check of its own. `_token`'s default claims and the happy-path expectation grow the role
-(`{"sub": _SUBJECT, "role": Role.HIGHER.value}`, `CurrentUser(id=_SUBJECT, role=Role.HIGHER)`, with
+(`{"sub": _SUBJECT, "role": Role.ALPHA.value}`, `CurrentUser(id=_SUBJECT, role=Role.ALPHA)`, with
 `Role` imported beside `CurrentUser`), and two cases join the module:
 
 ```python
@@ -137,7 +137,7 @@ def test_verify_undeclared_role_raises_unauthorized_error() -> None:
     assert exc_info.value.context == {"reason": "invalid_claims"}
 ```
 
-A role the app does not declare lands on the claim-parsing arm, which an app without rank does not have.
+A role the app does not declare lands on the claim-parsing arm, which an app without roles does not have.
 
 `sign_token` is the same helper the integration fixtures use — one signer for the whole suite, so a
 change to the claim shape cannot leave the unit and integration paths minting different tokens. `_token`
