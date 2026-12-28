@@ -177,8 +177,7 @@ the revision it was migrated to. Where a revision seeds rows, rule 6 decides for
 between two additions: its name beside the version table's, or the wipe's statements in a function
 `truncate_all` calls and `engine` calls once before it yields. A history that creates tables in a further
 schema lists that schema beside `current_schema()`. The wipe empties the tables in one statement, one
-round trip however many the schema holds, so asking first which hold rows would add a query and save
-nothing measurable (`test-principles` reliability rule 2).
+round trip however many the schema holds.
 
 No placeholder `MYAPP_POSTGRES_` variables are set for collection: nothing in the service builds
 settings or an engine at import (`python-packaging` rule 8), so an unset variable fails only the code

@@ -122,9 +122,9 @@ where several distributions share the store (rule 4) — so whatever applies the
 `alembic.ini` beside `migrations/` (rule 6). Alembic takes no lock of its own, so `persistence`
 rule 19's one job per deploy is the exclusion. The revision lands in `migrations/postgres/versions/`.
 Autogenerate compares tables, columns, types, nullability, indexes, unique and foreign-key constraints; it
-does not compare a `CheckConstraint` nor a partial index's predicate, so a change to either is written into
+does not compare a `CheckConstraint` by default, nor a partial index's predicate, so a change to either is written into
 the revision by hand — a closed set's values written out in the enum's order, never imported from the enum
-the metadata builds them from (`persistence` rule 11) — and a test at head compares both against the
+the metadata builds them from (`persistence` rule 11) — and, where the schema has either, a test at head compares it against the
 metadata (`persistence` rule 20). Postgres stores both in its own rendering — `IN (…)` comes back as
 `= ANY (ARRAY[…])` with casts — so that test never compares the declared text with the stored: it creates
 the tables in a scratch schema on the rollback-scoped `connection` (`metadata.create_all` under a

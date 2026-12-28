@@ -110,8 +110,8 @@ that:
   own logging setup, called once before the run — in place of the generated `fileConfig` call on
   `alembic.ini`, which would give the tool's records their own handler and format beside the service's
   structured stream (`python-logging` rule 3);
-- offline mode is refused rather than half-supported — the generated offline branch is replaced by an
-  error, because every migration runs against a live connection;
+- offline mode is refused, unless someone applies the SQL it prints — the generated offline branch is
+  replaced by an error, because every migration runs against a live connection;
 - the tool's explanatory comments go, as they do from any source file (`python-style`, Comments).
 
 **The revision template is kept as `init` writes it, with three edits: its annotations, its import order
@@ -177,7 +177,7 @@ like any revision.
    change.
 7. **The generated bootstrap is the tool's starting point, not the bootstrap.** Lay it with the tool's
    own init, then change what it wrote to meet rules 5 and 6, configure logging as the service's other
-   processes do, refuse offline mode, and render revisions in `python-style`'s forms and the linter's
+   processes do, refuse offline mode unless someone applies the SQL it prints, and render revisions in `python-style`'s forms and the linter's
    import order.
 8. **The chain is rooted as `persistence` rule 20 says**, spelled under Alembic as in *The root of the
    chain* above.
