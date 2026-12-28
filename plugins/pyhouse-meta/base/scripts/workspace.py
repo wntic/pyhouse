@@ -407,7 +407,6 @@ def link_holds(target: Path) -> bool:
 
 # ── the backlog ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
-KINDS = ("fix", "feature", "docs", "ask", "decision", "operation", "idea")
 TASK_REQUIRED = ("Kind", "Who", "Since")
 TASK_FIELDS = {*TASK_REQUIRED, "Parts", "Where", "Source", "Waits on"}
 
@@ -448,14 +447,20 @@ def backlog_tasks() -> list[Task]:
     return [read_task(path) for path in sorted(BACKLOG.rglob("*.md")) if path.name != "README.md"]
 
 
+def all_tasks() -> list[Task]:
+    return backlog_tasks() + [read_task(path) for path in sorted(EPICS.glob("*/tasks/*.md"))]
+
+
+def unknown_task_fields() -> list[str]:
+    """Fields this script does not read: a project's own, or a misspelt one, so they are named and not refused."""
+    return [f"{shown(task.path)}: {name}" for task in all_tasks() for name in task.fields if name not in TASK_FIELDS]
+
+
 def task_problems(manifest: Manifest) -> list[str]:
     found = []
-    for task in backlog_tasks() + [read_task(path) for path in sorted(EPICS.glob("*/tasks/*.md"))]:
+    for task in all_tasks():
         problems = [] if task.title else ["no «# title» on its first line"]
         problems += [f"lacks {name}" for name in TASK_REQUIRED if not task.fields.get(name)]
-        problems += [f"has {name}, not a field of a task" for name in task.fields if name not in TASK_FIELDS]
-        if task.fields.get("Kind", KINDS[0]) not in KINDS:
-            problems.append(f"Kind is one of {', '.join(KINDS)}")
         if task.fields.get("Since") and not is_day(task.fields["Since"][:10]):
             problems.append("Since begins with a date, YYYY-MM-DD")
         problems += [f"Parts names {name}, not in parts.toml" for name in task.parts if name not in manifest.names]
@@ -638,6 +643,8 @@ def check(manifest: Manifest) -> int:
               if not path.is_file() or path.read_text() != text]
     for problem in found:
         print(f"! {problem}")
+    for field in unknown_task_fields():
+        print(f"? {field} is a field this script does not read")
     if unchecked:
         print(f"not checked, not cloned: {', '.join(unchecked)}")
     print(f"check: {len(found)} problem(s)" if found else "check: ok" + (" for the rest" if unchecked else ""))

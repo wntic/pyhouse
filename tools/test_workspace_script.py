@@ -155,11 +155,10 @@ class Check(System):
 
     def test_task_mistakes_are_named(self) -> None:
         for old, new, says in (
-            ("Kind: fix", "Kind: bug", "Kind is one of"),
+            ("- Kind: fix\n", "", "lacks Kind"),
             ("Since: 2026-01-02", "Since: soon", "Since begins with a date"),
             ("Parts: api", "Parts: web", "Parts names web"),
             ("- Who: anyone\n", "", "lacks Who"),
-            ("Parts: api", "Parts: api\n- Wait on: [b](b.md)", "has Wait on"),
             ("Parts: api", "Parts: api\n- Waits on: b", "Waits on links the tasks"),
             ("Parts: api", "Parts: api\n- Waits on: [b](b.md)", "waits on b, no such task"),
         ):
@@ -167,6 +166,11 @@ class Check(System):
                 self.write(self.root / "backlog/area/a.md", TASK.replace(old, new))
                 self.ok("index")
                 self.refused("check", says=says)
+
+    def test_a_kind_and_a_field_of_the_projects_own_pass(self) -> None:
+        self.write(self.root / "backlog/a.md", TASK.replace("Kind: fix", "Kind: research\n- Priority: high"))
+        self.ok("index")
+        self.assertIn("backlog/a.md: Priority is a field this script does not read", self.ok("check"))
 
     def test_a_stale_index_is_named(self) -> None:
         self.write(self.root / "backlog/a.md", TASK)

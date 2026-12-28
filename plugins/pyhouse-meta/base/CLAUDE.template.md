@@ -34,7 +34,8 @@ the same change.
 
 ## Where a decision goes
 
-- It concerns one part: that part's own `docs/adr/`.
+- It concerns one part: where that part keeps its decisions (`docs` in `parts.toml`); where it keeps none yet, its own
+  `docs/adr/`.
 - It changes a contract between parts, or needs changes in more than one: `docs/adr/` here
   ([workflows/decisions](workflows/decisions.md)).
 - Any change to a contract updates `docs/contracts/README.md` as part of the same work.

@@ -1,8 +1,8 @@
 # Decision records
 
 A decision that changes a contract between parts, or needs changes in more than one, is a record in `docs/adr/`. It says
-what was decided, why, what else was weighed and what it costs. A decision about one part is a record in that part's own
-`docs/adr/`, in the same form.
+what was decided, why, what else was weighed and what it costs. A decision about one part is recorded where that part keeps
+its decisions (`docs` in `parts.toml`); where it keeps none yet, in its own `docs/adr/`, in this form.
 
 ## The form
 
