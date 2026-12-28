@@ -73,16 +73,10 @@ In this order, each step measured against that count before the next:
 **It worked if** the median session of the same kind of work starts lower and reaches its 21st call with clearly
 less in context, and sessions with more than one compaction become rare.
 
-### 172. Alembic's comparison of check constraints by name, switched on in the setup files
-**Proposed** (2026-12-28). `alembic.ext.checkconstraint_byname`, opt-in since Alembic 1.19.2, makes `alembic check` report a
-check constraint added or removed, and drafts it in a revision; run on Postgres, both work. It compares names only, so the
-test at head (D236) stays. For: a forgotten constraint is caught where nobody wrote that test. Against: a version floor,
-and the risk that it is taken for the test's replacement.
-
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
 D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
 D264, D265, D266, D267, D270, D271, D272, D273, D275, D276, D277, D278,
-D279).
+D279, D280).
