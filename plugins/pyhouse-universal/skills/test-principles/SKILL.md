@@ -223,15 +223,16 @@ change ships — the type check, the build or another test the suite already run
 deployed is not loud — nor where its only failure would be an edit of the text the test copies — a
 configuration, a statement of the schema, a list of names, the absence of something removed — whatever a
 spec or a plan lists. Such an entry is declined, with the reason. **Nor is one written for what the program does not
-read or another owner holds** — a deployment's values, a pipeline's file, alert rules: those are checked
-where they live, and the configuration the program reads is checked by the program, which builds it at
-start and refuses to run without it (`python-settings` rule 13). A text the program reads and the
-repository holds is still often the one guard of a silent mistake — a data file it ships, an enum it
-stores, a code it publishes, a value stored or sent that nothing else checks. There the test compares the
-two sources that must agree — each shipped file through the program's own loader and checks, a code
-against the published schema, an enum against the constraint that stores it — rather than restating one of
-them; where the other source lies outside the repository — rows already stored, clients already deployed,
-senders already running — it pins the value they hold.
+read or another owner holds** — a deployment's values, a pipeline's file, alert rules: the program's
+suite does not test them; a check of such a file belongs beside it, in whichever repository holds it.
+The configuration the program reads is checked by the program, which builds it at start and refuses to
+run without it (`python-settings` rule 13). A text the program reads and the repository holds is still
+often the one guard of a silent mistake — a data file it ships, an enum it stores, a code it publishes,
+a value stored or sent that nothing else checks. There the test compares the two sources that must agree
+— each shipped file through the program's own loader and checks, a code against the published schema, an
+enum against the constraint that stores it — rather than restating one of them; where the other source
+lies outside the repository — rows already stored, clients already deployed, senders already running —
+it pins the value they hold.
 
 ### Assert strength — pin the contract, not a coincidence
 
