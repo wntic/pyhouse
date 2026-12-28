@@ -33,7 +33,7 @@ substrate plus whatever each entrypoint package and each infrastructure adapter 
 each added with `uv add` or `uv add --dev`.
 
 - **Core substrate** (always present, whatever the program is): the settings library, the
-  dependency-injection library, and the structured logger. Every hexagonal program reads configuration,
+  dependency-injection library unless the root is composed by hand (`hex-wiring`), and the structured logger. Every hexagonal program reads configuration,
   composes its adapters at one root, and logs — a worker, a batch job and a single-command CLI included.
   `myapp.logging.configure_logging` is the service's one logging setup (`python-logging` rule 3): where
   the service has none yet, it is written there once, safe to run again, and every entrypoint calls it
@@ -102,7 +102,7 @@ prepend_sys_path = src
 ```
 
 `migrations/env.py` runs async and in online mode only — the app is always migrated against a live
-connection, so offline mode is refused rather than half-supported:
+connection, so offline mode is refused, unless someone applies the SQL it prints:
 
 ```python
 import asyncio
@@ -197,7 +197,8 @@ wide table is not a function to split; every other bound stays on for revisions.
 4. Add the complete migration configuration only for a relational store whose schema this service owns.
 5. Root the chain as `persistence` rule 20 says, spelled under Alembic in block B. Every table the
    project adds is its own revision under `hex-persistence`.
-6. The migration environment disposes its engine however the run ends, refuses offline mode, and calls
+6. The migration environment disposes its engine however the run ends, refuses offline mode unless someone
+   applies the SQL it prints, and calls
    the service's one logging setup (rule 1); the revision template renders `python-style`'s annotation
    forms in the linter's import order.
 

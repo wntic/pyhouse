@@ -61,18 +61,14 @@ Status: draft
 ## Contracts
 
 <Only where the change adds or changes something other code depends on — a table or schema, a
-message or payload, a function another component calls, an HTTP or command-line surface, a setting's
-or metric's name — each with its exact name and shape.>
+message or payload, a function another component calls, an HTTP or command-line surface, a setting
+or a metric with its meaning and whether it is required — each with its exact name and shape.>
 
 ## Behaviour and failures
 
 <What the change does on its main path, and what invalid input, a repeat or a dependency that fails or
 answers late leaves behind, and, where the change holds state, a restart or a partial write — those
 the change has.>
-
-## Settings and metrics
-
-<Only where the change adds or changes one: its name, its meaning, and whether it is required.>
 
 ## How to see it working
 
@@ -133,8 +129,8 @@ runs, and whether it comes before the fix lands or after it.>
    wins and the spec is corrected — a draft as rules 8 and 15 say, a ready one by the person, not by
    whoever is implementing it.
 4. **Contracts hold only what other code depends on** — a table or schema, a message or payload, a
-   function another component calls, an HTTP or command-line surface, a setting's or metric's name —
-   with exact names and shapes. A name used inside one component is left out: the implementation lays
+   function another component calls, an HTTP or command-line surface, a setting or a metric with its
+   meaning — with exact names and shapes. A name used inside one component is left out: the implementation lays
    it down, and a spec that fixes internal names and types becomes a second copy of the code that
    drifts from it with every change. The test for each entry: would anything outside the component
    that implements it — other code, a stored row, a dashboard, an operator's command — break if its

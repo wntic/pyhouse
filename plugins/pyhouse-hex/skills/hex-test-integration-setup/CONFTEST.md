@@ -249,6 +249,9 @@ def real_app(container: AsyncContainer) -> FastAPI:
     return create_app(container=container)
 ```
 
+Where `create_app` takes a middleware's settings class, the call passes it, built with explicit values
+(`hex-restapi-app` rule 7).
+
 ## `pyproject.toml` and the root conftest
 
 The runner's configuration belongs in the root `pyproject.toml` — `python-toolchain`'s

@@ -2,8 +2,8 @@
 
 <What the system does and for whom, in one or two sentences.> Every task on it starts in this repository, which holds
 what concerns the system as a whole: its parts, its contracts, its decisions and the work in progress.
-<Where the application's code lives: «The code lives here too, each part in its folder» or «The code lives in
-repositories of its own, cloned into `repos/`».>
+<Where the application's code lives: "The code lives here too, each part in its folder" or "The code lives in
+repositories of its own, cloned into `repos/`".>
 
 ## Where things are
 
@@ -25,7 +25,7 @@ the same change.
 ## Working here
 
 - Before reading anything here to work from it, and again before editing a file others edit, get current
-  ([workflows/changes](workflows/changes.md), «Getting current»).
+  ([workflows/changes](workflows/changes.md), "Getting current").
 - Every change is made on a branch of its own, in a worktree where others work on this machine too:
   `scripts/workspace.py worktree <branch> [part]` ([workflows/changes](workflows/changes.md)).
 - Work on a part follows that part's own `CLAUDE.md`, where it has one: read it before the first edit, wherever the
@@ -44,6 +44,6 @@ the same change.
 
 - Never read or print a file of secrets, and never remove or overwrite one but a copy in a worktree of yours; name its
   keys only.
-- A running environment belongs to the people using it: stop, restart, recreate or remove nothing without their
-  agreement, and check what owns a thing before removing it, since a name alone misleads.
+- An environment this session did not start belongs to the people using it: stop, restart, recreate or remove nothing
+  there without their agreement, and check what owns a thing before removing it, since a name alone misleads.
 <What costs money to call or may only be read, by name; leave the line out where nothing does.>

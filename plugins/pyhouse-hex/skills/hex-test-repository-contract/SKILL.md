@@ -15,7 +15,7 @@ what unit coverage cannot.
 - A repository adapter on a relational store, under `infrastructure/postgres/repositories/` → the **relational** half of this skill.
 - A repository adapter on a client-style store (key-value, document), under `infrastructure/<store-kind>/repositories/` → the **client-style** half of this skill.
 - An adapter behind an `ICan<Verb>` capability port rather than an `IFooRepository` → `hex-test-capability-adapter`, not this skill — even when it is driven against a container.
-- Schema-only checks at head — a check constraint's expression or a partial index's predicate, which `alembic check` does not compare, matched against its `Table` (`hex-persistence`'s `REVISION.md`) → a separate flat file under `tests/integration/postgres/` that reads the schema, and builds the declared one in a scratch schema, through `session_factory`, since nothing it does outlives its rollback. A test that moves the schema — the round trip (`test_migration_round_trip.py`), and a revision's own test only where `persistence` rule 20 earns one → its own flat file there, taking the `run_alembic` fixture (`hex-test-integration-setup`), never `session_factory` (rule 11).
+- Schema-only checks at head — a check constraint or a partial index's predicate, which `alembic check` does not compare by default, matched against its `Table` (`hex-persistence`'s `REVISION.md`) → a separate flat file under `tests/integration/postgres/` that reads the schema, and builds the declared one in a scratch schema, through `session_factory`, since nothing it does outlives its rollback. A test that moves the schema — the round trip (`test_migration_round_trip.py`), and a revision's own test only where `persistence` rule 20 earns one → its own flat file there, taking the `run_alembic` fixture (`hex-test-integration-setup`), never `session_factory` (rule 11).
 - HTTP-layer integration (route, OpenAPI) → `hex-test-restapi-endpoint`; the authenticated and role-gated variants of those tests → `hex-test-restapi-auth`.
 - The rollback `conftest.py`, the session containers and the migration run themselves — including "add a testcontainer fixture for Postgres" → `hex-test-integration-setup`. This skill consumes `session_factory`; it never defines it.
 - A pure domain test, with no backend at all → `hex-test-domain`.
@@ -190,7 +190,7 @@ async def test_duplicate_name_on_update_raises_conflict(session_factory: async_s
     second = _foo(name="beta")
     await repository.create(second)
 
-    second.name = "alpha"
+    second = replace(second, name="alpha")
     with pytest.raises(FooConflictError) as exc_info:
         await repository.update(second)
 
@@ -462,7 +462,7 @@ Follow `test-principles` for the testing constitution. Follow `naming` for names
 13. Each test runs against the real store, never a fake or a mock → `test-principles`, *Datastore contract* rule 1; as in the relational half, the file holds no web framework, HTTP client or DI container (rule 10).
 14. **Isolate by a per-test namespace, not rollback** (`test-principles` reliability rule 2) — the suite's own container emptied after each test (`redis_client`'s teardown) where the adapter fixes its namespace in code. There is no transaction to roll back, so no `session_factory` here.
 15. **The container is session-scoped; the namespace is function-scoped** — `test-principles`, *Fixture scope rules*. A store the environment supplies instead is opted into as `test-principles` reliability rules 1 and 6 state.
-16. **Assert the entity↔record mapping round-trips.** What was written comes back as the same entity — every field the record carries, compared field by field, since entity equality is by id. A compound return asserts every element it carries, not just the entity.
+16. **Assert the entity↔record mapping round-trips.** What was written comes back as the same entity — every field the record carries, compared field by field, since entity equality is by id.
 17. A forced store failure is asserted on the catalogue's upstream class and the `context` the adapter sets — a write and a read (`test-principles`, *Datastore contract* rule 4) — and an absent record on the not-found class (`exception-catalog`); a store with no constraints has no rule-4 constraint pin.
 18. **Assert where the record landed.** The key layout is the adapter's persisted contract (its key prefix is a module constant, `hex-store-repository` rule 5), and an adapter that changes it still round-trips through its own reads; one test reads the raw record through the client, under the key the adapter documents, to prove the layout is the one used.
 
@@ -472,10 +472,6 @@ Follow `test-principles` for the testing constitution. Follow `naming` for names
 - Full annotations on every test signature including `session_factory: async_sessionmaker[AsyncSession]`.
 - Builder `_<aggregate>()` returns the entity type; overrides keyword-only.
 - No `from __future__ import annotations`.
-
-Where a client-store test needs the client and a settings object both, they arrive as two fixtures, each
-annotated with its own type — never a bare tuple (`python-style`) — and a yielding fixture uses
-`AsyncIterator[T]` / `Iterator[T]`.
 
 ## Hard stops
 

@@ -145,9 +145,7 @@ layout. Only this file is loaded automatically, so open the one you need:
    it — never inside the package under `src/` — and it ships with whatever applies it.** A built
    distribution carries the package and not the root, so the deployable that runs migrations carries the
    directory itself: an image copies `migrations/` beside the installed package, or the migration job
-   runs from the source tree. A hand-written runner, where `persistence` rule 19 calls for one, lives in
-   that store's data-access package and takes the migration directory as a parameter rather than finding
-   it through the package's import path.
+   runs from the source tree.
 7. **Each repository class builds its own statements from its own declared type.** What several
    classes in one package share is the store's — the driver-error translation (`persistence` rule 5) —
    never a write helper taking a table, rows as mappings and conflict columns, which moves every class's

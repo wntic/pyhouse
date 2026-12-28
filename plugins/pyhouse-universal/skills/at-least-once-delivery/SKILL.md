@@ -101,7 +101,9 @@ not such a reader.
    handling computes and a redelivery would compute differently — an answer a model gave — is written
    once under the unit's key, and a redelivery that finds it there keeps it rather than computing it
    again; the source's current state is the one value a later delivery may overwrite, under rule 4's
-   guard. A unit already applied is
+   guard. Finding it first saves the computing and does not deduplicate: two deliveries can both find
+   nothing, so the write itself still leaves a value already there alone (`persistence` rules 15 and 17).
+   A unit already applied is
    acknowledged as done, or answered as a success — never failed as a conflict, which sends a unit that
    succeeded to the dead letter. An effect on a system the program does not own is made under a key
    derived from the unit, wherever that system accepts one.

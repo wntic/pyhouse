@@ -50,12 +50,12 @@ file — writing its own default branch for `main`, its forge's word (merge requ
   hyphenated words.
 ```
 
-The releases line is written only where releases are tagged; a repository that releases no versions
-leaves it out.
+The releases line is written only where releases are tagged, and what the block says of checks only
+where the repository has any.
 
 The forge enforces the block with three repository settings, made once (rule 2): merge commits only,
 with squash and rebase merging off; the branch deleted when it lands (rule 6); and `main` protected —
-no push straight to it, and no request merged until its checks pass.
+no push straight to it, and, where the repository has checks, no request merged until they pass.
 
 ## Other bindings
 

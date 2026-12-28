@@ -250,6 +250,9 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
         metafunc.parametrize("method,path", cases, ids=[f"{method} {path}" for method, path in cases])
 ```
 
+Where `create_app` takes a middleware's settings class, the call passes it, built with explicit values
+(`hex-restapi-app` rule 7).
+
 ## `test_<verb>_<noun>.py` — the authenticated endpoint form
 
 The endpoint-test file's shape, its one-file-per-endpoint rule, body assertions and per-resource

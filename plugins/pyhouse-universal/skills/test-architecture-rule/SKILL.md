@@ -40,12 +40,11 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[2]
 _SRC = str(_ROOT / "src" / "myapp")
 _TESTS = str(_ROOT / "tests")
-_UNIT_TESTS = str(_ROOT / "tests" / "unit")
 
 
 def _grep(pattern: str, *paths: str) -> list[str]:
-    if not paths:  # a glob that matched nothing must not leave grep reading stdin
-        return []
+    missing = [path for path in paths if not Path(path).exists()]
+    assert paths and not missing, f"the rule searches nothing: {missing or 'no path given'}"
     result = subprocess.run(
         [
             "grep",
@@ -58,13 +57,15 @@ def _grep(pattern: str, *paths: str) -> list[str]:
         capture_output=True,
         text=True,
     )
+    assert result.returncode in (0, 1), f"grep could not search:\n{result.stderr}"
     return [line for line in result.stdout.splitlines() if line]
 ```
 
 Patterns run under `-E`: basic `grep`'s `\|` alternation is a GNU extension that BSD `grep` does not
 reliably carry, while `-E` behaves the same on both. `grep` exits 1 when it finds nothing, which is the
-ordinary case, so the helper must not check the return code — it reads `stdout` and lets an empty result
-be an empty list. `parents[2]` walks up from `tests/unit/`; a firewall placed directly under `tests/`
+ordinary case, and above 1 when it could not search, such as on a broken pattern. A missing path is
+checked before the search, because BSD `grep` under `--include` exits 1 for one, as if it had looked.
+`parents[2]` walks up from `tests/unit/`; a firewall placed directly under `tests/`
 uses `parents[1]`, and that constant is the only line the move changes.
 
 ### Multi-member path constants
@@ -86,7 +87,10 @@ _SRC_DIRECTORIES = [str(path) for directory in _MEMBER_DIRECTORIES for path in _
 _TESTS = [str(path) for directory in _MEMBER_DIRECTORIES for path in _ROOT.glob(f"{directory}/*/tests")] + [
     str(_ROOT / "tests")
 ]
-_UNIT_TESTS = [str(path) for directory in _MEMBER_DIRECTORIES for path in _ROOT.glob(f"{directory}/*/tests/unit")]
+
+
+def test_member_sources_are_found() -> None:
+    assert _SRC_DIRECTORIES, f"no member's src/ found under {_MEMBER_DIRECTORIES}"
 ```
 
 ### Standard rule (no allow-list)
@@ -172,9 +176,12 @@ thing, which verb — are `naming`'s decision; the **patterns those words go int
    `assert hits == []` under pytest. `assert not hits` and `assert len(hits) == 0` say the firewall is
    red and nothing about where.
 4. **Every scope a rule names is a named constant at the top of the file.** Add a new `_<NAME>`
-   constant when a new scope is needed; a path written inside a test drifts silently when the tree
-   moves, and the rule keeps passing over a directory that no longer exists.
-5. **Run the rule against the current tree before committing.** Confirm zero unexpected hits, and
+   constant when a new scope is needed, so a moved tree is corrected in one place. **A rule whose scope
+   does not exist fails**, whatever does the searching: a search over nothing finds nothing, and the rule
+   stays green over a renamed package. A rule about a package the project does not have yet arrives with
+   that package.
+5. **Run the rule against the current tree before committing, and see it fail once** on a planted
+   violation, then remove that: zero hits is also what a mistyped pattern shows. Confirm zero unexpected hits, and
    never ship a firewall that is already red — narrow it or fix the hits. A rule that arrives red
    teaches everyone to skip it. A sweep widened over a directory holding a sanctioned exception lands
    with that exception's allow-list entry, in the same change.

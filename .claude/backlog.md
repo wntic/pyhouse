@@ -73,55 +73,16 @@ In this order, each step measured against that count before the next:
 **It worked if** the median session of the same kind of work starts lower and reaches its 21st call with clearly
 less in context, and sessions with more than one compaction become rare.
 
-### 171. The small findings of the generality audit
-**Proposed** (2026-12-28). D277 corrected the 24 serious findings of the audit. These are the rest it confirmed: nobody
-gets wrong code from them, but each is a trace of one project or a claim too wide. Each line was checked against
-`DECISIONS.md`; what stands after the arrow is the correction the check settled on.
-
-- **`hex-conventions`**: the `<subdomain>:<Name>` notation → an ordinary import sentence, rule 8 deleted. The factory "not a
-  stub" and rule 7 → "Name a connection factory for its datastore, per block B", dropping "never a stub" where
-  `hex-persistence` `REPOSITORY.md` and `hex-store-repository` cite it. Block C's merging words and rule 9 → "Write what block C
-  lists once per app; surface incompatible shapes", keeping "settings class". "At most one relational kind", three
-  places → deleted.
-- **Hex, others**: `hex-domain-ports` cross-cutting packages → "such as a token verifier, go in their own subdomain package
-  (`domain/auth/`)". `hex-application` → drop "detect". `hex-capability-adapter` → the narrowing sentence to one line on `cast`.
-  `hex-store-repository` rule 3's compound return, rule 4's "different flavor" clause and the search index's typical
-  methods, with the last sentence of `hex-test-repository-contract` rule 16. `hex-wiring` and `hex-restapi-endpoint` → the
-  attribute name is a convention, not the library's rule. `hex-persistence` `REPOSITORY.md` → the asyncpg path "is asyncpg's
-  under SQLAlchemy; another driver changes it". `hex-project-setup` → the DI library "unless the root is composed by hand".
-- **Hex tests**: `hex-test-integration-setup`, moving the migration run holds only for a shared store.
-  `hex-test-repository-contract`, the last bullet on a tuple of client and name → deleted. `hex-test-capability-adapter` →
-  `Session` to `Redis`, and "container" for a bucket reworded. `hex-test-domain` → the two sentences left from the sample.
-- **REST**: `hex-test-app-invariants` → drop "never the source app's dev origin". `hex-restapi-endpoint` rule 21 → `Annotated[Json[Model],
-  Form()]`, with rule 14 and the line of `hex-test-restapi-endpoint` that cites it. `hex-restapi-schema` rule 13 → deleted.
-  `hex-restapi-app` → "the same shape the central translator emits".
-- **`persistence`**: rule 20 → "that test may go"; rule 1 → "a callable that owns its connection never holds it in instance
-  state between calls".
-- **Python**: `python-workspace` → the sentence on infrastructure with its own schema owner, and rule 8's last sentence, deleted.
-  `python-style` → the italic sentence "held so far" deleted. `python-style` and `git-commit-message`, on specs and plans → "such
-  documents change as the work moves and may be gone once it is over".
-- **Flat**: `flat-entrypoint` → durable obligation 9 deleted, the stream's staleness worded for a queue and a quiet feed too.
-  `flat-persistence` → the runner sentence deleted; `SETUP.md`, the test at head "where the schema has either". Both setup
-  skills, offline migrations → refused "unless someone applies the SQL it prints".
-- **Tests**: `flat-test-integration-setup` → end at "one round trip however many the schema holds". `test-principles`, the padded batch →
-  shorter, keeping "the other values match nothing, so the test costs no rows". `test-architecture-rule` → `_UNIT_TESTS`
-  deleted.
-- **Git and `meta-skill-author`**: the counts from one repository's listings → deleted. `git-commit-message` → "Where no test can
-  reach the defect a fix corrects, its body names the check that would have caught it". `git-branching`, the lines written
-  into `CLAUDE.md` on checks → "only where the repository has any".
-- **`pyhouse-meta`, `pyhouse-delivery`, `pyhouse-secrets`**: `worktree-remove` prints dotenv files first, under a line of their own.
-  `agents.md` and `CLAUDE.template.md` → an environment the agent did not start itself. `delivery-spec`, *Settings and
-  metrics* → into *Contracts*, "with its meaning and whether it is required". «…» quotes → plain ones, with the script's
-  message and its test. `parts.toml` → `<owner or group>`. The hook's list of runners knows Python's only.
-
-**Left to check**, seen on the way and not verified: `hex-restapi-app` rule 7 against `hex-test-app-invariants` rule 10 on
-settings; `hex-test-repository-contract` changing an entity from outside; `at-least-once-delivery` rule 3 against
-`persistence` rule 17; `test-architecture-rule`'s `_grep` passing when a glob matches nothing; Alembic's opt-in
-comparison of check constraints by name, which the setup files do not mention.
+### 172. Alembic's comparison of check constraints by name, switched on in the setup files
+**Proposed** (2026-12-28). `alembic.ext.checkconstraint_byname`, opt-in since Alembic 1.19.2, makes `alembic check` report a
+check constraint added or removed, and drafts it in a revision; run on Postgres, both work. It compares names only, so the
+test at head (D236) stays. For: a forgotten constraint is caught where nobody wrote that test. Against: a version floor,
+and the risk that it is taken for the test's replacement.
 
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
 D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
-D264, D265, D266, D267, D270, D271, D272, D273, D275, D276, D277, D278).
+D264, D265, D266, D267, D270, D271, D272, D273, D275, D276, D277, D278,
+D279).

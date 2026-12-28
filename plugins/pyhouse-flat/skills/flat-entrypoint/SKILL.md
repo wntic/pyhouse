@@ -234,15 +234,14 @@ schedules as code — in the `## Rules` subsection that applies only once rule 1
 ## Shape 3 — the continuous stream process
 
 A never-ending stream stays a standalone process with its own entrypoint module, whatever else the
-service runs. It needs not a trigger but a **liveness check**: something outside the process reads the
-stream's last observation timestamp and alarms if it is too old — a container healthcheck, a liveness
-probe, or a scraped freshness metric with an alert rule.
+service runs. It needs not a trigger but a **liveness check**: something outside the process reads how
+fresh the stream is (rule 7) and alarms if it is stale — a container healthcheck, a liveness probe, or a
+scraped freshness metric with an alert rule.
 
 A service that runs a stream beside scheduled work therefore has two processes, each a module in
-`entrypoints/` with a console script of its own (`flat-layered`); the stream is the one that holds state
-of its own between observations, written atomically where it is kept in a file (`flat-layered` rule 14),
-and it contains each unit's failure like any process that
-outlives one run (rule 8).
+`entrypoints/` with a console script of its own (`flat-layered`). State a stream keeps in a file between
+observations is written atomically (`flat-layered` rule 14), and it contains each unit's failure like any
+process that outlives one run (rule 8).
 
 Never park the stream in one long-lived unit of work or make each item a workflow (rule 7): a workflow
 per item is overhead and history for nothing, and a long-lived unit fights the engine's replay model.
@@ -328,8 +327,8 @@ for rule 9.
    nothing to catch it.
 7. **A continuous stream is a process, not a scheduled run.** Give it its own entrypoint module and
    watch it from outside with a liveness check on the freshness of its last observation — for a queue,
-   on the age of its oldest unconsumed message. Never model
-   each incoming item as an orchestration, and never park the stream inside one long-lived unit of
+   on the age of its oldest unconsumed message; for a feed that can go quiet, on the last sign that the
+   connection is alive. Never model each incoming item as an orchestration, and never park the stream inside one long-lived unit of
    work — its retries restart a stream that was meant to resume.
 8. **A process that outlives one run keeps running when one run fails.** Each run's failure is caught
    around that run and logged once, and the process goes on to the next; a failure that escapes ends
@@ -434,16 +433,12 @@ address the service connects to. They are numbered separately from the rules and
    firewall's allow-list names it (the firewall is `flat-layered` rule 8's). Where several
    distributions share one repository it is promoted to a library they both depend on, and the
    exemption is the same one.
-9. **A healthcheck declares no retries.** Its whole job is to turn red the moment the thing it watches
-   is stale; a retry hides exactly the failure it exists to surface. Where the engine is already present
-   for other work, a short healthcheck run on a schedule is how a continuous stream's liveness check
-   (rule 7 above) gets the engine's visibility machinery.
-10. **Schedules are code, held in one versioned, re-runnable definition** — never created by hand in a
+9. **Schedules are code, held in one versioned, re-runnable definition** — never created by hand in a
     console. Each one states its catch-up window, its overlap policy and its time zone explicitly
     wherever the engine lets it, never inheriting the engine's: whatever an engine defaults to decides
     how many missed runs replay after an outage, whether an overrunning run stacks under the next, and
     whether the cadence moves with daylight saving — three operational decisions no one made.
-11. **The engine's connection settings are required, with no default.** Its address, and whatever
+10. **The engine's connection settings are required, with no default.** Its address, and whatever
     namespace or tenant it routes by, come from the process's settings like any other tunable
     (`flat-layered` rule 9); a default lets a deployment that forgot one start and reach the wrong
     engine instead of failing at startup.

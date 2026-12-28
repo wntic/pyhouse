@@ -278,9 +278,7 @@ never *what*, never a multi-line block. The scope of that rule is not uniform ac
   above a group of tests, when it says *what* the group pins and *why* it is pinned that way — which
   behaviour the group stands as evidence for, that the clock is the real one and not a substituted
   double, that both routes have to be exercised. A banner that retells what the tests below it do is
-  not this allowance; that is the code said twice, and it is the form that goes stale. *This allowance rests on banners
-  having held so far, not on a test of failure, so it carries its withdrawal condition: if a banner is
-  ever found lying or silently out of date, the allowance goes and tests fall under the source form.*
+  not this allowance; that is the code said twice, and it is the form that goes stale.
 - **In every other file the project writes by hand** — `pyproject.toml`, a `Dockerfile`, a compose
   file, a CI workflow, a hook configuration, a script: the source form. A comment a tool generated
   (`alembic.ini` after `alembic init`) is not the project's writing, and this rule does not reach it.
@@ -290,7 +288,7 @@ no `# helpers`.
 
 **A comment or a docstring names only what outlives it.** The code stays long after the work that
 produced it, so a spec, a plan, a design draft, a task list — or a requirement or task number taken from
-one — is not cited: such documents are rewritten as the work moves and deleted once it is over, and the
+one — is not cited: such documents change as the work moves and may be gone once it is over, and the
 reference then points at nothing. What the reader needs from one is said in the comment's own words, or
 not at all. What the repository keeps under a stable number or name may be cited — an issue in its tracker, an
 entry in its decisions record, a published standard — and a document counts as kept only where the

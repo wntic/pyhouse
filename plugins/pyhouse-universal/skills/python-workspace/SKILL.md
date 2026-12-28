@@ -199,8 +199,7 @@ that library's own tests — `packages/myschema/tests/myschema_testing.py` — l
 holds in every member's run. Every member loads that one module rather than a copy, and each member's
 run starts its container once. What goes inside that module is the member family's integration-setup
 skill's, and the loop-scope lines it needs are `python-toolchain`'s; this root owns only the two settings
-that load it. Infrastructure with its own schema owner — a workflow engine, a metrics store
-— gets its own datastore and its own named volume, never the members' database.
+that load it.
 
 ## Other bindings
 
@@ -263,7 +262,7 @@ that load it. Infrastructure with its own schema owner — a workflow engine, a 
    directory** — `cd services/<member> && uv run python -m <member>`, which is what `make run-<member>`
    does. A member's settings, and a shared library's that reads its own stem, then resolve their dotenv
    files against the process working directory, so a member started from the repository root silently reads
-   none of them. Migrations and syncs have no such restriction.
+   none of them.
 9. **A cleanup command names what it destroys.** It removes the one volume or artifact it is for, never
    everything the project holds — `docker compose down -v` drops every volume, application data
    included.

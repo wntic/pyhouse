@@ -135,8 +135,8 @@ The protocol itself is store-agnostic; the choice is made by store profile (`hex
 
 Follow `naming` for protocol names and prefixes, and `python-packaging` for module boundaries.
 
-Place a capability where its primary input lives. Cross-cutting ones — auth, observability — go in their
-own subdomain package (`domain/auth/`, `domain/observability/`).
+Place a capability where its primary input lives. Cross-cutting ones, such as a token
+verifier, go in their own subdomain package (`domain/auth/`).
 
 ### Both shapes
 

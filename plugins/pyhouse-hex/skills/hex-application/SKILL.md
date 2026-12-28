@@ -310,7 +310,7 @@ Artifact names follow `naming`; module boundaries follow `python-packaging`.
 ### Command or query
 
 - A mutation — create, update, delete, rename, move → **command**.
-- A read — get, list, count, search, detect → **query**.
+- A read — get, list, count, search → **query**.
 - The mutation performs an external IO step before the DB write and must undo it on failure → still a
   command, whose body follows Compensation, below.
 - Two or more repositories must commit atomically → still a command, opening a unit of work

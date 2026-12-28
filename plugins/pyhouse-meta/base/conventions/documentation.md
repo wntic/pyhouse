@@ -1,7 +1,7 @@
 # Documentation
 
-**State nothing that changes without anyone editing the file**: the version in use, what is deployed now, «currently»,
-«the latest». Such a line is true the day it is written, and nothing tells its reader when it stops being so. Name where
+**State nothing that changes without anyone editing the file**: the version in use, what is deployed now, "currently",
+"the latest". Such a line is true the day it is written, and nothing tells its reader when it stops being so. Name where
 the fact is read instead. A version that is a rule, and a date inside a record of what happened, do not drift and may
 stand.
 

@@ -24,7 +24,7 @@ default_branch = "<the branch a change to this repository starts from and lands 
 # records_from = "0001"        # decision records with a lower number predate this form, and are not held to it
 
 # [defaults]
-# remote_base = "git@<host>:<group>"
+# remote_base = "git@<host>:<owner or group>"
 
 # [parts.<name>]
 # path = "<folder>"            # or default_branch = "main", for a part in a repository of its own

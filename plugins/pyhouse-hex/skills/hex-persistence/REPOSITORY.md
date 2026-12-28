@@ -255,8 +255,7 @@ form for `Bar` — a second aggregate written in the same transaction, not a sec
     `in`** (`persistence` rule 7).
 15. **Driver assumption:** the mapper reads `exc.orig.__cause__.constraint_name`, and it and `_translate`
     read `exc.orig.pgcode`.
-    The project is locked to one async driver plus Postgres; changing driver means changing this access
-    path.
+    That path is asyncpg's under SQLAlchemy; another driver changes it.
 
 ## Rules — row-to-entity mapper
 
@@ -311,8 +310,7 @@ never ships as a default: pool-sizing fields are added, required, when the deplo
 Pre-ping is not a setting — the engine factory passes `pool_pre_ping=True` literally, since one cheap
 round trip buys immunity to connections the server closed underneath the pool.
 
-`src/myapp/infrastructure/postgres/engine.py` — the engine and session factories, complete glue: they
-carry no judgment, so they are written in full, never left as a stub (`hex-conventions` rule 7).
+`src/myapp/infrastructure/postgres/engine.py` — the engine and session factories:
 
 ```python
 from sqlalchemy.ext.asyncio import (

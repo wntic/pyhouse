@@ -90,8 +90,8 @@ single-page form.
    happened.
 5. **A body explains why, when the diff does not.** The problem before the change, then the trade-off
    taken, in prose rather than a list, one blank line after the description. A change that explains
-   itself gets no body. Where a test or a review should have caught the defect a fix corrects, its
-   body names which one did not reach it — the one part of why a fix's diff never shows.
+   itself gets no body. Where no test can reach the defect a fix corrects, its body names the
+   check that would have caught it.
 6. **One logical change per commit.** A description that needs "and" is two commits — unless the parts
    cannot build or pass apart, in which case they are genuinely one.
 7. **Scope, casing and line length follow what the repository already does.** Read the history before
@@ -133,7 +133,7 @@ single-page form.
     on the mainline. A document counts as kept only where the repository says so — a decisions record,
     a proposal index, an instructions file naming the directory permanent. Any other document — a spec,
     a plan, a design draft, a to-do list whose entries are removed when done, an agent's scratch file —
-    is a working one, numbered and tracked or not: it is rewritten as the work moves and deleted once it
+    is a working one, numbered and tracked or not: it changes as the work moves and may be gone once it
     is over, so a message citing it, by number or by name, sends the reader to something gone or no
     longer true. What the reader needs from it goes into the body in the message's own words (rule 5).
     A decision meant to bind later changes is recorded where the repository keeps decisions, if it
