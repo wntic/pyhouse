@@ -124,6 +124,10 @@ had used a different stack?** If the answer is no, the skill is documenting some
 choice. If yes, but the shape changes, write the version that survives the swap.
 
 **A book is such material, and so is a skill generated from one.** It never ships; it is read beside the
+**The portability gate in `meta-skill-author` binds everything that ships**, not only a skill: a command, an
+agent, a hook and `pyhouse-meta`'s `base/` answer its five questions too, and so does an edit to any of them. A
+defect seen in one system is evidence that a rule is needed there, which is not yet that it holds elsewhere.
+
 owning skill for an obligation the book states and the owner lacks, and a fragment reaches a skill only
 past the five filters D207 records — the last being that an agent without the rule is seen to get it
 wrong.

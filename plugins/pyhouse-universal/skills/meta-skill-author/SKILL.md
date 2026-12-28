@@ -24,7 +24,7 @@ loaded automatically; the sibling is not, so open it rather than working from th
 
 - Adding a brand-new skill → this skill.
 - Editing an existing skill to fix a rule or a template → not this skill; edit the file directly; a
-  rule added or widened there still answers rule 17.
+  rule added or widened there still answers rule 17 and the portability gate.
 - Sweeping cross-references after a rename → not this skill; that is an audit task.
 - Deciding which plugin a skill ships in → the packaging table in the sibling `CONVENTIONS.md`.
 - Documenting a process rather than an artifact → still this skill; the format adapts (no `Template(s)`
@@ -234,7 +234,9 @@ flags is replaced with a placeholder or deleted before the skill ships.
 3. **Technology** — is any library, framework, vendor or protocol required rather than illustrated?
    Would every rule and every hard stop still fire if it were swapped?
 4. **Workload** — does it assume what the program is: that it has a database, an HTTP surface, a
-   scheduler, a queue, a long-running process, more than one deployable?
+   scheduler, a queue, a long-running process, more than one deployable — or the circumstances it was
+   learnt in, such as a version below 1.0.0, a single release line or who may push to the mainline,
+   without saying so?
 5. **Residue** — strip everything the first four flag. Is there a rule left that a reader could
    actually violate, and is it the rule the skill claims to own?
 
@@ -355,7 +357,8 @@ delivery-<artifact>      delivery-spec
     agent without the rule would not know. A rule an agent already follows unprompted, or one stating
     what it finds for itself in the files it works on, costs every reader a line and changes nothing an
     agent writes; it waits for its evidence. The question is not asked of a rule already there, moved
-    from another skill or reworded.
+    from another skill or reworded. A mistake seen shows the rule is needed somewhere, not everywhere:
+    what fails the portability gate goes into that project's own instructions.
 
 ## Ownership — reference, never restate
 
