@@ -371,10 +371,9 @@ of these binds follows the store's properties (`persistence`, *Which rules bind*
    run (`persistence` rule 21). The second asserts one record holding the input the collapse keeps (`persistence`
    rule 17); under an ordering guard the newer stamp goes first, so a collapse that keeps the last input
    fails. **Where a read binds a list that can reach the store's limit, one call carries a list well
-   past the real limit, by the measure the store counts in** — more values than it binds, or long values
-   where it counts bytes — with the first value given again just before the last, and asserts that the
-   rows stored for a few of them, the first and the last included, come back once each. The other values
-   match nothing, so the test costs no rows.
+   past the real limit, by the measure the store counts in**, its first value repeated near the end, and
+   asserts that the rows stored for the first and the last come back once each. The other values match nothing, so the
+   test costs no rows.
 8. **Where the program owns the schema, the suite establishes it by the project's own schema path** —
    its migrations, or the schema creation production runs — once per session, or per store where the
    store is created per test, never by tables the suite writes by hand, so a schema change that was

@@ -65,8 +65,8 @@ is not a poor fit for this skill: the rules that lapse lapse because their subje
 
 1. **Transaction ownership is one declared decision per callable.** A callable either *accepts* a live
    connection or transactional handle and never commits or rolls back, or *opens and owns* one for the
-   whole of its work. The two forms are mutually exclusive for one callable, and no connection is held
-   in instance state between calls. A joining callable is handed the open handle, never a factory: one
+   whole of its work. The two forms are mutually exclusive for one callable, and a callable that owns its
+   connection never holds it in instance state between calls. A joining callable is handed the open handle, never a factory: one
    that opens its own is in a different transaction, and the defect shows up as a partial write rather
    than an error. Which form a callable takes is part of its contract: it decides how a caller composes
    it.
@@ -213,7 +213,7 @@ is not a poor fit for this skill: the rules that lapse lapse because their subje
     it. A later change is a new revision, never an edit to a shipped one, and a revision a tool generated is a draft, reviewed
     against rule 19 before it is committed. **A revision has a test of its own only where its upgrade
     rewrites or deletes rows, or refuses to run on some of them**: what it does to the schema, and its
-    reverse, are the round trip's to prove. That test goes once the revision has shipped everywhere,
+    reverse, are the round trip's to prove. That test may go once the revision has shipped everywhere,
     since a shipped revision is never edited again. **The schema the code declares and the one the
     migrations produce agree on every constraint the code relies on**: whatever the project's comparison
     of the two does not compare is compared by a test at head, since a constraint seen only by its own
