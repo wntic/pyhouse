@@ -224,9 +224,9 @@ work into the engine's unit of work, and a process definition that builds the de
 serves the engine's work — the only modules importing the engine's SDK (`flat-layered` rule 8). The
 work does not move, and none of the rules below changes.
 
-Under a managed cloud orchestrator the orchestration definition leaves the repository and the wrapper
-becomes the handler; under an in-process durable-function engine the three roles collapse into a durable
-function plus its host.
+Under a managed state machine the orchestration definition leaves the Python code and the wrapper becomes
+the handler; under a durable-function engine, in-process or behind its own server, the three roles
+collapse into a durable function plus its host.
 
 **An engine adds obligations of its own** — replay determinism, continuations, progress reporting,
 schedules as code — in the `## Rules` subsection that applies only once rule 1 has earned an engine.
@@ -272,11 +272,18 @@ for rule 9.
   non-zero and the scheduler records it. The cadence becomes operable without a redeploy and the idle
   process goes, so prefer it to a loop wherever the platform runs a scheduler. A run killed halfway is
   still a run lost.
-- **A durable-execution engine in place of either.** Restate and DBOS take the durable-function shape
-  in-process; Step Functions and Azure Durable Functions are the managed equivalents; Airflow, Dagster
-  and Prefect solve the batch-DAG half. The wrapper package and its process appear, every rule below
-  holds unchanged, and the work moves in none of them. What the engine *adds* is the durable
-  obligations under `## Rules`, which hold in all of them.
+- **A durable-execution engine in place of either.** Its shape decides what is deployed and which durable
+  obligations bind: a library inside the service's own process that records each step in a database and
+  re-runs the orchestration over that record (DBOS); a server or a cloud host that calls the service's
+  functions and replays the orchestration (Restate, Azure Durable Functions); a managed state machine
+  declared outside the code, which replays nothing (Step Functions).
+  Every rule below holds unchanged, and the work moves in none of them. What the engine *adds* is the
+  durable obligations under `## Rules`.
+- **A flow runner that leaves the layout alone**, such as Prefect. The wrapper is its decorated function.
+  Unless finished steps' results are persisted where the next process can read them, a rerun starts over:
+  it then schedules, retries and keeps a history, but does not resume a half-finished run (rule 1). A tool
+  that loads the project's definitions its own way, such as Airflow or Dagster, is outside this family
+  (`architecture-choice`).
 - **Another web framework in place of FastAPI.** Starlette, Litestar, aiohttp or Flask: the app factory,
   the routes and the one error handler are spelled in that framework, and the process definition starts
   its server. The factory taking built dependencies, the routes that validate and call one function,
@@ -388,31 +395,31 @@ for rule 9.
 
 Rule 1 decides whether an engine is earned at all, and nothing below licenses one. These obligations
 exist **only once an engine is in play** — a service on a loop, a cron entry or a timer can neither
-satisfy nor violate them, and every rule above holds unchanged under an engine. They are numbered
-separately from the rules and cited elsewhere as *durable obligation N*.
+satisfy nor violate them, and every rule above holds unchanged under an engine. Each binds only where the
+engine has what it names: a replayed body, a continuation, a progress call, a schedule of its own, an
+address the service connects to. They are numbered separately from the rules and cited elsewhere as
+*durable obligation N*.
 
 1. **Orchestration orchestrates; it does not compute.** The orchestration body is replayed from
    history, so any parsing, filtering, I/O or datastore access in it produces a different answer on
    replay and corrupts the run. It invokes units of work and does nothing else.
 2. **Inside replayed code the engine's clock is the only clock.** Reading the wall clock, drawing
    randomness, or minting a random identifier makes replay diverge from the recorded history. Take the
-   value from the engine, or pass it in as an argument.
+   value from the engine or from a recorded unit of work, or pass it in as an argument.
 3. **Orchestration code imports nothing with import-time state or side effects.** An engine may load
    or re-load the orchestration module in an isolated environment of its own, so an import that builds
    an object, opens a connection or reads configuration either fails there or runs again on every load.
-   The orchestration module imports the engine and the declarations of the units it invokes, and nothing
-   else.
 4. **The wire name of a unit of work is declared explicitly, separately from the symbol implementing
-   it.** Schedules, execution history and test stubs all bind to the wire name, so renaming the method
-   must not be able to break a running schedule.
+   it.** Schedules and execution history bind to the wire name, so renaming the method must not be
+   able to break a running schedule.
 5. **The service's exceptions are translated at the framework boundary**, carrying the message, the
-   identifying context and the original type across it. An untranslated exception reaches the history as
-   an opaque framework failure with the context stripped, and the operator reading that history is the
+   identifying context and the original type across it. An untranslated exception can reach the history
+   as an opaque framework failure with the context stripped, and the operator reading that history is the
    person who needed it.
 6. **Where a run continues as a fresh one, the continuation carries every value the next needs, and the
    loop ends on an empty batch.** A continuation starts with fresh defaults, so a value left behind is
-   recomputed or lost — a window reprocessed, a total under-reported; and a run that continues never
-   reaches the statement after its loop, so a loop bounded by a count has its real termination nowhere.
+   recomputed or lost; and a run that continues never reaches the statement after its loop, so a
+   loop bounded by a count has its real termination nowhere.
 7. **A unit of work that runs for minutes reports progress, and the gap the engine will tolerate is
    declared at the call site.** Without progress reports a dead serving process goes unnoticed until
    the whole close timeout elapses, and the unit can never be cancelled — so cancelling the run and
@@ -432,11 +439,10 @@ separately from the rules and cited elsewhere as *durable obligation N*.
    for other work, a short healthcheck run on a schedule is how a continuous stream's liveness check
    (rule 7 above) gets the engine's visibility machinery.
 10. **Schedules are code, held in one versioned, re-runnable definition** — never created by hand in a
-    console and never from inside the process serving the work. Each one states its catch-up window, its
-    overlap policy and its time zone explicitly, never inheriting the engine's: whatever an engine
-    defaults to decides how many missed runs replay after an outage, whether an overrunning run stacks
-    under the next, and whether the cadence moves with daylight saving — three operational decisions no
-    one made.
+    console. Each one states its catch-up window, its overlap policy and its time zone explicitly
+    wherever the engine lets it, never inheriting the engine's: whatever an engine defaults to decides
+    how many missed runs replay after an outage, whether an overrunning run stacks under the next, and
+    whether the cadence moves with daylight saving — three operational decisions no one made.
 11. **The engine's connection settings are required, with no default.** Its address, and whatever
     namespace or tenant it routes by, come from the process's settings like any other tunable
     (`flat-layered` rule 9); a default lets a deployment that forgot one start and reach the wrong

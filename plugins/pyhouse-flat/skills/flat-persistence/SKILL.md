@@ -110,7 +110,7 @@ layout. Only this file is loaded automatically, so open the one you need:
   its prefix comes from: no longer one service's stem but the shared package's own
   (`MYSCHEMA_POSTGRES_`), because every dependant now reads the same variables and none of them owns the
   component. It also gains its own migration command run from its own directory, and a standing
-  restriction that the distributions importing it define no table of their own (`python-workspace`).
+  restriction that the distributions importing it define no table in its store (`python-workspace`).
 - **A platform that supplies one connection URL.** The class in `SETUP.md` holds one secret-typed `url`
   field in place of the five connection fields. A validator on the raw input, before the secret type wraps
   it, normalizes the URL to what the async driver accepts — its scheme, and the query parameters it spells

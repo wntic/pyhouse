@@ -1,6 +1,6 @@
 ---
 name: flat-test-entrypoint
-description: Use when testing what a flat-layered service's trigger actually runs — the function it calls end to end against the store or files it really writes, with only the upstream transport stubbed and an idempotence test wherever a run can repeat, the containment contract of a process that outlives one run, and the framework wrapper through its own in-process harness, proving only that the wrapper reaches the work and that the work's failure arrives as its catalogue code. Where a durable-execution engine was earned, it adds the orchestration level above those, every step stubbed by its registered wire name. Not the client's own transport, which is `flat-test-service-client`, and not the data-access package's write path, which is `flat-test-persistence`. - Also when asked to test a job's or a consumer's body, a polling loop's error handling, a wrapper class, an HTTP route in front of the work it calls, a workflow's retry policy, a batch loop's termination, or what a continuation carries across runs.
+description: Use when testing what a flat-layered service's trigger actually runs — the function it calls end to end against the store or files it really writes, with only the upstream transport stubbed and an idempotence test wherever a run can repeat, the containment contract of a process that outlives one run, and the framework wrapper through its own in-process harness, proving only that the wrapper reaches the work and that the work's failure arrives as its catalogue code. Where a durable-execution engine was earned, it adds the orchestration level above those, every step stubbed. Not the client's own transport, which is `flat-test-service-client`, and not the data-access package's write path, which is `flat-test-persistence`. - Also when asked to test a job's or a consumer's body, a polling loop's error handling, a wrapper class, an HTTP route in front of the work it calls, a workflow's retry policy, a batch loop's termination, or what a continuation carries across runs.
 ---
 
 # Flat-Layered Test — what a trigger runs
@@ -179,7 +179,8 @@ connections to it.
 An engine is earned by `flat-entrypoint` rule 1 and by nothing else. These obligations cover the
 orchestration level that only an engine has; the rules above hold unchanged beneath them, and a service
 on a loop, a cron entry or a timer can neither satisfy nor violate them. The work's own tests do not
-change under any engine, because the body never imports one.
+change under any engine, because the body never imports one. Each binds only where the engine has what
+it names: an orchestration in this repository's code, a continuation.
 
 1. **Time is never slept and never waited out** — timers, backoffs and schedules run on the engine's
    time-skipping clock, the clock `test-principles` reliability rule 3 requires.
@@ -189,21 +190,15 @@ change under any engine, because the body never imports one.
    coverage: an orchestration test that needs a datastore is exercising I/O `flat-entrypoint`'s durable
    obligation 1 forbids there, and one that needs a transport stub is reaching the real step body
    instead of the stub obligation 3 below registers.
-3. **A stub stands in under the registered wire name the orchestration resolves, not by function
-   identity.** The orchestration names its steps by string; a stub that is the right function under the
-   wrong name is never reached, and the test then exercises the real body against no datastore
-   (`flat-entrypoint`'s durable obligation 4 requires the wire name be declared separately from the
-   symbol).
+3. **A stub stands in where the orchestration resolves the step** — under its registered name where the
+   engine resolves steps by name (`flat-entrypoint`'s durable obligation 4); a stub under the wrong name is
+   never reached and the real body runs.
 4. **A run id is generated fresh per test**, so a re-run cannot collide with a retained execution from a
    previous one.
 5. **A batch-loop orchestration is tested against `flat-entrypoint`'s durable obligation 6**: one test
    that the loop ends on an empty batch, and one that a continuation carries every value the next run
    reads, each seeded so that a dropped value changes the observed result. Neither mistake is visible
    from the happy path.
-6. **Schedule creation is not tested here.** It is a one-off deploy-time definition, not application
-   code, and a test of it would assert only that the engine's SDK works. What *is* worth pinning
-   statically is that every schedule's routing name matches one some process actually serves —
-   `test-architecture-rule`, pinning `flat-entrypoint` rule 6.
 
 ## Hard stops
 

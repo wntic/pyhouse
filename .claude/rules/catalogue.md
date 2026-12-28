@@ -124,24 +124,25 @@ The test before adding anything sourced this way: **would this still be worth wr
 had used a different stack?** If the answer is no, the skill is documenting someone's dependency
 choice. If yes, but the shape changes, write the version that survives the swap.
 
-**A book is such material, and so is a skill generated from one.** It never ships; it is read beside the
 **The portability gate in `meta-skill-author` binds everything that ships**, not only a skill: a command, an
 agent, a hook and `pyhouse-meta`'s `base/` answer its five questions too, and so does an edit to any of them. A
 defect seen in one system is evidence that a rule is needed there, which is not yet that it holds elsewhere.
 
+**A book is such material, and so is a skill generated from one.** It never ships; it is read beside the
 owning skill for an obligation the book states and the owner lacks, and a fragment reaches a skill only
 past the five filters D207 records — the last being that an agent without the rule is seen to get it
 wrong.
 
 **The one instance is fully unwound.** Two skills in the flat family existed only because the
 originating source used a particular durable-execution engine. They are gone, and so is the engine:
-their obligations are stack-independent rules in `flat-entrypoint` and `flat-test-entrypoint`, each
-in a subsection of `## Rules` that applies only once an engine has been earned; no hard stop repeats
-them, since a rule governs each. The vendor's spelling of them survived for a while as a sibling binding
-file and no longer does — it was a vendor manual the model already knows, standing where the rules only
-this catalogue can supply have to be, and at 648 lines it was 22% of the plugin. That is what unwinding
-a technology-shaped skill looks like at the end — the rules stay and the vendor leaves entirely. Do not
-re-set the precedent by adding another.
+their obligations are rules in `flat-entrypoint` and `flat-test-entrypoint` that name no vendor, each
+in a subsection of `## Rules` that applies only once an engine has been earned, and only where that
+engine has what the rule names; no hard stop repeats them, since a rule governs each. The vendor's
+spelling of them survived for a while as a sibling binding file and no longer does — it was a vendor
+manual the model already knows, standing where the rules only this catalogue can supply have to be,
+and at 648 lines it was 22% of the plugin. That is what unwinding a technology-shaped skill looks
+like at the end — the rules stay and the vendor leaves entirely. Do not re-set the precedent by
+adding another.
 
 `python-style` was the other item and is done: the two bullets that named a DI library and a UUID
 package in prose are gone, and its validation-constraint rule is stated as an obligation with the
