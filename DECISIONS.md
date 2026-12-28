@@ -2128,6 +2128,7 @@ fixes another, so `/release` reads no patch for a defect no release carried and 
 their own and count toward the next patch.
 
 ### D140 — Every settings class is built before the process serves or takes work
+**Narrowed by D279**: a middleware's own settings class is built while the app is built.
 Taken under backlog item 36 and one item-41 leftover, after a four-lens review. Under a composition root
 that resolves lazily a settings class was first built by the first operation that needed it, so a
 missing variable passed the readiness check and failed that operation. `python-settings` rule 13 now
@@ -3292,6 +3293,7 @@ added only if a recheck shows confirmed findings the maintainer then rejects.
 review bullets in `CLAUDE.md` and the sentence in `kickoff.md` go with it.
 
 ### D186 — A defect's escape is closed by a rule where it escaped: a foreign column's type, a fix's failing test, a fix's account
+**The fix's account narrowed by D279**: only where no test can reach the defect.
 Taken by the maintainer (2026-11-04). In an adopted repository, agents implemented and accepted
 changes over several weeks, and the defects that reached review afterwards escaped in three repeated
 ways, none of which the catalogue named. A column read from a schema another program owns was declared
@@ -4661,6 +4663,7 @@ rows does not see work still in flight, and a faster one leaves it less time to 
 that added this entry.
 
 ### D236 — A migration is tested by the chain, and the schema it produces by a test at head
+**The revision's own test superseded in part by D279**: once shipped it may go, and need not.
 **The run listed once superseded in part by D277**: only where the project's migrations have a reverse.
 Taken by the maintainer (2026-12-03), from backlog items 138 and 141, built together: 141's gap opens only
 once 138 removes the per-revision tests. `persistence` rule 20 asked for one round trip of the history, while
@@ -5811,3 +5814,28 @@ Against it: with many ordered roles, adding one means visiting every route that 
 which is the safe side. An app already written with the ladder keeps working and differs from the template.
 
 **Reverse by:** reverting the commit scoped `hex-restapi-auth` on that branch.
+
+### D279 — The audit's small findings are corrected, and a firewall that searches nothing fails
+Agreed by the maintainer (2026-12-28). D277 left the small findings of the audit and five leads nobody had checked. The
+leads were checked first, two of them by running the code:
+
+- **An architecture test stayed green over a renamed layer.** `test-architecture-rule`'s helper returned nothing for a glob
+  that matched nothing and ignored `grep`'s exit code, so a renamed package, a mistyped path and a broken pattern all
+  passed. The helper now fails on each, and a new rule is seen failing once. One of several member directories mistyped
+  still passes, since a declared directory may rightly be absent.
+- **A middleware configured from settings had no legal form.** Middleware is added while the app is built, and building the
+  app might read no settings (D140). `create_app` now takes that one settings class as an optional parameter. D140 holds
+  for everything else: a test passes the class built with explicit values.
+- `hex-test-repository-contract` assigned an entity's field from outside; it uses `replace` as its neighbours do.
+- `at-least-once-delivery` rule 3 and `persistence` rule 17 agree; rule 3 now says that finding a value first saves computing
+  it and does not deduplicate.
+- **Alembic compares check constraints by name since 1.19.2, when asked.** The texts now say "by default". The test at head
+  (D236) stays, since it alone sees a changed expression.
+
+Of the small findings, those that change what is asked: a JSON form field is declared as its wire model instead of parsed
+in the route; offline migrations are refused unless someone applies the SQL; a revision's own test may go once shipped,
+where D236 said it goes; a fix names the check that would have caught it only where no test can (D186); a spec's settings
+and metrics are contracts. The secrets hook follows the common forms of the Node and Ruby runners, and an interpreter's
+`--env-file`; it stays a best-effort guard (D208). The rest is text deleted or shortened.
+
+**Reverse by:** reverting the commits of the branch that added this entry, each a subject of its own.
