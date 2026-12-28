@@ -164,8 +164,9 @@ them. These are the ones that come up in Python:
   the only boundary that matters. It is not a script either, so the section above does not reach it.
 - **A multi-command CLI tool**, where the command tree is the structure. Its commands, their exit codes
   and their test are `python-cli`'s, which gives no layout for a large command tree either.
-- **A data-pipeline project shaped by its orchestrator** — Airflow, Dagster, Prefect. The DAG or asset graph
-  dictates the directories, and that tool's conventions outrank anything here.
+- **A data-pipeline project shaped by its orchestrator** — Airflow, Dagster. The tool loads the
+  project's definitions from where and in the form it expects, and its conventions outrank anything here.
+  A tool that only decorates a function and leaves the layout alone is a trigger, not a shape.
 - **An ML or research project** — notebooks, experiment scripts, training and evaluation runs.
 - **A modular monolith** — one deployable with enforced boundaries between internal modules. The
   catalogue's workspace skill covers a monorepo of separate services, which is a different thing.
