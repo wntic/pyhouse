@@ -33,7 +33,7 @@ key-value cache) differs only in the SDK's call names and its exception root. Th
 `Baz` (`hex-domain-model`), a placeholder held by no other store, so the key-value store is its one
 authoritative store (rule 1). A key-value store answers only reads by key, so the adapter satisfies an
 `IBazRepository` that declares create, fetch by id and delete and nothing else (`hex-domain-ports`),
-and lives in `redis/repositories/baz_repository.py` (`hex-conventions`' protocol-derived stem).
+and lives in `redis/repositories/baz_repository.py` (named for its port, `hex-conventions`).
 
 ```python
 import json
@@ -218,7 +218,7 @@ src/myapp/infrastructure/<store-kind>/   # the profile's kind token — infrastr
 
 ### Form
 
-1. **Names and module structure** follow `naming` and `python-packaging`; technology placement follows `hex-architecture` and `hex-conventions`. An aggregate has exactly one **authoritative** store, the one its writes go to (`persistence` rule 3) — unlike a capability port that several vendors may implement. A derived projection of the same aggregate on a second store (an index over `Foo`, see `## Other bindings`) sits behind its own narrower port, which is why the repository file stem is protocol-derived for client stores; see `hex-conventions`.
+1. **Names and module structure** follow `naming` and `python-packaging`; technology placement follows `hex-architecture` and `hex-conventions`. An aggregate has exactly one **authoritative** store, the one its writes go to (`persistence` rule 3) — unlike a capability port that several vendors may implement. A derived projection of the same aggregate on a second store (an index over `Foo`, see `## Other bindings`) sits behind its own narrower port, which its class and file stem are named for; see `hex-conventions`.
 2. **The adapter satisfies its protocol structurally** (`hex-architecture` rule 7).
 3. **Method signatures match the protocol exactly**, including async mode, keyword-only markers, and compound return shapes — a compound return is returned whole, never reduced to the entity with the rest discarded.
 
@@ -231,7 +231,7 @@ src/myapp/infrastructure/<store-kind>/   # the profile's kind token — infrastr
 
 6. **Private, pure mapping helpers** (`_record_to_entity` / `_entity_to_record`, and the key builder beside them; module functions by `python-packaging` rule 2, pure by `persistence` rule 8). Where rule 5 makes the prefix a setting, the key builder takes it as a parameter. IDs serialize as strings unless the SDK is UUID-native. **Annotate the SDK's own record type on the parameter and narrow with `isinstance` or `typing.cast`** — never `object` plus a row of `# type: ignore[attr-defined]`. An inline ignore is `python-style`'s last resort, for code the checker is wrong about that cannot be restated (its type suppressions); an adapter is the one place the vendor type is allowed, so the code can always be restated and there is nothing to silence.
 7. **The record shape is `persistence` rule 10's**, and what an update keeps of it is rule 24's; the aggregate's access patterns and the store's semantics guide it.
-8. **An entity is reconstructed from its own stored data.** Never substitute query-side values for stored ones (e.g. an entity rebuilt from a record is built from the record's fields, never patched with the key or the arguments the caller looked it up by); when the read path doesn't consume a stored field, omit it explicitly rather than faking it.
+8. **An entity is rebuilt from what the store holds — the record and the key it sits under — never from a query's other arguments.** When the read path doesn't consume a stored field, omit it explicitly rather than faking it.
 
 ### Exception translation
 

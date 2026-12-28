@@ -158,7 +158,7 @@ Produces one in-memory stand-in class for a domain protocol. Handler unit tests 
 ```
 tests/unit/fakes/
 ├── __init__.py                                 # re-exports every fake (python-packaging)
-└── fake_<aggregate_snake>_repository.py        # class FakeFooRepository
+└── fake_foo_repository.py                      # class FakeFooRepository — both named for the port (hex-conventions)
 ```
 
 For capabilities the fake takes the name the real adapter takes after its technology prefix

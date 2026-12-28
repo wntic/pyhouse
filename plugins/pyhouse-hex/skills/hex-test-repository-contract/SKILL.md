@@ -50,10 +50,10 @@ discarded at teardown. No marker, no other DB fixture.
 
 ```
 tests/integration/postgres/
-└── test_<aggregate_snake>_repository.py
+└── test_foo_repository.py                      # test_ plus the repository's module name
 ```
 
-Default is one file per repository. **Concern-split when the single file stops being navigable** — when finding the test for one method means scrolling past several unrelated concerns, or when a change to one concern keeps forcing rereads of the others. The trigger is that loss of navigability, not a line count: a flat file of twenty near-identical `create` cases stays readable far longer than a short one mixing create, update and filter semantics. When it splits, **the filename names the concern** (`test_<aggregate>_repository_create.py`, `test_<aggregate>_repository_filters.py`), so the split is navigable in the directory listing and not just inside the file.
+Default is one file per repository. **Concern-split when the single file stops being navigable** — when finding the test for one method means scrolling past several unrelated concerns, or when a change to one concern keeps forcing rereads of the others. The trigger is that loss of navigability, not a line count: a flat file of twenty near-identical `create` cases stays readable far longer than a short one mixing create, update and filter semantics. When it splits, **the filename names the concern** (`test_foo_repository_create.py`, `test_foo_repository_filters.py`), so the split is navigable in the directory listing and not just inside the file.
 
 ### Standard CRUD test file — SQLAlchemy async session factory
 

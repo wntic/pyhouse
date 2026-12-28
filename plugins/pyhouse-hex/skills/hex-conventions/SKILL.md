@@ -103,20 +103,10 @@ protocol name minus its `ICan` prefix (adapter `http`, implements `ICanClassifyF
 `HttpClassifyFoos`). The role is named explicitly precisely because the agent-noun is not mechanically
 derivable from the verb.
 
-**Repository file stem — aggregate-derived for a relational store, protocol-derived for a client store.**
-The class is always `<Aggregate>Repository` (backs `Foo` → `FooRepository`), but its **file stem** depends
-on the store profile (block B), because an aggregate's one authoritative store may have a derived
-projection beside it — an index over the same aggregate, on a second store, behind a narrower port of its
-own (`hex-store-repository` rule 1):
-
-- a **relational store** repository → `<snake(aggregate)>_repository.py` (`Foo` on `main` →
-  `foo_repository.py`).
-- a **client-style store** repository → the **protocol-derived** stem: the implemented protocol name minus its
-  leading `I`, snaked (`IBazRepository` on `baz_store` → `baz_repository.py`).
-
-So a `Foo` stored relationally behind `IFooRepository`, with a search index beside it behind an
-`IFooSearchIndex`, lands two distinct files — `<relational-kind>/repositories/foo_repository.py` and
-`<index-kind>/repositories/foo_search_index.py`. An aggregate-only stem would collide.
+**A repository's class and file stem are its port's name without the leading `I`**, whatever store it sits
+on: `IFooRepository` → `FooRepository` in `foo_repository.py`. A projection of the same aggregate behind a
+narrower port of its own (`hex-store-repository` rule 1), such as an index, is named the same way:
+`IFooSearchIndex` → `FooSearchIndex` in `foo_search_index.py`. A unit-of-work-managed form adds `Session` (`hex-persistence`).
 
 **Which repository form applies is decided by the store profile, not the vendor.** A relational store →
 the SQLAlchemy Core form in `hex-persistence`. **Any** client-style store → a vendor-agnostic
@@ -137,11 +127,10 @@ one of exactly **two** profiles:
 - **Relational** — reached through the shared engine bootstrap. The repository is `hex-persistence`'s
   form, reusing the one engine and session factory under `infrastructure/<relational-kind>/` (a project
   has at most one relational kind, whatever it is named), with a write-once `Table` under its `tables/`.
-  The file stem is aggregate-derived (block A).
 - **Client-style** — reached through an injected SDK client. The repository is `hex-store-repository`'s
   form; `infrastructure/<kind>/connection.py` holds a `create_<datastore-name>_client(settings)` factory
   that the composition root binds at process lifetime and injects into every repository on that store,
-  and there is **no** table. The file stem is protocol-derived (block A).
+  and there is **no** table.
 
 **The connection factory is complete glue, not a stub.** It carries zero judgment — it is a fixed
 function of the settings shape — so it is written in **full**, never as `raise NotImplementedError`. A
@@ -192,16 +181,15 @@ same name, different shape — is never silently merged. Stop and surface it.
 
 ## Rules
 
-1. Choose identifiers with `naming`, then check every derived artifact against block A's table. An
-   artifact no row derives gets its row added here first; a path or class name is never invented.
+1. Choose identifiers with `naming`, then derive the path and class name from block A's table; an
+   artifact with no row follows its closest row and `naming`.
 2. Derive an application handler's subdomain, never choose it: its first repository's subdomain, or its
    first domain entity's when it has no repository dependency.
 3. Place an injected tunable value object by block A's row; how a settings class builds it is
    `hex-domain-model`'s.
 4. Select each infrastructure directory by the consuming technology, using block A's technology-token cases —
    never by subdomain, never under a catch-all `db/`.
-5. Derive a repository's file stem from the aggregate for relational stores and the protocol for client
-   stores, or an aggregate held on two stores lands two colliding files; select its implementation form
+5. Derive a repository's class and file stem from its port, per block A; select its implementation form
    through block B's profile.
 6. Place a new datastore kind under one of block B's two profiles — its own `infrastructure/<kind>/`
    package, never a new repository form.
