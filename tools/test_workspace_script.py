@@ -197,7 +197,7 @@ class Check(System):
             ("2026-01-02, by Ann", "2026-13-45, by Ann", "its Status is"),
             ("accepted, 2026-01-02, by Ann", "superseded by ADR-0001", "not another record"),
             ("ADR-0001:", "ADR-0002:", "its first line is"),
-            ("## Options considered\n\nB.\n\n", "", "no «## Options considered»"),
+            ("## Options considered\n\nB.\n\n", "", "no `## Options considered`"),
             ("## Consequences", "## Open points\n\nX.\n\n## Consequences", "no longer proposed"),
         ):
             with self.subTest(new):
@@ -310,7 +310,7 @@ class Repositories(System):
         self.write(tree / "new.txt", "work\n")
         self.write(tree / ".env", "K=1\n")
         code, out = self.script("worktree-remove", "feat/x", "infra")
-        self.assertTrue(code and "new.txt" in out and ".env" in out, out)
+        self.assertTrue(code and "new.txt" in out and "env files, which would go with it:\n  .env\n" in out, out)
         self.refused("worktree-remove", "feat/x", "infra", "--drop-ignored", says="new.txt")
         self.assertTrue((tree / "new.txt").is_file())
 

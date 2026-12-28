@@ -1,6 +1,6 @@
 # Epics
 
-An epic is work someone is doing now that takes several steps, sessions or parts, with a goal and a «done». One thing to
+An epic is work someone is doing now that takes several steps, sessions or parts, with a goal and a "done". One thing to
 do, found along the way, is a task, not an epic. Work on one part that fits one branch needs neither.
 
 ## Its files
@@ -12,7 +12,7 @@ A folder `active-work/<epic>/`, named in a few lowercase hyphenated words, made 
 
 ## Overview
 
-The goal, why it is needed, what «done» means, and links to the design.
+The goal, why it is needed, what "done" means, and links to the design.
 
 ## State
 
@@ -52,7 +52,7 @@ implementation, a release. A session that finishes its stage hands over before i
 3. Its reply ends with the one line that starts the next session. It goes on into the next stage itself only when the
    person says so.
 
-**Closing it.** Whoever meets its «done» closes it:
+**Closing it.** Whoever meets its "done" closes it:
 
 1. What stays true moves to where it belongs: a decision that spans parts to `docs/adr/`, a contract to
    `docs/contracts/`, an environment's setup to `docs/environments/`, a way of working to `workflows/` or

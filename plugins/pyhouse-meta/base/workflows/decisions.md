@@ -50,8 +50,8 @@ decision rests on is summed up in Context. One that grows long is usually severa
 | `rejected, <date>, by <name>` | turned down, and kept for why |
 | `superseded by ADR-NNNN` | a later record replaced the whole decision |
 
-A record that replaces some statements of another leaves the rest standing: the earlier one's Status ends «; §N amended
-by ADR-NNNN», and the later record's own ends «; supersedes ADR-NNNN» or «; amends ADR-NNNN §N», so each names the
+A record that replaces some statements of another leaves the rest standing: the earlier one's Status ends "; §N amended
+by ADR-NNNN", and the later record's own ends "; supersedes ADR-NNNN" or "; amends ADR-NNNN §N", so each names the
 other. While the later one is only proposed it says so alone, and the earlier one is marked when it is accepted.
 
 **An agent never sets `accepted` or `rejected` by itself**: it records a person's word, with their name and the date.

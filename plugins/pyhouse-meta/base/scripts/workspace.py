@@ -119,7 +119,7 @@ def read_manifest() -> Manifest:
         if name not in root:
             say(f"parts.toml: [root] lacks {name}")
     if not NAME.fullmatch(root.get("name", MAIN.name)):
-        say(f"parts.toml: [root] name is letters, digits, «.», «_» and «-», not {root['name']!r}")
+        say(f"parts.toml: [root] name is letters, digits, `.`, `_` and `-`, not {root['name']!r}")
     if not BRANCH.fullmatch(root.get("default_branch", "main")):
         say(f"parts.toml: [root] default_branch is a branch, not {root['default_branch']!r}")
     if not re.fullmatch(r"\d{4}", root.get("records_from", "0000")):
@@ -160,7 +160,7 @@ def part_problems(name: str, fields: object, defaults: dict[str, str], root: str
     if isinstance(docs, list) and not all(isinstance(doc, str) for doc in docs):
         found.append("docs is a list of paths")
     if not NAME.fullmatch(name):
-        found.append("is not a name of letters, digits, «.», «_» and «-»")
+        found.append("is not a name of letters, digits, `.`, `_` and `-`")
     if "path" in fields:
         inside = (HERE / str(fields["path"])).resolve()
         if inside == HERE or not inside.is_relative_to(HERE):
@@ -282,6 +282,11 @@ def worktree_path(repo: Repo, branch: str) -> Path:
 MADE_AGAIN = {"node_modules", "__pycache__", ".venv"}
 
 
+def is_dotenv(name: str) -> bool:
+    base = Path(name).name
+    return base.startswith(".env") or base.endswith(".env")
+
+
 def is_cache(folder: Path) -> bool:
     return folder.name in MADE_AGAIN or (folder / "CACHEDIR.TAG").is_file()
 
@@ -335,9 +340,16 @@ def worktree_remove(manifest: Manifest, branch: str, part: str | None, drop_igno
     listed = git(target, "ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--directory").stdout
     ignored = [name for name in listed.split("\0") if name and not is_cache(target / name)]
     if ignored and not drop_ignored:
-        print("It holds files git ignores, which would go with it:")
-        print("\n".join(f"  {name}" for name in ignored))
-        print("Copy what is worth keeping to the main checkout, env files first; then run this again with --drop-ignored.")
+        dotenv = [name for name in ignored if is_dotenv(name)]
+        for title, names in (
+            ("It holds env files, which would go with it:", dotenv),
+            ("It holds files git ignores, which would go with it:", [name for name in ignored if name not in dotenv]),
+        ):
+            if names:
+                print(title)
+                print("\n".join(f"  {name}" for name in names))
+        print("Copy what is worth keeping to the main checkout, env files inside a listed folder too; "
+              "then run this again with --drop-ignored.")
     if uncommitted or (ignored and not drop_ignored):
         return 1
     # Never --force: git's own refusal is the last guard of uncommitted work.
@@ -459,7 +471,7 @@ def unknown_task_fields() -> list[str]:
 def task_problems(manifest: Manifest) -> list[str]:
     found = []
     for task in all_tasks():
-        problems = [] if task.title else ["no «# title» on its first line"]
+        problems = [] if task.title else ["no `# title` on its first line"]
         problems += [f"lacks {name}" for name in TASK_REQUIRED if not task.fields.get(name)]
         if task.fields.get("Since") and not is_day(task.fields["Since"][:10]):
             problems.append("Since begins with a date, YYYY-MM-DD")
@@ -505,7 +517,7 @@ def epic_problems() -> list[str]:
             continue
         text = page.read_text()
         sections = sections_of(text)
-        found += [f"{shown(page)}: no «## {name}», or nothing in it" for name in EPIC_SECTIONS if not sections.get(name)]
+        found += [f"{shown(page)}: no `## {name}`, or nothing in it" for name in EPIC_SECTIONS if not sections.get(name)]
         if sections.get("State") and not DAY.search(sections["State"]):
             found.append(f"{shown(page)}: State has no date")
         found += [f"{shown(page)}: tasks/{task.name} is not named in it" for task in sorted(epic.glob("tasks/*.md"))
@@ -517,7 +529,7 @@ def epic_problems() -> list[str]:
 
 RECORD_NAME = re.compile(r"^(\d{4})-[a-z0-9-]+\.md$")
 RECORD_SECTIONS = ("Context", "Options considered", "Decision", "Consequences")
-# up to a blank line, a heading or another «Name:» line
+# up to a blank line, a heading or another `Name:` line
 STATUS = re.compile(r"^Status:\s*(.+?)\.?\s*(?=\n\s*\n|\n#|\n[A-Z][\w -]*:|\Z)", re.MULTILINE | re.DOTALL)
 STATUS_FORM = re.compile(r"^(proposed, \d{4}-\d{2}-\d{2}|(accepted|rejected), \d{4}-\d{2}-\d{2}, by \S|superseded by ADR-\d{4})")
 
@@ -549,12 +561,12 @@ def record_problems(manifest: Manifest) -> list[str]:
             found += [f"{shown(path)}: {problem}" for problem in problems]
             continue
         if not title_of(text).startswith(f"ADR-{number}: "):
-            problems.append(f"its first line is «# ADR-{number}: <the decision>»")
+            problems.append(f"its first line is `# ADR-{number}: <the decision>`")
         state, sections = status_of(text), sections_of(text)
         if not STATUS_FORM.match(state) or not all(map(is_day, DAY.findall(state))):
-            problems.append("its Status is «proposed, <date>», «accepted, <date>, by <name>», «rejected, <date>, by "
-                            "<name>» or «superseded by ADR-NNNN»")
-        problems += [f"no «## {section}», or nothing in it" for section in RECORD_SECTIONS if not sections.get(section)]
+            problems.append("its Status is `proposed, <date>`, `accepted, <date>, by <name>`, `rejected, <date>, by "
+                            "<name>` or `superseded by ADR-NNNN`")
+        problems += [f"no `## {section}`, or nothing in it" for section in RECORD_SECTIONS if not sections.get(section)]
         if "Open points" in sections and not state.startswith("proposed"):
             problems.append("has Open points, though it is no longer proposed")
         for verb, other in re.findall(r"(by|supersedes|amends) ADR-(\d{4})", state, re.IGNORECASE):
