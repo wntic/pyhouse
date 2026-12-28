@@ -98,10 +98,6 @@ def test_field_b_must_be_non_negative() -> None:
     assert exc_info.value.context["field"] == "field_b"
 ```
 
-A value object that stores a raw input beside its normalized form and compares by the normalized field
-(`hex-domain-model`) adds one equality test: two instances with the same normalized field and different
-raw inputs are equal and hash alike (rule 9).
-
 ### Enum — values
 
 ```python
@@ -173,8 +169,7 @@ async def test_assert_name_available_passes_when_free() -> None:
    rule 6). **No logic in it beyond a fresh id** — it is a dumb spreader, and computation
    belongs in the tests.
 7. **A computed property or method gets its own `test_*`** named after the rule — but only when the entity
-   actually declares one. Do not add a lifecycle or archive test to an entity that has no such property;
-   that is a per-aggregate feature, not a default.
+   actually declares one.
 
 ### Value object
 

@@ -197,7 +197,7 @@ unchanged, and nothing in the file's layout can violate it.
 
 ## Other bindings
 
-- **`dependency-injector`.** Everything above the signature is unchanged — decorators, status codes, route ordering, the no-`try/except` rule, read-back. What changes is that the route takes `request: Request` back and, inside the body, reaches the composition root hanging off the app state and calls the binding whose **attribute name** is the snake_case form of the handler class. That spelling becomes a contract with `hex-wiring` that nothing enforces. The router then needs no `route_class`.
+- **`dependency-injector`.** Everything above the signature is unchanged — decorators, status codes, route ordering, the no-`try/except` rule, read-back. What changes is that the route takes `request: Request` back and, inside the body, reaches the composition root hanging off the app state and calls the handler's binding by its attribute — by convention the snake_case form of the handler class. That spelling becomes a contract with the container that nothing enforces. The router then needs no `route_class`.
 - **A route-scoped injection decorator instead of the router's route class.** Where a route cannot go through the router — a websocket handler, or a `Depends` factory such as the auth dependency in `hex-restapi-auth` — the same `FromDishka[...]` parameter is injected by decorating that function with `@inject`. Use it only there; a decorator on an ordinary HTTP route means the router is missing its `route_class`.
 
 ## Rules
@@ -251,7 +251,7 @@ handler: FromDishka[ListFoosHandler],
 
 ### What never goes in a route
 
-14. **No `try/except`.** Domain exceptions propagate to the central error handler. The only sanctioned exception is rule 21.
+14. **No `try/except`.** Domain exceptions propagate to the central error handler.
 15. **No logging.** Which layer logs is `hex-architecture`'s; the event's shape is `python-logging`'s.
 16. **No business logic, no policy checks, no domain construction beyond mapping body→command.** Constructing the entity is the handler's job.
 17. **No infrastructure imports.** Only `application/*` and `domain/*` types.
@@ -267,10 +267,9 @@ handler: FromDishka[ListFoosHandler],
     the route runs, so the bound sits ahead of it — the app's request-size middleware on the declared
     length, whose status the route then advertises, or the edge; a bounded read in the route only keeps
     an over-size file out of memory.
-21. **A body part the framework does not validate is validated in the route, and its rejection
-    translated.** A JSON document carried in a form field beside a file is parsed with its wire model,
-    and the model library's error becomes the catalogue's validation class, naming the fields by
-    location and never echoing a value. This is rule 14's one exception; a JSON-only route never needs it.
+21. **A JSON document carried in a form field beside a file is declared as its wire model**,
+    `Annotated[Json[FooCreateRequest], Form()]`, so the framework validates and publishes it like any body and
+    the shell's handler answers a bad one; the route parses nothing by hand.
 22. **A binary response states its media type, and the published document describes it as that type,
     never as a JSON model.** A header a cross-origin page must read is exposed where the app declares
     CORS (`hex-restapi-app`).

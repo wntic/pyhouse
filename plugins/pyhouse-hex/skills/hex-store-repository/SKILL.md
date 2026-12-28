@@ -121,8 +121,8 @@ class RedisSettings(BaseSettings):
     url: SecretStr
 ```
 
-The connection factory, in `infrastructure/redis/connection.py`, is complete glue named for the
-datastore, never a stub (`hex-conventions` block B):
+The connection factory, in `infrastructure/redis/connection.py`, is named for the datastore
+(`hex-conventions` block B):
 
 ```python
 from redis.asyncio import Redis
@@ -136,8 +136,7 @@ def create_baz_store_client(settings: RedisSettings) -> Redis:
     return Redis.from_url(settings.url.get_secret_value())
 ```
 
-Another vendor changes the client class, its import and the constructor keywords, never the name or the
-completeness.
+Another vendor changes the client class, its import and the constructor keywords, never the name.
 
 The binding, an add-on to the base composition root in `hex-wiring`'s `CONTAINER.md`, which binds no
 client store. A project that keeps `Baz` here merges the first two classes into the base's providers of
@@ -190,8 +189,7 @@ different SDK names. What changes, and what does not:
   rather than a JSON string. Mapping helpers, translation and thinness are unchanged.
 - **A search index — vector or full-text** (a vector store, OpenSearch) — a derived projection of the aggregate,
   never its authoritative store (Rule 1), so it satisfies a narrower port of its own shaped by what the
-  index answers (`hex-domain-ports`) — typically an upsert, a query returning scored pairs (Rule 3) and a
-  delete by the field the projection is keyed on. Client injection, the fixed container token,
+  index answers (`hex-domain-ports`). Client injection, the fixed container token,
   the entity rebuilt from the stored payload (Rule 8), translation and ownership are unchanged. An index
   inside the relational database (`pgvector`) is reached through the shared engine, so it is
   `hex-persistence`.
@@ -220,11 +218,11 @@ src/myapp/infrastructure/<store-kind>/   # the profile's kind token — infrastr
 
 1. **Names and module structure** follow `naming` and `python-packaging`; technology placement follows `hex-architecture` and `hex-conventions`. An aggregate has exactly one **authoritative** store, the one its writes go to (`persistence` rule 3) — unlike a capability port that several vendors may implement. A derived projection of the same aggregate on a second store (an index over `Foo`, see `## Other bindings`) sits behind its own narrower port, which its class and file stem are named for; see `hex-conventions`.
 2. **The adapter satisfies its protocol structurally** (`hex-architecture` rule 7).
-3. **Method signatures match the protocol exactly**, including async mode, keyword-only markers, and compound return shapes — a compound return is returned whole, never reduced to the entity with the rest discarded.
+3. **Method signatures match the protocol exactly**, including async mode, keyword-only markers and return shape.
 
 ### Client & settings
 
-4. **Inject the SDK client** — and the settings class only when rule 5 puts a value there. Both come from `containers.py`; the client is built once by the datastore's `create_<store>_client(settings)` factory and bound at process lifetime (`hex-wiring`). Never construct a client inline in a method, and never swap the injected client type for a different flavor of the SDK.
+4. **Inject the SDK client** — and the settings class only when rule 5 puts a value there. Both come from `containers.py`; the client is built once by the datastore's `create_<store>_client(settings)` factory and bound at process lifetime (`hex-wiring`). Never construct a client inline in a method.
 5. **The container token is fixed in code unless deployments differ.** The store's collection, key prefix, index or bucket name is a module constant in the adapter; it becomes a settings field, read once in `__init__`, only when deployments genuinely point one code base at different names. Stash nothing else the methods do not need.
 
 ### Records ↔ entities
