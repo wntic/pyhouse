@@ -1,5 +1,108 @@
 # Changelog
 
+## 0.54.0 — 2026-12-28
+
+Plugin versions in this release: `pyhouse-meta` 0.1.0 (new), `pyhouse-hex` 0.21.0 (from 0.20.1), `pyhouse-universal`
+0.36.0 (from 0.35.1), `pyhouse-flat` 0.18.0 (from 0.17.0), `pyhouse-git` 0.15.0 (from 0.14.0), `pyhouse-delivery`
+0.15.2 (from 0.15.1), `pyhouse-secrets` 0.2.1 (from 0.2.0) and `pyhouse` 0.5.1 (from 0.5.0). `pyhouse` only rewords its
+description.
+
+This release removes or narrows rules that held only for some projects, and adds a plugin for a system of several parts.
+One change is breaking: how a hexagonal service gates a route on a role.
+
+### Breaking
+
+- **A route names every role it allows** (`hex-restapi-auth`, rules 4–7 and 10). `require_role` takes one or more roles
+  and lets in exactly those. It used to take one minimum role and let in every role ranked at or above it. An app
+  already written from the old templates keeps working as it is. Migrate it before adding routes with the new skill:
+  the old gate reads `require_role(Role.X)` as "X or higher" and fails on two roles. In one change:
+  1. At each route, name the role it has now and every role ranked above it. With `LOWER` below `HIGHER`,
+     `require_role(Role.LOWER)` becomes `require_role(Role.LOWER, Role.HIGHER)`, and `require_role(Role.HIGHER)` stays.
+     A role you forget is refused with a 403.
+  2. In `restapi/dependencies.py`, declare `require_role(*allowed: Role)`, have it return
+     `_RoleDependency(frozenset(allowed))`, and refuse when `user.role not in self.allowed_roles`.
+  3. In `domain/auth/role.py`, delete `_RANK` and `satisfies`, and delete the unit test of `satisfies`. Keep the names
+     and values of your roles, so that tokens do not change.
+  4. Update any client or test that reads the refusal's text. The error class, code and status are the same. The message
+     is now "Role not allowed" (was "Insufficient role"), and the context is `{"allowed": [...], "actual": ...}` (was
+     `{"required": ..., "actual": ...}`).
+  5. Test each gated route under a role it allows and under one it does not (`hex-test-restapi-auth`, rule 17).
+
+### Added
+
+- **`pyhouse-meta`, the repository every task on a system of several parts starts from.** It is the root of a monorepo,
+  or a repository of its own over the repositories of the parts, in any language. `/pyhouse-meta:setup` lays it into a
+  new or an existing repository: a manifest of the parts, the folders for the system's map, contracts, decision records,
+  environments, epics and tasks, how each is written and closed, and `scripts/workspace.py`, which clones the parts, makes
+  and removes worktrees, builds the indexes and checks the forms. The texts are yours to edit once laid. Run again, the
+  command shows where your files differ and replaces the script only on a yes.
+
+  `pyhouse` does not install it, since most projects have no use for it: run `claude plugin install pyhouse-meta@pyhouse`.
+  It brings `pyhouse-git` and `pyhouse-delivery`. The script needs git and Python 3.11 or later.
+- **A read over a long list stays within the store's limit** (`persistence`, rule 21). Any statement that binds a list
+  is held to the store's per-statement limit, counted as the store counts it, in values or in bytes. A list that can
+  reach it is split, or passed in a form the limit does not count, such as one array. A list of what to leave out is
+  never split. `test-principles` asks for one test past the real limit.
+- **A failed check that passes on a rerun still holds the change** (`git-branching`, rule 1). It lands once the
+  failure's output or a reproduction shows the cause, or once a person who was told it is unexplained says to land it.
+  To have the rule in your own `CLAUDE.md`, run `/pyhouse-git:adopt` again; its table now also loads `git-branching`
+  before a change is landed.
+- **A middleware can take its values from settings** (`hex-restapi-app`, rule 7), such as CORS origins. The composition
+  root hands them over where it can. Otherwise `create_app` takes the middleware's settings class as an optional
+  parameter and builds it only when none is passed. A missing variable stops the process while the app is built, and
+  tests pass the class with explicit values.
+
+### Changed
+
+- **A repository's class and file are named for its port** (`hex-conventions`, rule 5), whatever its store:
+  `IFooSearchIndex` gives `FooSearchIndex` in `foo_search_index.py`. The class used to be named for the aggregate, so an
+  index beside a relational store was also called `FooRepository`. `IFooRepository` still gives `FooRepository`.
+- **A JSON document sent in a form field is declared as its wire model** (`hex-restapi-endpoint`, rule 21):
+  `Annotated[Json[FooCreateRequest], Form()]`. The route used to parse it by hand.
+- **An SDK's untyped value is narrowed by a guard or a parse** (`hex-capability-adapter`), no longer by a bare `cast`.
+- **A service run by Prefect is no longer outside the catalogue** (`architecture-choice`, `flat-entrypoint`). A tool that
+  only decorates a function is a trigger, and the service keeps its own layout. Airflow and Dagster projects stay
+  outside.
+- **Durable-execution obligations bind only where the engine has what they name** (`flat-entrypoint`). The ban on
+  retries in a healthcheck is gone, so obligations 10 and 11 are now 9 and 10.
+- **A stream that can go quiet is alive while its connection is** (`flat-entrypoint`, rule 7), whatever the age of its
+  last observation.
+- **A workspace member may write its own statements over a shared store** (`python-workspace`, rule 3). It still defines
+  no table there.
+- **A program migrates its store at start only where the store is embedded and no deploy step does it** (`persistence`).
+  Any single process used to be told to.
+- **A spec lists a changed setting or metric under Contracts** (`delivery-spec`, rule 4). The separate "Settings and
+  metrics" section is gone.
+- **An aggregate version moves by the strongest change that reaches its users** (`/release`, `python-versioning`
+  rule 13). From 1.0.0 on, a member's break is a major for a bundle; it used to be a minor. Where one artifact hides its
+  members, as an image does, `/release` asks whether users can see the change.
+- **Several rules ask for less.** A natural key need not be normalized in the row mapping (`persistence`, rule 8). A
+  revision's own test may go once it has shipped, rather than must (rule 20). Offline migrations are allowed where
+  someone applies the SQL they print (`hex-project-setup`, rule 6; `flat-project-setup`, rule 7). A fix's commit body
+  names the check that would have caught the defect only where no test can reach it (`git-commit-message`, rule 5).
+
+### Fixed
+
+- **An architecture test fails when a rule searched nothing** (`test-architecture-rule`, rules 4 and 5). A renamed
+  package, a mistyped path or a broken pattern used to leave it green. Your existing test file does not change by itself:
+  replace its `_grep` helper with the template's and, in a repository of several members, add
+  `test_member_sources_are_found`. There, one mistyped directory among several still passes.
+- **`pyhouse-secrets` looks behind the Node and Ruby runners.** It judges the command started through `npx`, `pnpm`,
+  `yarn`, `npm exec` or `bundle exec`, and one after a runner's own options, as in `uv --directory svc run`. It refuses
+  inline `node`, `bun` or `deno` code that prints an environment loaded with `--env-file`. A `dotenv` command given only a
+  template, such as `dotenv -f .env.example list`, is let through. It stays a best-effort guard: `npx -c`, `uvx` and a
+  script that prints the environment itself are not followed.
+- **Every test of a flat service starts from the same seeded rows** (`flat-test-integration-setup`, rule 6). Where a
+  migration seeds rows, only the first test of a run found them. Each seeded table is now spared from the wipe, or also
+  wiped once before the first test.
+- **`/release` runs from a maintenance branch**, for a fix to a version other than the latest; it used to refuse. It also
+  has a release note's open questions answered before the release commit, and no longer amends a release commit that is
+  already shared.
+- **Folding fixups starts from the remote the request lands in** (`git-branching`, rule 4). In a clone whose `origin` is
+  a fork with a stale mainline, the old command could rewrite other people's commits.
+- **A change to a chart, a pipeline file or an alert rule lists that file's own check in its spec** (`delivery-spec`,
+  rule 5), where it has one. Running migrations down and up again is asked for only where they have a reverse.
+
 ## 0.53.1 — 2026-12-27
 
 Plugin versions in this release: `pyhouse-delivery` 0.15.1 (from 0.15.0) and `pyhouse-universal` 0.35.1 (from 0.35.0);
