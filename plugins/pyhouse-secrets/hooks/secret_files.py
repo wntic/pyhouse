@@ -70,7 +70,14 @@ WRAPPER_VALUES = {
     "env": {"-u", "-C", "-S", "--unset", "--chdir", "--split-string"},
 }
 ENVIRONMENT_READ = re.compile(r"environ|getenv|process\.env|\bENV\[|\$ENV|Deno\.env")
-RUNNERS = {"uv", "poetry", "pipenv", "pdm", "hatch", "rye"}
+# A project's runner, and the subcommands under which it starts another command; none means it always does.
+RUNNERS = {
+    "uv": {"run"}, "poetry": {"run"}, "pipenv": {"run"}, "pdm": {"run"}, "hatch": {"run"}, "rye": {"run"},
+    "npm": {"exec", "x"}, "pnpm": {"exec", "dlx"}, "yarn": {"exec", "dlx"}, "npx": set(), "bunx": set(), "pnpx": set(),
+    "bundle": {"exec"},
+}
+RUNNER_VALUES = {"--env-file", "--with", "--python", "-p", "--directory", "--project", "--package", "--group", "--extra",
+                 "-w", "--workspace", "--filter", "-F", "--cwd", "--prefix", "--dir", "-C"}
 
 REASONS = {
     "read": "it would read a file of secrets, and its values would enter the conversation",
@@ -754,15 +761,21 @@ class Analysis:
                 rest = rest + [(Word(), [MAYBE])]
             self.dispatch(rest, names_in, stdin_text)
             return
-        if name in RUNNERS and len(args) > 0 and args[0][0].literal == "run":
-            rest = list(args[1:])
+        starts = RUNNERS.get(name)
+        if starts and args and args[0][0].raw.startswith("-"):  # the runner's own flags: `pnpm --filter web exec`
+            at = next((k for k, (word, _) in enumerate(args) if word.literal in starts), 0)
+            args = args[at:]
+        if name in ("pnpm", "yarn") and args and args[0][0].literal not in {*starts, "rm"}:  # `yarn dotenv ...`
+            starts = ()
+        if args and starts is not None and (not starts or args[0][0].literal in starts):
+            rest = list(args[1:] if starts else args)
             loads = False
             while rest and rest[0][0].raw.startswith("-"):
                 flag = rest.pop(0)
                 key, eq, value = flag[0].raw.partition("=")
                 if key == "--env-file" and eq:
                     loads = loads or bool(secret_refs([c.partition("=")[2] for c in flag[1]], self.cwd))
-                elif key in ("--env-file", "--with", "--python", "-p", "--directory", "--project", "--package") and rest:
+                elif not eq and key in RUNNER_VALUES and (name, key) != ("pnpm", "-w") and rest:
                     if key == "--env-file" and secret_refs(rest[0][1], self.cwd):
                         loads = True
                     rest.pop(0)
@@ -1338,6 +1351,10 @@ class Analysis:
         positional = []
         rest = list(args)
         module = False
+        loaded = self.loaded
+        deno_eval = name == "deno" and bool(rest) and rest[0][0].raw == "eval"  # its code is an operand
+        if deno_eval:
+            rest.pop(0)
         while rest:
             word, cands = rest.pop(0)
             raw = word.raw
@@ -1348,7 +1365,10 @@ class Analysis:
                 if ("e" in letters or "E" in letters) and rest:
                     code = (code or "") + rest.pop(0)[0].raw
                 continue
-            if raw in ("-c", "-e", "-E", "--eval", "-r", "-p", "--print") and rest:
+            if raw.startswith("--eval="):
+                code = (code or "") + raw.partition("=")[2]
+                continue
+            if raw in ("-c", "-e", "-E", "--eval", "-r", "-p", "-pe", "--print") and rest:
                 code = (code or "") + rest.pop(0)[0].raw
                 continue
             if raw == "-m":
@@ -1361,7 +1381,14 @@ class Analysis:
             if raw in ("-W", "-X", "--import", "-r") and rest:
                 rest.pop(0)
                 continue
+            if raw.startswith("--env-file"):  # node, deno and bun load one before the code runs
+                values = [c.partition("=")[2] for c in cands] if "=" in raw else rest.pop(0)[1] if rest else []
+                loaded = loaded or bool(secret_refs(values, self.cwd))
+                continue
             if raw.startswith("-") and raw != "-":
+                continue
+            if deno_eval:
+                code = (code or "") + raw
                 continue
             positional.append(cands)
             if code is None and raw != "-":
@@ -1373,7 +1400,7 @@ class Analysis:
             positional = positional[1:]
         if code is None:
             return
-        if self.loaded and not self.stdout_to_file and ENVIRONMENT_READ.search(code):
+        if loaded and not self.stdout_to_file and ENVIRONMENT_READ.search(code):
             self.refuse("print-loaded")
         if not in_place and code_names_secret(code):
             self.refuse("interp-code")
@@ -1542,22 +1569,28 @@ class Analysis:
 
     def dotenv_cli(self, name, args, names_in, stdin_text):
         rest = list(args)
+        files = []
         while rest and rest[0][0].raw.startswith("-"):
             flag = rest.pop(0)[0].raw
             if flag in ("-f", "--file", "-e", "--export", "-q", "--quote") and rest:
-                rest.pop(0)
+                files.extend(part for cand in rest.pop(0)[1] for part in cand.split(","))
         if not rest:
             return
+        template = bool(files) and all(name.endswith(TEMPLATE_SUFFIXES) for name in files)
+        start = self.dispatch if template else self.run_loaded
         sub = rest[0][0].raw
         if sub in ("list", "get"):
-            self.refuse("read")
+            if not template:
+                self.refuse("read")
         elif sub == "run":
             rest = rest[1:]
             while rest and rest[0][0].raw.startswith("-"):
                 if rest.pop(0)[0].raw == "--":
                     break
             if rest:
-                self.run_loaded(rest, names_in, stdin_text)
+                start(rest, names_in, stdin_text)
+        elif sub not in ("set", "unset"):  # the Node and Ruby tools take the command itself, with no `run`
+            start(rest, names_in, stdin_text)
 
     HANDLERS = {}
 
@@ -1577,7 +1610,7 @@ Analysis.HANDLERS = {
     "docker": Analysis.docker, "podman": Analysis.docker, "docker-compose": Analysis.docker,
     "podman-compose": Analysis.docker,
     "curl": Analysis.curl, "wget": Analysis.curl, "http": Analysis.curl, "https": Analysis.curl,
-    "dotenv": Analysis.dotenv_cli, "direnv": Analysis.direnv,
+    "dotenv": Analysis.dotenv_cli, "dotenv-cli": Analysis.dotenv_cli, "direnv": Analysis.direnv,
     "set": Analysis.set_builtin, "cmp": Analysis.cmp, "popd": Analysis.popd,
     "jq": Analysis.jq, "gojq": Analysis.jq, "yq": Analysis.jq,
 }
