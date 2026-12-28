@@ -49,9 +49,8 @@ myrepo/
 ├── pyproject.toml            # workspace container + shared tooling config; NO runtime code
 ├── Makefile
 ├── docker/                   # only where a runnable member runs in a container
-│   ├── local.compose.yaml    # development — what every make target drives
-│   └── compose.yaml          # deployment template — registry images, resource limits
-├── tests/
+│   └── local.compose.yaml    # development
+├── tests/                    # only where a rule is repository-wide
 │   └── test_architecture.py  # repository-wide grep firewall
 ├── packages/                 # only where members share a library
 │   └── myschema/             # a library the runnable members depend on
@@ -164,10 +163,12 @@ fmt:
 
 typecheck:
 	for member in packages/* services/*; do [ -d $$member/src ] || continue; (cd $$member && uv run mypy --config-file $(CURDIR)/pyproject.toml src $$(find tests -name '*.py' 2>/dev/null | grep -q . && echo tests)) || exit 1; done
+# only where the root has tests/ of its own
 	uv run mypy tests
 
 test:
 	for member in packages/* services/*; do [ -d $$member/tests ] || continue; (cd $$member && uv run pytest --rootdir .; rc=$$?; [ $$rc -eq 0 ] || [ $$rc -eq 5 ]) || exit 1; done
+# only where the root has tests/ of its own
 	uv run pytest
 
 verify: lint typecheck test
@@ -236,10 +237,9 @@ that load it. Infrastructure with its own schema owner — a workflow engine, a 
 3. **Exactly one member owns a shared store's schema and its migration history, and it is a library
    member.** Two members defining tables over one store means two migration histories over one schema,
    and the second one to run decides what the first one's tables look like. So the owner sits in the
-   library group, every dependant declares an edge to it, and a grep firewall enforces that no runnable
-   member constructs a statement of its own (`test-architecture-rule`). The flat family states the
-   same ownership obligation from a member's side, under `flat-persistence`, in the `pyhouse-flat`
-   plugin.
+   library group, and every dependant declares an edge to it and defines no table in that store
+   (`test-architecture-rule` can enforce it). The flat family states the same ownership obligation from
+   a member's side, under `flat-persistence`, in the `pyhouse-flat` plugin.
 4. **One migration history per store is applied by one command, and that command runs from the member
    that defines the schema** — a `make migrate` target that `cd`s into the owning member. What makes the
    working directory load-bearing is a property of members, not of storage: a migration run from inside

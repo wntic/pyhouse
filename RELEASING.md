@@ -24,9 +24,9 @@ What moves a plugin's number:
 withholds the compatibility promise, and reaching 1.0.0 is the act of making it — a decision for the
 maintainer, never a consequence of one breaking commit.
 
-The marketplace's own number moves whenever a plugin's does — by a minor when any plugin moved by a
-minor or more, by a patch when every plugin that moved only patched — because the tag names it and a
-tag is never reused.
+The marketplace's own number moves whenever a plugin's does — by the strongest change among them,
+read at its own number (`python-versioning` rule 13) — because the tag names it and a tag is never
+reused.
 
 **The commit type already decided this.** Commits here are Conventional Commits 1.0.0, whose
 `feat` / `fix` / `BREAKING CHANGE` map onto the three rows above, so the next number is read off

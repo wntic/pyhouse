@@ -13,12 +13,11 @@ identity is bound, and which codes the route must then advertise. The obligation
 |---|---|---|
 | A read whose result does not depend on the caller (`hex-application` caller-derived rule 1) | `Depends(get_current_user)` | `_: CurrentUser` |
 | Any authenticated caller; a command, or a read the caller scopes | `Depends(get_current_user)` | `user: CurrentUser` |
-| Requires role rank ≥ `<Role>` — only in an app whose identity carries a role | `Depends(require_role(Role.<MIN_RANK>))` | `user: CurrentUser` |
+| Only some roles allowed — only in an app whose identity carries a role | `Depends(require_role(Role.<ROLE>, ...))` | `user: CurrentUser` |
 | Public route (health, info), **or any route in an app with no auth** | none | n/a |
 
-**Pick the lowest privilege the operation actually requires.** If a list endpoint shows different rows
-depending on role, filter the rows in the handler using `caller_id`; do not promote the dependency to a
-higher role.
+**Pick the lowest privilege the operation actually requires.** If a list endpoint shows different
+rows to different callers, filter them in the handler using `caller_id`; do not narrow the gate.
 
 ### `_` vs `user` — the binding name is significant
 
@@ -64,7 +63,7 @@ things to one of them, and nothing else:
 
 1. the auth-dependency parameter, **last** in the signature;
 2. the `from myapp.domain.auth import CurrentUser` and `from ..dependencies import get_current_user`
-   imports in the router file (plus `Role` and `require_role` on a rank-gated route), and `Depends` on its `fastapi` import —
+   imports in the router file (plus `Role` and `require_role` on a role-gated route), and `Depends` on its `fastapi` import —
    conditional imports, present only when the app declares auth **and** this resource has ≥ 1
    authenticated route;
 3. the `401` (and `403` when role-gated) codes in `error_responses(...)`;

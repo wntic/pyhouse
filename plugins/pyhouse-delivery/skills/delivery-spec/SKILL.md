@@ -155,12 +155,13 @@ runs, and whether it comes before the fix lands or after it.>
    mistake, the entry names the two things that must agree, or, where one lies outside the repository
    — rows already stored, clients already deployed, senders already running — the value they hold. Nor
    is an entry what the program does not read or another owner holds — a deployment's values, a
-   pipeline's file, alert rules: those are checked where they live. The level each test takes is not
-   the spec's to say.
-   Where the project runs its migration chain whole, up, down to the base and up again, a schema
-   change's reverse is that run's to prove and not a path to list; where it runs no such round trip,
-   that run is the entry, once, not a reverse per migration. What a migration leaves behind is an entry
-   only where it rewrites or deletes rows already stored, or refuses to run on some of them.
+   pipeline's file, alert rules — unless the change is to that file and it has a check of its
+   own, which is then the entry. The level each test takes is not the spec's to say. Where the
+   project runs its migration chain whole, up, down to the base and up again, a schema change's
+   reverse is that run's to prove and not a path to list; where its migrations have a reverse but it
+   runs no such round trip, that run is the entry, once, not a reverse per migration. What a
+   migration leaves behind is an entry only where it rewrites or deletes rows already stored, or
+   refuses to run on some of them.
 6. **How to see it working is a hint, not a check.** It exists only where the change shows only in a
    running process — a request answered, a message consumed, a log line written — and says in words
    what to do to the process and what shows the change working. It names no command and no environment

@@ -23,7 +23,8 @@ you fell back on a default below.
 
 - **Uncommitted changes** → stop. The release commit must contain the release and nothing else.
 - **Not on the branch releases are cut from** → stop. It is the mainline (`git-branching` rule 1), as
-  the repository records it; where nothing records it, ask.
+  the repository records it — or, for a fix to a version other than the latest, that version's
+  maintenance branch (`git-branching` rule 8); where nothing records it, ask.
 - **Behind the remote** after `git fetch` → stop. A release cut from a stale branch omits what landed.
 - **`git fetch` fails** → stop and say so. An unreachable remote is not an up-to-date one; go on only if
   the person says to, and say in the proposal that the remote was not checked.
@@ -103,9 +104,12 @@ compatibility promise, and no commit type can make that decision for anyone — 
 proposes 1.0.0 on its own. A `feat` bumps the minor and a `fix` the patch. Say which of these applied.
 
 **An aggregate version** — a meta-package, a bundle, anything whose number follows what it contains —
-moves when what it offers changes: by a minor if any member moved by a minor or a major, by
-a patch if every member that moved did so by a patch. It always moves when a member does, because a
-repository's tag usually names it and a tag is never reused.
+moves whenever a member does, because a repository's tag usually names it and a tag is never reused, and
+by the strongest change that reaches its own users, read at its own number. Where they install the
+members, from a bundle or a meta-package, every member's change reaches them. Where one artifact hides
+the members, as an image does, commit types do not say what reaches them: propose the strongest, name
+the commit that decides it, and ask whether the users can see it; a change only the other members see is
+a patch.
 
 ```
 Last release:  <tag>   <N> commits since, <M> unclassified
@@ -126,11 +130,14 @@ which is the case the types exist to prevent and cannot always catch.
 1. **Where the repository keeps its release notes in a file of its own** — a changelog it writes by
    hand, not a release tool's input and not only the forge's release pages — run `/release-notes` for
    the version just confirmed and go straight on: the version was the question, and the note is not
-   held for a second one. It goes into the release commit, so the tag carries the note that describes
-   it, and item 5 shows it. Until the push nothing outside this machine has the tag, so a note found
-   wrong is corrected by amending the release commit and creating the tag again. Where the repository's
-   own rules ask for the note to be read before the release, show it and wait. Where a tool owns the
-   notes, they live only on the forge, or the repository keeps none, this item adds nothing.
+   held for a second one. An open question the note leaves is the exception: it is answered before
+   the release commit. The note goes into the release commit, so the tag carries the note that
+   describes it, and item 5 shows it. Until the release commit is on the shared branch it is cut
+   from, or its tag is pushed, a note found wrong is corrected by amending that commit, and creating
+   the tag again where there is one; after that, by a new commit (`git-branching` rule 5). Where the
+   repository's own rules ask for the note to be read before the release, show it and wait. Where a
+   tool owns the notes, they live only on the forge, or the repository keeps none, this item adds
+   nothing.
 2. Edit exactly the version fields the proposal named. Where the ecosystem's lockfile also records the
    project's own version — `package-lock.json`, `Cargo.lock`, `uv.lock` — regenerate it with the
    ecosystem's own lock command, or update that one entry, in the same commit: a lockfile left at the

@@ -30,8 +30,8 @@ written for the user deciding whether to upgrade — what changed for them, what
 deprecated — never generated from the commit log, stated by `/release-notes` and by `python-versioning`
 rule 15; and a tag names exactly one released thing — `<member>-v<version>` per member released
 separately, one `v<version>` naming an aggregate where one artifact ships every member, the aggregate
-moving by a minor if any member moved by a minor or more and by a patch if every member that moved only
-patched — stated by `/release` and by `python-versioning` rule 13. None is a duplicate to delete.
+moving by the strongest change that reaches its own users, read at its own number — stated by
+`/release` and by `python-versioning` rule 13. None is a duplicate to delete.
 
 `delivery-*` → `pyhouse-delivery`, which holds how one change is delivered — its spec and its
 implementation — rather than how its code is written, in a repository of any language. It also holds the
@@ -45,10 +45,11 @@ by running the migration chain whole, a single revision earning its own test onl
 deletes rows, or refuses to run on some of them (`delivery-spec` rule 5, `persistence` rule 20); and a
 test is written for a defect of the program its author can name, kept where that mistake would pass
 silently or do harm in production and not where the type check, the build or another test reds on it
-before the change ships, and none for what the program does not read or another owner holds, and where
-it copies a text it compares the two sources that must agree, or pins the value where the other lies
-outside the repository — rows stored, clients and senders deployed — whatever a spec lists
-(`delivery-spec` rule 5, `delivery-implementer` step 2, `test-principles` *What earns a test*). None is a duplicate to delete.
+before the change ships, and none for what the program does not read or another owner holds —
+though a change to such a file lists that file's own check, where it has one — and where it copies a
+text it compares the two sources that must agree, or pins the value where the other lies outside the
+repository — rows stored, clients and senders deployed — whatever a spec lists (`delivery-spec` rule 5,
+`delivery-implementer` step 2, `test-principles` *What earns a test*). None is a duplicate to delete.
 
 `pyhouse-secrets` holds no skill: only a PreToolUse hook that refuses an agent reading a file of secrets
 or destroying one, and never refuses naming one (D208). Like `pyhouse-git` it stands outside the graph,
@@ -123,6 +124,10 @@ The test before adding anything sourced this way: **would this still be worth wr
 had used a different stack?** If the answer is no, the skill is documenting someone's dependency
 choice. If yes, but the shape changes, write the version that survives the swap.
 
+**The portability gate in `meta-skill-author` binds everything that ships**, not only a skill: a command, an
+agent, a hook and `pyhouse-meta`'s `base/` answer its five questions too, and so does an edit to any of them. A
+defect seen in one system is evidence that a rule is needed there, which is not yet that it holds elsewhere.
+
 **A book is such material, and so is a skill generated from one.** It never ships; it is read beside the
 owning skill for an obligation the book states and the owner lacks, and a fragment reaches a skill only
 past the five filters D207 records — the last being that an agent without the rule is seen to get it
@@ -130,13 +135,14 @@ wrong.
 
 **The one instance is fully unwound.** Two skills in the flat family existed only because the
 originating source used a particular durable-execution engine. They are gone, and so is the engine:
-their obligations are stack-independent rules in `flat-entrypoint` and `flat-test-entrypoint`, each
-in a subsection of `## Rules` that applies only once an engine has been earned; no hard stop repeats
-them, since a rule governs each. The vendor's spelling of them survived for a while as a sibling binding
-file and no longer does — it was a vendor manual the model already knows, standing where the rules only
-this catalogue can supply have to be, and at 648 lines it was 22% of the plugin. That is what unwinding
-a technology-shaped skill looks like at the end — the rules stay and the vendor leaves entirely. Do not
-re-set the precedent by adding another.
+their obligations are rules in `flat-entrypoint` and `flat-test-entrypoint` that name no vendor, each
+in a subsection of `## Rules` that applies only once an engine has been earned, and only where that
+engine has what the rule names; no hard stop repeats them, since a rule governs each. The vendor's
+spelling of them survived for a while as a sibling binding file and no longer does — it was a vendor
+manual the model already knows, standing where the rules only this catalogue can supply have to be,
+and at 648 lines it was 22% of the plugin. That is what unwinding a technology-shaped skill looks
+like at the end — the rules stay and the vendor leaves entirely. Do not re-set the precedent by
+adding another.
 
 `python-style` was the other item and is done: the two bullets that named a DI library and a UUID
 package in prose are gone, and its validation-constraint rule is stated as an obligation with the

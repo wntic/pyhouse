@@ -169,8 +169,11 @@ equal the import package's) rather than a second literal, when asked and never a
     as it stands.
     A tag names exactly one released thing, in rule 5's spelling: one `<member>-v<version>` tag per
     member where members are released separately, and one `v<version>` naming an aggregate number where
-    one artifact ships every member. That aggregate moves whenever a member does, because its tag is never reused — by a minor
-    if any member moved by a minor or a major, by a patch if every member that moved only patched.
+    one artifact ships every member. That aggregate moves whenever a member does, because
+    its tag is never reused, and by the strongest change that reaches its own users, read at its own
+    number (rules 6–9). Where they install the members, from a bundle or a meta-package, every member's
+    change reaches them; where one artifact hides the members, as an image does, a change only the other
+    members see is a patch.
 
 14. **State where the scheme deviates, loudly.** Strict compatibility-encoding is not the Python norm,
     and a project that bends it — a minor that may carry a narrow break, a date-based scheme, a `0.y.z`

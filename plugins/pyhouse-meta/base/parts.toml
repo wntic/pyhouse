@@ -12,8 +12,8 @@
 #   lands     who lands changes to it, where that is not the team working here; a session prepares a change for them
 #             or asks them, and never lands it itself
 #   commands  its own entry points, run from its own folder, only these: setup, check (everything a change must pass
-#             before it lands), test (the fast tests), run, other (a table of name → command, for what work on
-#             another part needs)
+#             before it lands), test (the fast tests), run, other (a table of name → command, for anything else
+#             worth naming)
 #   deploy    one line: how a release reaches the people who use it
 #   docs      where it keeps its decisions, specs and agent instructions: a list of paths inside the part
 #   notes     what a reader would otherwise get wrong

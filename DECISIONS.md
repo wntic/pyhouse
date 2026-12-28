@@ -258,6 +258,7 @@ forbidden from touching `pyhouse-universal`, so it reported the four stale rows 
 ## Portability audit — phase 4
 
 ### D39 — One placeholder ladder and one tenant claim, added to the vocabulary
+**The placeholder ladder `Role.LOWER` < `Role.HIGHER` superseded by D278**: two roles with no order.
 The auth pair carried two source projects' role ladders (`MEMBER/AGENT/ADMIN`, `ADMIN/COLLABORATOR`)
 and two tenant names (`workspace_id`, `organization_id`), each with a "one app's model" disclaimer —
 the audit's proof case for hedging-instead-of-placeholdering. Both replaced by `Role.LOWER` <
@@ -1229,6 +1230,7 @@ three; and restoring the settings template to `flat-layered`.
 ## The flat family, reduced to what most flat services have
 
 ### D107 — The flat skeleton, entrypoint, persistence and tests cut to the common case
+**The directory written for another reader as an external system with its own package superseded by D277**; the atomic write stays.
 A generality review walked the flat family through its test services — a queue consumer that stores
 nothing, a nightly report job, a webhook receiver, a CLI-triggered export, a crawler with two stores —
 and found one sample application's shape throughout. The skeleton in `flat-layered` now holds only what
@@ -1296,6 +1298,7 @@ add-on names its settings class by role. Registering a status a middleware emits
 markers on D78, D79 and D80.
 
 ### D109 — The hex family uses the universal catalogue and states what a transport-free service needs
+**The one worked enum with a method superseded by D278**: roles carry no order and no method.
 A second pass over the hex family (D108) moved its remaining sample shapes to the universal owners and
 reduced them to obligations. The exception root is the project's own `MyappError` from
 `exception-catalog`, never a family-wide `DomainError`; in a hexagonal service the one catalogue lives in
@@ -2644,6 +2647,7 @@ the `except` records the failure on the aggregate through its repository and re-
 `hex-application`'s Command handler section.
 
 ### D168 — `pyhouse-hex` corrections from the verified review of 2026-10-11
+**The file stem each store profile gets superseded by D277**: a repository is named for its port, whatever its store.
 Taken under the verified full review of 2026-10-11; the at-least-once create stays with the universal
 delivery item. `hex-conventions` block B specified a generator that does not exist — a resource
 parameter, type and import per kind, an appendix the project fills in, and a fallback sending an
@@ -2781,6 +2785,7 @@ three async pytest keys carry their `# only where …` markers on lines of their
 **Reverse by:** from the parent of the commit that added this entry, reverting it.
 
 ### D173 — `python-versioning` rule 13 states the tag and the aggregate number
+**How the aggregate moves superseded by D277**: by the strongest change that reaches its own users, a break included.
 Rule 13 said members version independently and lockstep is right only where one artifact ships them
 all, but which tag names a release and how an aggregate number moves were written only in `/release`,
 in `pyhouse-git`, so a project carrying `pyhouse-universal` alone never saw them. Rule 13 now says a tag
@@ -4248,6 +4253,7 @@ defects found after a change landed show a pattern no review check catches, 121 
 `/implement` loses a behaviour its tests did not catch.
 
 ### D220 — The release note is committed with the release without a stop for approval
+**Narrowed by D277**: an open question the note leaves is answered before the release commit, and a commit already landed is not amended.
 Taken by the maintainer (2026-11-23), doing backlog item 124. D215 had `/release` step 7 go on only
 once the person approved the note, so that it was read before a tag that cannot be taken back. Across
 about 30 releases of this repository the maintainer never read or changed a note, so the stop cost a
@@ -4655,6 +4661,7 @@ rows does not see work still in flight, and a faster one leaves it less time to 
 that added this entry.
 
 ### D236 — A migration is tested by the chain, and the schema it produces by a test at head
+**The run listed once superseded in part by D277**: only where the project's migrations have a reverse.
 Taken by the maintainer (2026-12-03), from backlog items 138 and 141, built together: 141's gap opens only
 once 138 removes the per-revision tests. `persistence` rule 20 asked for one round trip of the history, while
 `hex-test-repository-contract` named a `test_<NNNN>_migration.py` file and specs listed each revision's upgrade
@@ -5171,6 +5178,7 @@ diagram, or fail twice to follow an order or a structure that prose explained, o
 files with diagrams in them.
 
 ### D260 — The gate holds fast tests, a costly process starts once, and no test checks another owner's files: backlog 149 done
+**Another owner's file narrowed by D277**: a change to that file itself has its check as the spec's entry.
 Taken by the maintainer (2026-12-14), from backlog item 149. Four reviewers read the test skills beside the
 maintainer's audits of one team's suites and the testing books in his engineering wiki; two others, who wrote none
 of the findings, tried to refute each. The maintainer approved seven points, with the verifiers' corrections:
@@ -5747,3 +5755,59 @@ It is worth a second look when a real project has worked from it for a month: wh
 
 **Reverse by:** reverting the commit that adds this entry, which removes the plugin; a repository it was laid into keeps
 its files.
+
+### D277 — Rules that held only for the project they came from, found by an audit of the whole catalogue
+Taken by the maintainer (2026-12-28), who asked whether two months of fixes, each made for a defect in generated code and
+few of them read, had left skills describing particular systems. Ten reviewers read every file under `plugins/` beside the
+team's own repositories; four others tried to refute each finding. Of 77, 53 were confirmed, 17 in part, 7 refuted.
+**No name of a real system was found.** What had leaked was shape: one system's layout, one team's process, one engine's
+model, an older sample's code. The 24 serious ones are corrected here; the small ones wait in the backlog.
+
+Why they got in, so that the next ones do not:
+
+- An edit to a skill answered only "was such a mistake seen" (rule 17 of `meta-skill-author`), which a defect in any one
+  system satisfies. It now answers the portability gate too, and what fails the gate goes to that project's own
+  instructions.
+- The gate did not ask under what circumstances a rule was learnt: a version below 1.0.0, a single release line, who may
+  push. Question 4 now does.
+- Nothing said that the gate binds commands, agents, hooks and the files `pyhouse-meta` lays. `.claude/rules/catalogue.md`
+  does now. Seven of the eight serious findings of the period were in such files or in the delivery skills.
+
+What changed in what the catalogue asks:
+
+- `pyhouse-meta`: a task's kind and fields may be the project's own; a consumer may be built from an agreed contract and
+  only lands against a release, a new message's readers first; a part's decisions go where that part keeps them; a
+  dotenv file git already tracks is asked about before `.gitignore` hides its kind. The secrets hook still refuses to
+  read one (D208, D221): exempting tracked files would also show a secret committed by mistake.
+- `pyhouse-delivery`, `test-principles`: a reverse run is listed only where migrations have a reverse; a change to a chart or
+  an alert rule is checked by that file's own check. A service's suite still does not test them (D260).
+- `pyhouse-git`, `python-versioning`: a release may be cut from a maintenance branch; a member's break is a break of the
+  aggregate where the aggregate's own users can meet it; a landed release commit is not amended.
+- `python-workspace`: a member may hold statements of its own, and defines no table of the shared store; no deployment
+  compose file; the root's `tests/` only with a repository-wide rule.
+- `flat-entrypoint`, `flat-test-entrypoint`: a durable obligation binds only where the engine has what it names, since
+  an engine may replay nothing, have no progress call or have no schedule of its own. Checked on 2026-12-28 against the
+  vendors' documents: DBOS, Restate, Step Functions, Azure Durable Functions, Prefect, Airflow, Dagster. The check
+  corrected three claims: Restate runs as a server of its own, Step Functions replays nothing, and Prefect prescribes no
+  layout, so `architecture-choice` no longer lists it. A continuation was found only in Azure Durable Functions, a progress
+  call only in Step Functions, and loading the orchestration in isolation in none of them.
+- `flat-layered`: an output directory is no external system. `persistence`: no normalization of a key in the row mapping;
+  only a program with an embedded store of its own migrates it at start. `test-principles`: fixtures a library publishes
+  for other repositories ship in its `src/`.
+- `hex-conventions`: a repository's class and file are named for its port; an artifact with no row follows the closest one.
+  `hex-store-repository`: an entity may be rebuilt from the key its record sits under.
+
+It is worth another audit if the next retro finds a rule of a later date that only one project could follow.
+
+**Reverse by:** reverting the commits of the branch that added this entry, each a subject of its own.
+
+### D278 — A route names the roles it allows; no order among them is assumed
+Taken by the maintainer (2026-12-28), from the same audit. `hex-restapi-auth` gated a route by a minimum rank on an ordered
+enum, a form both source applications of D39 happened to have. An app whose roles have no order, or that carries scopes,
+had no legal gate, and an agent would invent an order that gives one role another's rights. `require_role` now takes the
+roles a route allows. It covers ordered roles too, each named, and is shorter by the ranking method and its test.
+
+Against it: with many ordered roles, adding one means visiting every route that should allow it. A forgotten one refuses,
+which is the safe side. An app already written with the ladder keeps working and differs from the template.
+
+**Reverse by:** reverting the commit scoped `hex-restapi-auth` on that branch.

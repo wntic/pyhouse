@@ -139,7 +139,7 @@ The tree sits under `src/`, beside the distribution's `pyproject.toml` and `test
 rule 1). A record one package alone reads lives in that package; a record that crosses packages — the
 service's own record, a wire record one package parses and another consumes, what a run returns — sits
 in `schemas/`. A service with a framework adds one wrapper package — the HTTP shape's, or a
-durable-execution engine's together with its progress helper module (`flat-entrypoint`). A second store is
+durable-execution engine's (`flat-entrypoint`). A second store is
 a sibling of `postgres/` named for its own technology (`flat-persistence` rule 5).
 
 ### Template — the declared records, on dataclasses and pydantic
@@ -349,12 +349,10 @@ The client returns a declared type, never the parsed `dict` (`python-style`).
     writes — the client calls whichever the system offers, and never assumes an HTTP API. A client
     written against an endpoint, a path or a response shape the system does not have passes every test
     stubbed from the same invention and fails on the first real run. Rules 5 and 12 hold whatever the
-    interface is. A directory the service writes to for another reader is an external system too — a
-    package with its own settings and one writer class. **A file the process writes for another reader
-    is written atomically.** A report, an export, or a position kept for the next start is written under
-    a temporary name and moved over the final one in one atomic step (`os.replace` in the standard
-    library), never written in place — a crash mid-write otherwise leaves a file its reader cannot
-    parse, or reads half of.
+    interface is. **A file the process writes for another reader is written atomically.** A report,
+    an export, or a position kept for the next start is written under a temporary name and moved
+    over the final one in one atomic step (`os.replace` in the standard library), never written in
+    place — a crash mid-write otherwise leaves a file its reader cannot parse, or reads half of.
 15. **A process definition wires and runs; it holds no business logic.** Building settings and
     dependencies, configuring logging, the loop, the containment and the wait around a run, and starting the process
     stay in it (`flat-entrypoint`); a decision about the data a run handles belongs in a work unit, where

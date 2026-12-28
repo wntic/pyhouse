@@ -150,7 +150,7 @@ rules the layer split imposes on top of `python-packaging`; `hex-architecture` a
 | `hex-restapi-app` | FastAPI lifecycle, central error translation and the map from error class to HTTP status, the shared error schemas, and declared middleware — none presumed, CORS included — with the registration of a status a middleware emits |
 | `hex-restapi-endpoint` | Resource routers, JSON operations with read-back, route ordering, the rules for a route that carries a file, handler resolution, and the error responses a route advertises |
 | `hex-restapi-schema` | Resource request/response models, partial updates, request field bounds, pagination, and schema exports |
-| `hex-restapi-auth` | Caller identity as the issuer's opaque subject, with a rank only where a route gates on one; the token-verifier port and adapter, route dependencies, and the auth codes a route advertises |
+| `hex-restapi-auth` | Caller identity as the issuer's opaque subject, with a role only where a route gates on one; the token-verifier port and adapter, route dependencies, and the auth codes a route advertises |
 
 **The first three are complete on their own.** `hex-restapi-auth` is optional: a service whose routes
 need no caller identity — a public one, or one behind a gateway that authenticates for it — declares no
@@ -173,7 +173,7 @@ auth and never loads it.
 
 | Skill | Owns |
 |---|---|
-| `flat-layered` | The four role kinds and the import contract between them, with a skeleton of only what most flat services have — packages at the package root, each named for a role the service has; a package and settings class per configured component, a directory written for another reader included and each file in it written atomically, built by the process definition, and the one-implementation client over one pooled transport with a refreshable credential |
+| `flat-layered` | The four role kinds and the import contract between them, with a skeleton of only what most flat services have — packages at the package root, each named for a role the service has; a package and settings class per configured component, built by the process definition, a file written for another reader moved into place atomically, and the one-implementation client over one pooled transport with a refreshable credential |
 | `flat-persistence` | One package per store, named for its technology, owning a service's data access and binding `persistence`'s store-generic rules to SQLAlchemy Core — a single-row upsert, time-ordered keys, the component's settings class and engine factory, one migration directory per store, and none for a store another project owns |
 | `flat-entrypoint` | Trigger choice — one run per process by default, a loop, a stream or queue consumer, a thin HTTP wrapper receiving a body, or durable execution — and the framework-free function every trigger calls: bounded memory, progress markers after their data, containment only in a process that outlives one run, a consumer's wrapper acknowledging or returning its unit under `at-least-once-delivery`, fan-out failure containment, and the obligations an engine adds once one is earned |
 | `flat-project-setup` | The one-time project setup — which libraries each role brings, with the floors this family's templates rely on, and the migration bootstrap under `migrations/postgres/` with a baseline only over an existing schema; the toolchain is `python-toolchain`'s, per-change revisions `flat-persistence`'s |

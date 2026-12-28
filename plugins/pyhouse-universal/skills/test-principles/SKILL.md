@@ -121,11 +121,11 @@ costs every change that keeps it and guards nothing.
 2. **A fixture lives in the lowest conftest every one of its consumers sits beneath.** Resolution walks
    from the consuming test outward, so a fixture defined down-tree is visible only to tests under it —
    and a fixture up-tree that consumes a down-tree one is usable only from there.
-3. **Fixtures several distributions share live in one module registered once per session** — a pytest
-   plugin, never a conftest copied into each member, which is two copies of one setup waiting to
-   diverge. It sits
-   beside the tests of the library that owns what it provisions, never in `src/`: test support does not
-   ship in the wheel.
+3. **Fixtures several distributions of one repository share live in one module registered once per
+   session** — a pytest plugin, never a conftest copied into each member, which is two copies of one
+   setup waiting to diverge. It sits beside the tests of the library that owns what it provisions,
+   never in `src/`, unless projects outside the repository load it too: test support otherwise does
+   not ship in the wheel.
 4. **Nothing is autouse except the suite's safety guard, its schema setup and its per-test isolation
    reset, where the suite has a store** — and nothing in a shared plugin module is autouse at all,
    because it loads for every collection, pure-unit runs included; a member turns one on in its own
@@ -223,15 +223,16 @@ change ships — the type check, the build or another test the suite already run
 deployed is not loud — nor where its only failure would be an edit of the text the test copies — a
 configuration, a statement of the schema, a list of names, the absence of something removed — whatever a
 spec or a plan lists. Such an entry is declined, with the reason. **Nor is one written for what the program does not
-read or another owner holds** — a deployment's values, a pipeline's file, alert rules: those are checked
-where they live, and the configuration the program reads is checked by the program, which builds it at
-start and refuses to run without it (`python-settings` rule 13). A text the program reads and the
-repository holds is still often the one guard of a silent mistake — a data file it ships, an enum it
-stores, a code it publishes, a value stored or sent that nothing else checks. There the test compares the
-two sources that must agree — each shipped file through the program's own loader and checks, a code
-against the published schema, an enum against the constraint that stores it — rather than restating one of
-them; where the other source lies outside the repository — rows already stored, clients already deployed,
-senders already running — it pins the value they hold.
+read or another owner holds** — a deployment's values, a pipeline's file, alert rules: the program's
+suite does not test them; a check of such a file belongs beside it, in whichever repository holds it.
+The configuration the program reads is checked by the program, which builds it at start and refuses to
+run without it (`python-settings` rule 13). A text the program reads and the repository holds is still
+often the one guard of a silent mistake — a data file it ships, an enum it stores, a code it publishes,
+a value stored or sent that nothing else checks. There the test compares the two sources that must agree
+— each shipped file through the program's own loader and checks, a code against the published schema, an
+enum against the constraint that stores it — rather than restating one of them; where the other source
+lies outside the repository — rows already stored, clients already deployed, senders already running —
+it pins the value they hold.
 
 ### Assert strength — pin the contract, not a coincidence
 

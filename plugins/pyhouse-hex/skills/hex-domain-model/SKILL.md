@@ -147,8 +147,8 @@ class FooStatus(StrEnum):
 ```
 
 An enum may carry a pure method over its own values — ordering, ranking, membership — with no IO and
-no other aggregate; the rank-ordered `Role` in `hex-restapi-auth` is the worked one, its self-reference
-quoted because the catalogue bans `from __future__ import annotations`.
+no other aggregate; a reference to the enum itself in its signature is quoted
+(`python-style`).
 
 A set whose values are genuinely numeric is a plain `Enum` of the same form (`python-style` rule 12).
 

@@ -53,6 +53,11 @@ Copy from `${CLAUDE_PLUGIN_ROOT}/base/` to the same path, except:
   names the folder as the older ones. The person decides either.
 - An existing `.gitignore` line that would hide a part's folder or the base's own files is named to the person:
   `git check-ignore -v <path>` on each shows it.
+- **Files git already tracks that this `.gitignore` would hide**: `git ls-files -c -i -X
+  "${CLAUDE_PLUGIN_ROOT}/base/gitignore"`, run from the repository's root, lists them. A dotenv file among them means the
+  project commits its defaults: ask which hold secrets before appending the *Secrets* block. One that holds none gets
+  a `!` line after the block with its path from the root, `!/web/.env`: a bare `!.env` lets every part's through. One
+  that does stays tracked whatever `.gitignore` says: tell the person, and that its values need replacing.
 - Create `docs/adr/` and, unless tasks live in a tracker, `backlog/`.
 - **Tasks in a tracker**: leave out `backlog/` and `workflows/tasks.md`. **Larger work there too**: leave out
   `active-work/` and `workflows/epics.md` as well. Then name the tracker wherever the other texts name what was left
@@ -90,9 +95,10 @@ scripts/workspace.py check
 grep -n '<' CLAUDE.md README.md docs/system-map.md parts.toml
 ```
 
-Correct what `check` names. A part it lists as not cloned was not checked: say so. The last command finds a placeholder
-left unfilled, which `check` does not see; `<branch>` in a command and the comments of `parts.toml` are the base's own.
-Where the repository has one command everyone runs before a change lands, offer to have it run `check` too.
+Correct what `check` marks `!`; a `?` marks a field that is the project's own or misspelt. A part it lists as not
+cloned was not checked: say so. The last command finds a placeholder left unfilled, which `check` does not see;
+`<branch>` in a command and the comments of `parts.toml` are the base's own. Where the repository has one command
+everyone runs before a change lands, offer to have it run `check` too.
 
 Report the files written, those left as they were, each value and where it came from, and what is still
 unknown. Leave everything uncommitted unless the person asks, and say that it has to be committed on the default

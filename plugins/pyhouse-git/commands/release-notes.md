@@ -88,7 +88,8 @@ Added, Changed, Deprecated, Removed and Fixed, leaving out any heading with noth
 ## 5. Report
 
 Show the note, the range it covers, and every open question. Leave the file uncommitted. Called by
-`/release`, the note is committed with the release, by that command, without a stop of its own.
+`/release`, the note is committed with the release, by that command, without a stop of its own but for
+an open question.
 Otherwise, where the person asks for the commit, it is a documentation change of its own, written as
 `git-commit-message` and `git-branching` direct. A copy for the forge's release page is made only when asked.
 

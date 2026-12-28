@@ -11,7 +11,7 @@ nothing depends on them.
 ```
 # What to do, in a few words
 
-- Kind: fix | feature | docs | ask | decision | operation | idea
+- Kind: fix | feature | docs | ask | decision | operation | idea, or the project's own
 - Who: who can do it, a role or a name
 - Since: YYYY-MM-DD
 - Parts: the parts it changes, by their names in parts.toml, in the order the steps go
@@ -22,7 +22,8 @@ nothing depends on them.
 Why, what happens if it is not done, and what is known so far.
 ```
 
-Kind, Who and Since are always there; a field with nothing to say is left out.
+Kind, Who and Since are always there; a field with nothing to say is left out. The project may add fields of its
+own: `check` names them and does not refuse them.
 
 - **Kind**: `ask`, a request to someone else, whose text says when it was sent and what they answered; `decision`, what
   waits on someone's choice; `operation`, a person's action on a running environment; `idea`, optional work with no

@@ -48,7 +48,8 @@ file others edit; then:
    prepare the change for them or ask them.
 4. **Land in the order of dependence.** One commit can change several parts of one repository at once, but parts that
    are released apart still meet each other's old version while they run. So a provider accepts both the old form and
-   the new until every consumer has moved, and a consumer in another repository starts from the provider's release, not
-   from its branch.
+   the new until every consumer has moved. A consumer in another repository is built from the agreed contract, but lands
+   only against what the provider has released, never against its branch. For a message its receivers cannot read yet the
+   order turns: they land first.
 5. **Update what this repository says as part of the same work**: the contracts, the system map, the environments, and a
    task for whatever is left to someone else.
