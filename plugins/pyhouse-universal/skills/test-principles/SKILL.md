@@ -121,11 +121,11 @@ costs every change that keeps it and guards nothing.
 2. **A fixture lives in the lowest conftest every one of its consumers sits beneath.** Resolution walks
    from the consuming test outward, so a fixture defined down-tree is visible only to tests under it —
    and a fixture up-tree that consumes a down-tree one is usable only from there.
-3. **Fixtures several distributions share live in one module registered once per session** — a pytest
-   plugin, never a conftest copied into each member, which is two copies of one setup waiting to
-   diverge. It sits
-   beside the tests of the library that owns what it provisions, never in `src/`: test support does not
-   ship in the wheel.
+3. **Fixtures several distributions of one repository share live in one module registered once per
+   session** — a pytest plugin, never a conftest copied into each member, which is two copies of one
+   setup waiting to diverge. It sits beside the tests of the library that owns what it provisions,
+   never in `src/`, unless projects outside the repository load it too: test support otherwise does
+   not ship in the wheel.
 4. **Nothing is autouse except the suite's safety guard, its schema setup and its per-test isolation
    reset, where the suite has a store** — and nothing in a shared plugin module is autouse at all,
    because it loads for every collection, pure-unit runs included; a member turns one on in its own

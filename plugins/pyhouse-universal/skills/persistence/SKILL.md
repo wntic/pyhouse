@@ -52,7 +52,7 @@ before reading the rules:
 | a conditional or conflict-resolving write — a conflict clause, a `MERGE`, a conditional put | rule 15 — resolution is then the store's merge-time mechanism (rule 17), and rule 16 needs a single writer per key |
 | a schema this program owns | rules 10–13, 19, 20 — they are the owner's; the program declares only what it reads, with the owner's types (rule 23), and carries no migration history for it |
 | a schema versioned by migrations | rules 19, 20 |
-| two versions of the program running against it at once — a rolling deploy, or processes of different releases sharing one store | rule 19's expand-then-contract split and the data change's own revision — a single process upgrades the store where it starts, before its first statement, and one revision carries the whole change; such a program refuses to open a store stamped with a revision it does not know |
+| two versions of the program running against it at once — a rolling deploy, or processes of different releases sharing one store | rule 19's expand-then-contract split and the data change's own revision — one revision carries the whole change. Where no deploy step migrates an embedded store, the program that opens it upgrades it before its first statement and refuses one at a revision it does not know |
 | records written whole — a document, a value under a key, a payload column, a row a merge replaces with its newest version | rule 24 — an update that names its columns leaves the others alone |
 
 **Rules 3–6, 8, 9, 14, 16–18, 21 and 22 hold whatever kind of store it is**, SQL or not — a columnar store,
@@ -105,9 +105,7 @@ is not a poor fit for this skill: the rules that lapse lapse because their subje
 
 8. **Rows cross the data-access boundary as the program's own declared types, and the mapping is a pure
    function the data-access code owns.** No IO. It normalizes what the driver hands back, including
-   giving a naive timestamp its offset. Where a natural key is normalized, it is normalized once, here,
-   so one unit test can pin the form — in Python, never inside the store's query language. The
-   declared-type obligation itself is `python-style`'s.
+   giving a naive timestamp its offset. The declared-type obligation itself is `python-style`'s.
 9. **Every instant is stored unambiguously** — with its offset, or normalized to UTC where the store's
    type holds none — never as a naive wall-clock value. A default the store fills in is used only where
    the store is what stamps the row — a creation instant, which a row written by a migration then gets
