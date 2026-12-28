@@ -30,8 +30,8 @@ written for the user deciding whether to upgrade — what changed for them, what
 deprecated — never generated from the commit log, stated by `/release-notes` and by `python-versioning`
 rule 15; and a tag names exactly one released thing — `<member>-v<version>` per member released
 separately, one `v<version>` naming an aggregate where one artifact ships every member, the aggregate
-moving by a minor if any member moved by a minor or more and by a patch if every member that moved only
-patched — stated by `/release` and by `python-versioning` rule 13. None is a duplicate to delete.
+moving by the strongest change that reaches its own users, read at its own number — stated by
+`/release` and by `python-versioning` rule 13. None is a duplicate to delete.
 
 `delivery-*` → `pyhouse-delivery`, which holds how one change is delivered — its spec and its
 implementation — rather than how its code is written, in a repository of any language. It also holds the

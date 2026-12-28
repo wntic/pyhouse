@@ -74,15 +74,15 @@ no push straight to it, and no request merged until its checks pass.
 ## Rules
 
 1. **One branch is the mainline, and every change that lands on it leaves it releasable.** Releases are
-   cut from it and nowhere else, so a change too large for one short branch lands in steps that each
-   pass, or behind a switch that keeps it inert. Where no environment stands between the mainline and
-   production, the checks a change passes before landing are the only gate, and nothing skips them.
-   A check that failed and then passed, with no commit between that explains it, has not cleared the
-   change: the fault may be the program's, and may already be on the mainline. It holds the change until
-   the cause is known — shown by the failure's own output or by reproducing it, never assumed from the
-   rerun passing, from the change not touching that code, or from timing or load: a test that timed out
-   shows that it ran out of time, not why — or until a person, told what failed and that nobody knows
-   why, says to land it.
+   cut from it and nowhere else, but for rule 8's maintenance branch, so a change too large for one
+   short branch lands in steps that each pass, or behind a switch that keeps it inert. Where no
+   environment stands between the mainline and production, the checks a change passes before landing
+   are the only gate, and nothing skips them. A check that failed and then passed, with no commit
+   between that explains it, has not cleared the change: the fault may be the program's, and may
+   already be on the mainline. It holds the change until the cause is known — shown by the failure's
+   own output or by reproducing it, never assumed from the rerun passing, from the change not
+   touching that code, or from timing or load: a test that timed out shows that it ran out of time,
+   not why — or until a person, told what failed and that nobody knows why, says to land it.
 2. **The strategy is chosen once per repository and recorded where contributors read.** How a change
    reaches the mainline, and the merge method a request lands with, are one decision — not a choice
    per request, because `git-commit-message` puts the convention's check in a different place under
