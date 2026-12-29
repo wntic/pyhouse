@@ -5852,3 +5852,24 @@ Against it: where nobody wrote the test at head, a forgotten constraint goes uns
 It reopens if Alembic compares the expression too, or if a forgotten constraint reaches a deployed schema.
 
 **Reverse by:** taking item 172 from `.claude/backlog.md` as of the parent of this entry's commit.
+
+### D281 — No described agent for checking claims someone else made: backlog 173 closed unbuilt
+Closed by the maintainer (2026-12-29). Item 173 proposed one described agent to confirm or refute a list of claims, such
+as an audit's findings or a document's statements about the code, in place of a bare agent told its role each time.
+
+Fifty-nine such checks from the five weeks before were read, prompts and reports, by one agent; its counts are
+approximate. The checks pay: on a service's documentation the first one faulted 13 to 35 statements of 60 to 118. But bare
+agents did that. No failure was clearly caused by something a prompt left out about the role, and the two small breaches
+found happened with the rule stated. The role's text was about a fifth of a prompt, the rest being the claims, the sources
+and what counts as refuted. More than half of the checks fell in two sessions, and one written procedure was the only
+standing caller, with the role already in it; an agent nothing calls is not run (D200).
+
+The defect that did repeat was another: wording a checker proposed in place of a false statement was applied unchecked,
+and the recheck then faulted some of it. That procedure's prompts, which are not part of the catalogue, now ask the checker
+to verify its own wording as it does a claim.
+
+Against it: no run compared a described agent with a bare one, so that it would find no more is not shown.
+
+It reopens if a check fails because its role was not described, or if a second standing procedure needs the same role.
+
+**Reverse by:** taking item 173 from `.claude/backlog.md` as of the parent of this entry's commit.

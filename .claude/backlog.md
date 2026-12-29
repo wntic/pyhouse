@@ -73,37 +73,10 @@ In this order, each step measured against that count before the next:
 **It worked if** the median session of the same kind of work starts lower and reaches its 21st call with clearly
 less in context, and sessions with more than one compaction become rare.
 
-### 173. A described agent that checks claims someone else made
-**Proposed** (2026-12-29, by the maintainer). Claude often hands a bare general-purpose agent a list of claims — an
-audit's findings, a document's statements about the code — to confirm or refute, and spells the role out again each
-time. The proposal is one described agent for it.
-
-Counted from the transcripts of 2026-11-25 to 2026-12-29, the engineering wiki's sessions left out: 499 runs of agents
-with no described role, in 63 sessions. Of these 68, in 17 sessions, checked claims, 50 of them outside this
-repository. The sorting was done by agents reading the prompts, mostly their openings, so it is approximate; a few
-runs are forks of one check.
-
-**What it would carry**, being much the same from prompt to prompt: it did not write what it checks; it changes nothing;
-it opens the sources itself; it tries to refute; it gives one verdict per claim with the place that shows it, and says
-when it cannot tell. The claims, the sources and what counts as refuted come from the caller.
-
-**Against it:**
-- `/change-review` had a verify pass and lost it, since it refuted nothing (D192). This agent must not bring that
-  back: its subject is documents, audits and lists of claims, not the findings of that review.
-- No run was found that failed because its role was undescribed, so the gain shown is a shorter prompt, not a better
-  result.
-- D263 left the check of documentation against code to the project.
-
-**To settle first:** what calls it, since an agent nothing calls is not run (D200); which plugin holds it; and whether it
-finds more than a bare agent given the same claims. That comparison is a small trial and the maintainer's call.
-
-Of the other frequent roles, none is proposed. Gathering facts was the largest, 97 runs in 30 sessions, but its prompts
-share little beyond reading only and citing the place, and the built-in `Explore` exists for it.
-
 ## Agreed
 
 Every earlier item has landed or was closed (D130–D178, D191, D192, D195–D198, D201–D210, D212–D214,
 D216, D217, D219, D220, D222–D230, D232, D235–D241, D244, D245,
 D247, D248, D249, D250, D251, D252, D253, D254, D255, D256, D259, D260, D262, D263,
 D264, D265, D266, D267, D270, D271, D272, D273, D275, D276, D277, D278,
-D279, D280).
+D279, D280, D281).
